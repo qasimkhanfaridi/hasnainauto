@@ -46,23 +46,23 @@ export const CATEGORIES_DATA: CategoryInfo[] = [
     id: "floor-mats",
     slug: "floor-mats",
     name: "Floor & TP Mats",
-    description: "7D mats, simple mats & full protection TP mats",
-    shortDesc: "7D deep-dish diamond quilted mats and all-weather TP trunk liners.",
+    description: "5D molded, simple mats & full protection TP mats",
+    shortDesc: "5D deep-dish all-weather molded mats and indestructible TP floor liners.",
     itemCount: "Complete Coverage",
     image: "/images/products/7d-floor-mats-premium.jpg",
     isHero: false,
-    subcategories: ["Floor Mats", "Trunk Mats", "All-Weather Mats"],
+    subcategories: ["Floor Mats", "Trunk Mats", "All-Weather Mats", "5D Mats", "TP Mats"],
   },
   {
     id: "exterior-accessories",
     slug: "exterior-accessories",
     name: "Exterior Accessories",
-    description: "Mud flaps, air press & body styling",
-    shortDesc: "Durable mud flaps, body styling, and exterior vehicle protection.",
+    description: "Car top covers, air press & sun protection",
+    shortDesc: "Waterproof car top covers, aerodynamic air press visors, dashboard mats & sunshades.",
     itemCount: "Road Protection",
-    image: "/images/products/mud-flaps-set.jpg",
+    image: "/images/products/top-cover-01.jpg",
     isHero: false,
-    subcategories: ["Exterior Protection", "Mud Flaps", "Air Press"],
+    subcategories: ["Car Top Covers", "Air Press", "Dashboard Mats", "Sunshades & Curtains", "Exterior Protection", "Mud Flaps"],
   },
   {
     id: "mobile-holders",
@@ -1142,6 +1142,451 @@ Key Features & Engineering:
     relatedSlugs: ["premium-auto-led-interior-light-kit", "super-bright-led-interior-dome-lights"],
     warranty: "1-Year Replacement Warranty",
   },
+  {
+    id: "waterproof-car-top-cover",
+    productNumber: 28,
+    name: "All-Weather Custom-Fit Car Top Cover",
+    slug: "waterproof-car-top-cover",
+    shortDescription: "Heavy-duty waterproof car body cover with mirror pockets and driver zip.",
+    description: `Ultimate Protection from Sun, Rain, Dust & Scratches! Tailored Fit for All Hatchbacks, Sedans & SUVs.
+
+Protect your vehicle's paintwork, interior upholstery, and exterior finish with Hasnain Auto's premium all-weather custom-fit car top covers. Tailored to the exact body lines of your car, our covers feature deep built-in side-mirror pockets, heavy-duty elasticized front and rear bottom hems for a secure hold in stormy winds, and a driver-side zippered access door so you can enter the vehicle without removing the whole cover.
+
+Available Fabric Qualities:
+- Chinese Fur (Imported - Fleece Lined): Multi-layer waterproof outer shell bonded to a soft white cotton fleece inner lining. Protects clear coat from dust and scratches. Comes in a heavy-duty transparent storage bag.
+- Japanese Rubber Coat (Heavy Duty 5-6 Year Lifespan): Double-layer high-density Japanese rubberized composite with ballistic parachute reinforcement. 100% waterproof, UV-reflective, and engineered to endure 5 to 6 years of harsh Pakistani outdoor weather.
+- Microfiber (Scratchless Paint Protect): Premium Japanese parachute outer fabric with a bonded scratch-free microfiber fabric lining on the inside. Specifically engineered for black and dark-colored vehicles prone to micro-swirl marks.
+- Silver (Economy Standard): Lightweight silver-coated parachute fabric for daily indoor and shaded outdoor dust protection.
+- Silver Fur (Local Fleece Lined): Standard silver weather-resistant outer layer with soft inner fleece backing for affordable daily protection.
+
+Honest Advisory & Care Instructions:
+Chinese Fur covers provide exceptional scratch protection and water repellency; however, under intense Pakistani monsoon weather where prolonged soaking rain is immediately followed by extreme 45°C+ direct sunlight, the heat-pressed lamination can gradually break down over 3 to 4 harsh cycles. For cars parked permanently outdoors in open direct sun and rain, we strongly recommend our heavy-duty Japanese Rubber Coat or Microfiber options for proven multi-year durability.`,
+    category: "exterior-accessories",
+    subcategory: "Car Top Covers",
+    basePrice: 5499,
+    price: 5499,
+    originalPrice: 6500,
+    inStock: true,
+    isFeatured: true,
+    featured: true,
+    bestSeller: true,
+    brand: "Hasnain Auto",
+    rating: 4.9,
+    reviewCount: 38,
+    images: [
+      "/images/products/top-cover-01.jpg",
+      "/images/products/top-cover-02.jpg",
+      "/images/products/top-cover-03.jpg",
+      "/images/products/top-cover-04.jpg"
+    ],
+    features: [
+      "100% Custom vehicle body fit with mirror pockets",
+      "Driver-side zipper for convenient cabin access",
+      "Elasticized bottom hems for high-wind stability",
+      "Paint-safe scratch-free fleece & microfiber lining",
+      "UV reflection & water-repellent weather shield"
+    ],
+    specifications: {
+      "Material": "Multi-Layer Composite / Japanese Rubber / Microfiber",
+      "Inner Lining": "Soft Fleece / Microfiber",
+      "Features": "Driver Zip, Mirror Pockets, Bottom Elastic",
+      "Compatibility": "Custom fit for Hatchback, Sedan, Crossover, SUV, 4x4"
+    },
+    vehicleCompatibility: { universal: true, note: "Tailored fit available for all vehicle models" },
+    variants: [
+      {
+        name: "Quality Material",
+        options: [
+          "Chinese Fur (Imported - Fleece Lined)",
+          "Japanese Rubber Coat (Heavy Duty 5-6 Year Lifespan)",
+          "Microfiber (Scratchless Paint Protect)",
+          "Silver (Economy Standard)",
+          "Silver Fur (Local Fleece Lined)"
+        ]
+      },
+      {
+        name: "Vehicle Sizing",
+        options: [
+          "Hatchback (Alto, Cultus, Wagon R, Mehran, Vitz, Passo)",
+          "Sedan (Corolla, Civic, City, Yaris, Alsvin, Grande)",
+          "Mid-SUV / Crossover (Haval, Oshan X7, Sportage, Tucson, Vezel)",
+          "Large SUV / 4x4 (Land Cruiser V8, Prado, Hilux Revo, Vigo, JAC T9)"
+        ]
+      }
+    ],
+    relatedSlugs: ["oem-clip-on-airpress", "custom-dashboard-velvet-mat", "flexible-magnetic-window-curtains"],
+    warranty: "Quality Assurance Guarantee",
+  },
+  {
+    id: "oem-clip-on-airpress",
+    productNumber: 29,
+    name: "OEM Clip-On Window Airpress / Rain Guards (4-Piece Set)",
+    slug: "oem-clip-on-airpress",
+    shortDescription: "Smoke-tinted door visors with stainless steel OEM locking clips.",
+    description: `Drive in Fresh Air Rain or Shine! OEM Locking Clips, Heavy-Duty Smoke Tint & Aerodynamic Styling.
+
+Upgrade your vehicle's profile while enjoying fresh airflow during rain and high-speed highway cruising with our OEM Clip-On Window Airpress (Door Visors). Unlike cheap stick-on visors that peel off at highway speeds or under summer heat, these premium deflectors feature genuine stainless steel mechanical clips that lock securely into your car's window channel, reinforced by genuine high-tack automotive double-sided adhesive tape.
+
+Key Features & Benefits:
+- Dual-Fastening Security: Engineered with stainless steel mounting clips that lock into the window frame plus automotive adhesive for rock-solid stability even at 140+ km/h.
+- All-Weather Rain Deflection: Crack your windows open 1-2 inches in heavy rain to prevent windshield fogging without water entering the cabin.
+- Reduces Wind Buffeting & Drag: Streamlined aerodynamic contour deflects wind noise and reduces turbulent interior buffeting.
+- Deep Smoke Tint & UV Resistant: Virgin automotive-grade acrylic plastic that resists cracking, fading, and yellowing under intense summer sun.`,
+    category: "exterior-accessories",
+    subcategory: "Air Press",
+    basePrice: 3450,
+    price: 3450,
+    originalPrice: 4200,
+    inStock: true,
+    isFeatured: true,
+    featured: true,
+    bestSeller: true,
+    brand: "Hasnain Auto",
+    rating: 4.8,
+    reviewCount: 42,
+    images: [
+      "/images/products/airpress-clip-on-01.jpg",
+      "/images/products/airpress-clip-on-02.jpg",
+      "/images/products/airpress-clip-on-03.jpg"
+    ],
+    features: [
+      "Stainless steel OEM locking clips + automotive tape",
+      "Heavy-duty smoke-tinted acrylic",
+      "Deflects rain & reduces wind buffeting",
+      "Precision-molded 4-piece set (front & rear doors)"
+    ],
+    specifications: {
+      "Material": "Impact-Resistant Tinted Acrylic",
+      "Mounting": "OEM Stainless Steel Clips + 3M Tape",
+      "Set": "4-Piece Set (2 Front, 2 Rear)",
+      "Finish": "Gloss Dark Smoke"
+    },
+    vehicleCompatibility: { universal: true, note: "Precision mold for each specific car model" },
+    variants: [
+      {
+        name: "Vehicle Category",
+        options: [
+          "Hatchback & Sedan Cars (Corolla, Civic, City, Alto, Yaris, Alsvin)",
+          "Compact SUV / Crossover (Sportage, Tucson, Vezel, Haval, Oshan X7)",
+          "Large SUV & 4x4 (Land Cruiser, Prado, Hilux Revo, Vigo, JAC T9)"
+        ]
+      }
+    ],
+    relatedSlugs: ["txr-premium-airpress", "waterproof-car-top-cover", "custom-dashboard-velvet-mat"],
+    warranty: "1-Year Fitment Guarantee",
+  },
+  {
+    id: "txr-premium-airpress",
+    productNumber: 30,
+    name: "TXR Premium Aerodynamic Airpress Door Visors (4-Piece Set)",
+    slug: "txr-premium-airpress",
+    shortDescription: "Luxury TXR injection-molded aerodynamic airpress door visors.",
+    description: `The Gold Standard in Window Deflectors! TXR Original Aerodynamic Styling & Heavy-Duty Durability.
+
+For car enthusiasts who demand the absolute highest tier in vehicle styling and finish, TXR Premium Aerodynamic Airpress represents the apex of door visor engineering. Manufactured from heavy-gauge injection-molded optical polycarbonate with a deep gloss smoke finish and ultra-clean aerodynamic contours, TXR visors seamlessly blend into your car's exterior body lines without looking bulky.
+
+Key Features & Specifications:
+- Authentic TXR Engineering: Precision injection molding ensures zero distortion, razor-sharp edge lines, and OEM factory-fit alignment.
+- High-Speed Aerodynamic Profile: Wind-tunnel optimized shape cuts down cabin wind turbulence and highway whistling.
+- Superior Weather & UV Resilience: Will not discolor, crack, or warp under severe heat, monsoon rain, or automated car washes.
+- Pre-Applied High-Bond Automotive Tape: Effortless installation with instant, enduring bond to window frames.`,
+    category: "exterior-accessories",
+    subcategory: "Air Press",
+    basePrice: 7450,
+    price: 7450,
+    originalPrice: 9500,
+    inStock: true,
+    brand: "TXR",
+    rating: 4.9,
+    reviewCount: 19,
+    images: [
+      "/images/products/airpress-txr-01.jpg",
+      "/images/products/airpress-txr-02.jpg",
+      "/images/products/airpress-clip-on-01.jpg"
+    ],
+    features: [
+      "Original TXR heavy-gauge injection molded acrylic",
+      "Wind-tunnel optimized aerodynamic contours",
+      "Ultra-sleek OEM factory-flush appearance",
+      "Full 4-piece set with pre-applied high-bond tape"
+    ],
+    specifications: {
+      "Brand": "TXR",
+      "Material": "Injection-Molded UV-Polycarbonate",
+      "Set": "4-Piece Complete Set",
+      "Color": "Deep Gloss Smoke Tint"
+    },
+    vehicleCompatibility: { universal: true, note: "Tailored to your vehicle model" },
+    variants: [
+      {
+        name: "Vehicle Sizing",
+        options: [
+          "Sedan (Corolla, Civic, City, Yaris, Alsvin, Grande)",
+          "SUV & Crossover (Sportage, Tucson, Vezel, Oshan X7, Haval H6)",
+          "Large 4x4 (Land Cruiser, Prado, Hilux Revo)"
+        ]
+      }
+    ],
+    relatedSlugs: ["oem-clip-on-airpress", "waterproof-car-top-cover"],
+    warranty: "1-Year Quality Warranty",
+  },
+  {
+    id: "custom-dashboard-velvet-mat",
+    productNumber: 31,
+    name: "Custom-Fit Laser-Cut Velvet Dashboard Mat",
+    slug: "custom-dashboard-velvet-mat",
+    shortDescription: "Premium heat-shield black velvet dashboard cover with laser-cut vents.",
+    description: `Eliminate Dangerous Windshield Glare & Shield Your Dashboard from Cracks & UV Fading!
+
+Prolong the life and luxury appearance of your interior with our Custom-Fit Laser-Cut Velvet Dashboard Mat. Specially designed for Pakistani weather conditions where scorching sun turns car dashboards into radiant heat ovens, this mat absorbs blinding sun reflections off your windshield while protecting delicate vinyl and plastic dashboards from drying out, fading, and developing costly cracks.
+
+Key Features & Precision Craftsmanship:
+- Precision Computerized Laser Cutting: Exact cutouts for AC vents, defrosters, audio tweeters, and airbag deployment seams for 100% factory functionality.
+- Anti-Glare Black Velvet Surface: Dense, deep-black plush velvet fibers eliminate high-noon dashboard reflections against the windshield for safer driving visibility.
+- Thermal Heat Shielding: Dramatically reduces dashboard surface temperatures, lowering cabin heat buildup and helping your air conditioning cool the vehicle faster.
+- Non-Slip Silicone Grip Backing: Micro-textured silicone dotted backing keeps the mat firmly in place during acceleration, braking, and sharp turns without adhesives or residue.`,
+    category: "exterior-accessories",
+    subcategory: "Dashboard Mats",
+    basePrice: 1850,
+    price: 1850,
+    originalPrice: 2400,
+    inStock: true,
+    isFeatured: true,
+    featured: true,
+    bestSeller: true,
+    brand: "Hasnain Auto",
+    rating: 4.8,
+    reviewCount: 56,
+    images: ["/images/products/dashboard-velvet-mat-01.jpg"],
+    features: [
+      "Computerized laser cut for perfect AC vent & speaker fit",
+      "Deep black anti-glare plush velvet fabric",
+      "Thermal heat shield prevents dashboard cracking & warping",
+      "Non-slip silicone micro-dot backing"
+    ],
+    specifications: {
+      "Material": "High-Density Thermal Velvet",
+      "Backing": "Anti-Slip Silicone Grip",
+      "Cutting": "Computer Laser Cut",
+      "Color": "Pure Obsidian Black"
+    },
+    vehicleCompatibility: { universal: true, note: "Tailor-made for each car model's exact dashboard" },
+    variants: [
+      {
+        name: "Vehicle Compatibility",
+        options: [
+          "Toyota (Corolla, Grande, Yaris, Hilux Revo, Prado, LC V8, Prius, Aqua, Vitz)",
+          "Honda (Civic, City, BR-V, Vezel)",
+          "Suzuki (Alto, Cultus, Wagon R, Swift, Mehran)",
+          "Kia & Hyundai (Sportage, Tucson, Elantra, Sonata, Stonic, Picanto)",
+          "Changan & Haval (Alsvin, Oshan X7, Haval H6, Jolion)"
+        ]
+      }
+    ],
+    relatedSlugs: ["flexible-magnetic-window-curtains", "aura-retractable-roller-curtains", "5d-all-weather-floor-mats"],
+    warranty: "1-Year Color & Fit Guarantee",
+  },
+  {
+    id: "flexible-magnetic-window-curtains",
+    productNumber: 32,
+    name: "Flexible Dark-Mesh Window Sunshade Curtains (4-Piece Set)",
+    slug: "flexible-magnetic-window-curtains",
+    shortDescription: "Breathable privacy mesh side window sunshades (burqa fabric).",
+    description: `Beat the Brutal Summer Heat! Maximum Cabin Shade, UV Rejection & Total Driving Privacy.
+
+Keep your passengers cool, comfortable, and protected from harsh sun rays with our Custom Flexible Dark-Mesh Window Sunshade Curtains. Crafted from premium breathable dark mesh fabric (often renowned as high-density burqa mesh material), these shades offer outstanding two-way benefits: deep shade and privacy from outside looking in, while preserving crystal-clear outward visibility for occupants and side mirrors.
+
+Key Features & Specifications:
+- High-Density Dark Mesh Shield: Filters up to 90% of harmful UV rays and reduces cabin temperatures significantly without compromising outward visibility.
+- Flexible Memory Steel Frame: Spring-steel wire border bends effortlessly for quick installation and snaps right back into exact window frame contours.
+- Privacy & Cabin Comfort: Protects children, rear passengers, and leather upholstery from direct sun glare while deterring prying eyes.
+- Window Functionality Intact: Roll your windows down while parked or driving at low speeds to allow fresh breeze through the fine mesh while keeping bugs and road grit out.`,
+    category: "exterior-accessories",
+    subcategory: "Sunshades & Curtains",
+    basePrice: 1250,
+    price: 1250,
+    originalPrice: 1800,
+    inStock: true,
+    isFeatured: true,
+    featured: true,
+    bestSeller: true,
+    brand: "Hasnain Auto",
+    rating: 4.7,
+    reviewCount: 64,
+    images: ["/images/products/window-curtains-mesh-01.jpg"],
+    features: [
+      "High-density dark breathable mesh fabric",
+      "Flexible spring-memory steel outer frame",
+      "Filters 90% of UV rays and solar cabin heat",
+      "Preserves outward visibility while ensuring outside privacy"
+    ],
+    specifications: {
+      "Material": "High-Grade Breathable Dark Mesh",
+      "Frame": "Flexible Memory Spring Steel",
+      "Set": "4-Piece Set (2 Front, 2 Rear)",
+      "Color": "Dark Charcoal Black"
+    },
+    vehicleCompatibility: { universal: true, note: "Custom-fitted shape for each car window model" },
+    variants: [
+      {
+        name: "Vehicle Sizing",
+        options: [
+          "Standard Cars (Mehran, Alto, Cultus, Wagon R, Corolla, Civic, City, Yaris, Alsvin)",
+          "SUVs, Crossovers & 4x4 (Sportage, Tucson, Vezel, Oshan X7, Haval H6, Prado, Revo)"
+        ]
+      }
+    ],
+    relatedSlugs: ["aura-retractable-roller-curtains", "custom-dashboard-velvet-mat", "waterproof-car-top-cover"],
+    warranty: "1-Year Quality Assurance",
+  },
+  {
+    id: "aura-retractable-roller-curtains",
+    productNumber: 33,
+    name: "Aura Luxury Retractable Roller Window Sunshades (2-Piece Set)",
+    slug: "aura-retractable-roller-curtains",
+    shortDescription: "Smooth retractable roller mechanism sunshades for side windows.",
+    description: `Executive Luxury at the Touch of a Hand! Automatic Retracting Roller Sunshades.
+
+Upgrade your vehicle's rear cabin to first-class executive luxury with Aura Retractable Roller Window Sunshades. Encased in a slim, matte-black aluminum roller housing that clips discreetly along your door panel, these roller blinds pull up smoothly and latch securely to the top window frame hook. When released, the precision spring-loaded damping mechanism retracts the screen effortlessly back into its cartridge.
+
+Key Features & Luxury Engineering:
+- Smooth Automatic Retraction: High-tensile internal spring mechanism rolls the shade up smoothly with zero jamming or sagging.
+- Executive Heat & Glare Rejection: Perforated solar-reflective dark screen blocks searing afternoon heat and direct sun glare while maintaining a clear view out.
+- Clean OEM-Style Installation: Mounts unobtrusively to interior window sills using non-invasive mounting brackets or high-strength adhesive pads.
+- Universal Window Compatibility: Adapts elegantly to rear passenger windows across sedans, crossovers, and full-size luxury SUVs.`,
+    category: "exterior-accessories",
+    subcategory: "Sunshades & Curtains",
+    basePrice: 5950,
+    price: 5950,
+    originalPrice: 7200,
+    inStock: true,
+    brand: "Aura",
+    rating: 4.9,
+    reviewCount: 15,
+    images: [
+      "/images/products/roller-curtains-01.jpg",
+      "/images/products/roller-curtains-02.jpg"
+    ],
+    features: [
+      "Smooth spring-damped automatic roller retraction",
+      "Slim matte-black aluminum housing",
+      "Perforated solar-rejection screen for clear outward view",
+      "Universal passenger window fitment"
+    ],
+    specifications: {
+      "Brand": "Aura",
+      "Housing": "Anodized Aluminum",
+      "Screen": "Solar-Reflective Perforated Poly",
+      "Set": "2-Piece Window Set"
+    },
+    vehicleCompatibility: { universal: true },
+    relatedSlugs: ["flexible-magnetic-window-curtains", "custom-dashboard-velvet-mat"],
+    warranty: "1-Year Replacement Warranty",
+  },
+  {
+    id: "5d-all-weather-floor-mats",
+    productNumber: 34,
+    name: "5D Custom Molded All-Weather Floor Mats",
+    slug: "5d-all-weather-floor-mats",
+    shortDescription: "5D molded deep-dish waterproof floor mats with heel pad.",
+    description: `All-Weather Floor Protection! Molded Deep-Dish Edges, Waterproof Surface & Heavy-Duty Heel Pad.
+
+Keep your car's carpeting spotless from mud, spilled drinks, monsoon water, and street dust with our 5D Custom Molded All-Weather Floor Mats. Engineered with high-rim molded edges that trap liquids and dirt inside the mat, these mats feature a multi-layer composite structure with a durable textured PVC top layer, a shock-absorbing EVA foam core, and an anti-skid bottom backing that locks directly into vehicle floor carpets.
+
+Key Features & Specifications:
+- High-Wall Molded Basin: Deep side rims trap dirt, water, mud, and debris, preventing spills from touching your original factory carpet.
+- Reinforced Driver Heel Pad: Heavy-duty textured rubber or aluminum heel pad on the driver's side prevents premature wear and tear from shoes.
+- 100% Waterproof & Washable: Simply pull the mats out, hose them down with water, wipe with a towel, and place back in seconds.
+- Tailored Vehicle Floor Fit: Precision shaped for popular Pakistani hatchbacks, sedans, and crossovers.`,
+    category: "floor-mats",
+    subcategory: "Floor Mats",
+    basePrice: 3850,
+    price: 3850,
+    originalPrice: 4800,
+    inStock: true,
+    isFeatured: true,
+    featured: true,
+    bestSeller: true,
+    brand: "Hasnain Auto",
+    rating: 4.8,
+    reviewCount: 51,
+    images: ["/images/products/7d-floor-mats-premium.jpg"],
+    features: [
+      "High-rim deep dish traps water, mud & dust",
+      "Reinforced driver foot heel pad",
+      "100% waterproof and easily washable",
+      "Anti-skid carpet grip backing"
+    ],
+    specifications: {
+      "Construction": "Multi-layer molded composite",
+      "Waterproof": "100% Washable",
+      "Set": "Full cabin set (Front & Rear)"
+    },
+    vehicleCompatibility: { universal: true, note: "Molded fit for all popular car models" },
+    variants: [
+      {
+        name: "Car Model",
+        options: [
+          "Suzuki (Alto, Cultus, Wagon R, Swift, Mehran)",
+          "Toyota (Corolla, Grande, Yaris)",
+          "Honda (Civic, City)",
+          "Changan Alsvin"
+        ]
+      }
+    ],
+    relatedSlugs: ["custom-dashboard-velvet-mat", "waterproof-car-top-cover"],
+    warranty: "1-Year Quality Guarantee",
+  },
+  {
+    id: "tp-all-weather-floor-mats",
+    productNumber: 35,
+    name: "TP Extreme Protection All-Weather Floor Mats",
+    slug: "tp-all-weather-floor-mats",
+    shortDescription: "Heavy-duty TP injection molded 3D all-weather full protection floor mats.",
+    description: `The Toughest Floor Protection Ever Made! 100% Heavy-Duty Thermoplastic Injection Molded.
+
+For drivers who demand indestructible floor protection that handles heavy mud, gravel, water, and daily abuse without deforming or cracking, TP Floor Mats deliver unparalleled performance. Injection-molded from heavy-duty Thermoplastic (TP) elastomer, these mats offer maximum deep-dish wall height, zero toxic chemical odor, and 100% laser-scanned vehicle floor coverage.
+
+Key Features & Extreme Durability:
+- Heavy-Duty TP Elastomer: Extremely durable thermoplastic that will not deform, crack, or curl even under extreme 50°C summer heat or freezing winter temperatures.
+- Ultra-Deep Spill Channels: Channels and reservoirs trap liters of spilled liquids, mud, and sand away from your footwear and carpet.
+- Direct OEM Snap-Lock Holes: Retains factory floor anchor hooks for zero sliding under pedals, ensuring total driving safety.
+- Quick Jet-Wash Cleaning: Mud and grime rinse off instantly with high-pressure water.`,
+    category: "floor-mats",
+    subcategory: "All-Weather Mats",
+    basePrice: 8450,
+    price: 8450,
+    originalPrice: 10500,
+    inStock: true,
+    brand: "Hasnain Auto",
+    rating: 5.0,
+    reviewCount: 23,
+    images: ["/images/products/tp-full-protection-mats.jpg"],
+    features: [
+      "Heavy-duty thermoplastic (TP) injection molded",
+      "Extra deep dish spill-containment reservoirs",
+      "Zero toxic odor, eco-friendly automotive grade",
+      "OEM anchor lock compatibility for pedal safety"
+    ],
+    specifications: {
+      "Material": "Heavy-Duty Thermoplastic Elastomer (TP)",
+      "Cleaning": "Pressure Wash Safe",
+      "Coverage": "Complete Laser-Scanned Floor Fit"
+    },
+    vehicleCompatibility: { universal: true, note: "Available for major sedans, crossovers & SUVs" },
+    variants: [
+      {
+        name: "Vehicle Sizing",
+        options: [
+          "Sedans (Corolla, Civic, City, Yaris, Alsvin)",
+          "Crossovers & SUVs (Sportage, Tucson, Vezel, Oshan X7, Haval H6)",
+          "4x4 & Pickups (Land Cruiser V8, Prado, Hilux Revo, JAC T9)"
+        ]
+      }
+    ],
+    relatedSlugs: ["5d-all-weather-floor-mats", "waterproof-car-top-cover", "oem-clip-on-airpress"],
+    warranty: "3-Year Durability Guarantee",
+  },
 ];
 
 // NOTE (2026-11-16): the 21 old products were removed on the owner's order.
@@ -1166,6 +1611,11 @@ export interface CollectionInfo {
 }
 
 export const COLLECTIONS_LIST: CollectionInfo[] = [
+  { id: "car-covers", name: "Car Top Covers" },
+  { id: "air-press", name: "Door Visors & Air Press" },
+  { id: "floor-mats", name: "Floor & TP Mats" },
+  { id: "sunshades-curtains", name: "Sunshades & Curtains" },
+  { id: "dashboard-mats", name: "Dashboard Mats" },
   { id: "car-perfumes", name: "Car Perfumes" },
   { id: "ambient-lights", name: "Ambient Lights" },
   { id: "auxpods", name: "Pods - Auxiliary Lighting" },
@@ -1184,6 +1634,11 @@ export const COLLECTIONS_LIST: CollectionInfo[] = [
 ];
 
 export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
+  "car-covers": ["waterproof-car-top-cover"],
+  "air-press": ["oem-clip-on-airpress", "txr-premium-airpress"],
+  "floor-mats": ["5d-all-weather-floor-mats", "tp-all-weather-floor-mats"],
+  "sunshades-curtains": ["flexible-magnetic-window-curtains", "aura-retractable-roller-curtains"],
+  "dashboard-mats": ["custom-dashboard-velvet-mat"],
   "car-perfumes": ["volcano-lava-car-aroma-diffuser"],
   "ambient-lights": ["super-bright-led-interior-dome-lights", "premium-auto-led-interior-light-kit"],
   "auxpods": ["4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
