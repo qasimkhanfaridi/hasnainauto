@@ -29,8 +29,20 @@ const SORT_OPTIONS: { id: SortKey; label: string }[] = [
   { id: "rating", label: "Highest Rated" },
 ];
 
+// Reads the URL query on the client and hands it up. Keeping useSearchParams in
+// this tiny component (instead of in ShopContent) lets the product grid be part
+// of the pre-rendered HTML, so search engines see the heading and product links.
+function SearchParamsBridge({ onChange }: { onChange: (params: URLSearchParams) => void }) {
+  const liveParams = useSearchParams();
+  useEffect(() => {
+    onChange(new URLSearchParams(liveParams.toString()));
+  }, [liveParams, onChange]);
+  return null;
+}
+
 function ShopContent() {
-  const searchParams = useSearchParams();
+  // Empty on the server and first paint (= "All Products"); filled from the URL right after.
+  const [searchParams, setSearchParams] = useState(() => new URLSearchParams());
   const router = useRouter();
   const pathname = usePathname();
   const searchParam = searchParams.get("search");
@@ -191,6 +203,9 @@ function ShopContent() {
 
   return (
     <div className="w-full bg-surface-100 dark:bg-carbon-950 min-h-screen text-carbon-900 dark:text-slate-100 transition-colors">
+      <Suspense fallback={null}>
+        <SearchParamsBridge onChange={setSearchParams} />
+      </Suspense>
       {/* Red title bar — "All Products" (Novsight-style), same red as the top announcement bar — 2026-11-17 (sumair) */}
       <div className="w-full bg-red-brand border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
@@ -637,8 +652,6 @@ function ShopContent() {
 
 export default function ShopPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-carbon-950 text-center py-20 text-silver-400">Loading catalog...</div>}>
-      <ShopContent />
-    </Suspense>
+    <ShopContent />
   );
 }
