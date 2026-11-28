@@ -4,8 +4,9 @@
 const isStaticExport = process.env.STATIC_EXPORT === '1';
 
 const nextConfig = {
+  trailingSlash: true,
   ...(isStaticExport
-    ? { output: 'export', trailingSlash: true }
+    ? { output: 'export' }
     : {}),
   images: {
     // GitHub Pages has no image optimizer, so serve images as-is there.
@@ -23,8 +24,8 @@ const nextConfig = {
     : {
         async redirects() {
           return [
-            { source: '/products', destination: '/shop', permanent: true },
-            { source: '/products/:path*', destination: '/shop', permanent: true },
+            { source: '/products', destination: '/shop/', permanent: true },
+            { source: '/products/:path*', destination: '/shop/', permanent: true },
           ];
         },
       }),

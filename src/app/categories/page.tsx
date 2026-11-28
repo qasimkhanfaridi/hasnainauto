@@ -6,17 +6,31 @@ import { ChevronRight } from "lucide-react";
 
 import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
+import { BUSINESS_CONFIG } from "@/config/business";
 
 export const metadata: Metadata = pageMeta({
-  title: "Car Accessories & Lighting Departments",
+  title: "Car Accessories, Top Covers, Mats & LED Departments",
   description:
-    "Browse car accessories at Hasnain Auto, Saddar Rawalpindi: LED headlights, fog lights, interior LED bulbs and more, with Cash on Delivery across Pakistan.",
+    "Explore car accessory departments at Hasnain Auto Decoration, Saddar Rawalpindi: waterproof car top covers, airpress, dashboard mats, curtains, 5D/TP mats & copper LEDs.",
   path: "/categories/",
 });
+
+const COLLECTION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Hasnain Auto Decoration & Accessories Departments",
+  "url": `${BUSINESS_CONFIG.meta.siteUrl}/categories/`,
+  "isPartOf": { "@id": `${BUSINESS_CONFIG.meta.siteUrl}/#website` },
+  "about": { "@id": `${BUSINESS_CONFIG.meta.siteUrl}/#entity` },
+};
 
 export default function CategoriesPage() {
   return (
     <div className="w-full bg-carbon-950 min-h-screen py-8 sm:py-12 text-slate-100">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(COLLECTION_SCHEMA) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4">
         <div className="text-xs text-silver-400 mb-2">
           <span>Home</span> <span className="text-silver-600">/</span>{" "}

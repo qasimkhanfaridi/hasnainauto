@@ -313,6 +313,11 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                       {slide.eyebrow}
                     </span>
                     <SlideHeading className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase leading-[1.05] tracking-tight text-white">
+                      {slideIndex === 0 && (
+                        <span className="sr-only">
+                          Hasnain Auto Decoration &amp; Accessories Saddar Rawalpindi — Car Top Covers, Copper LED Headlights, Airpress &amp; Floor Mats:{" "}
+                        </span>
+                      )}
                       {slide.title}
                     </SlideHeading>
                     <p className="mt-3 max-w-lg text-sm sm:text-base font-medium leading-relaxed text-gray-200">

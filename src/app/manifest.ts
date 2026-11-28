@@ -4,16 +4,39 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Hasnain Auto Decoration & Accessories",
     short_name: "Hasnain Auto",
-    description: "Premium car accessories, LED headlights, custom leather seat covers & 7D floor mats in Saddar Rawalpindi.",
+    description:
+      "Hasnain Auto Decoration, Saddar Rawalpindi — waterproof car top covers, copper LED headlights, OEM airpress, laser-cut dashboard mats, 5D/TP floor mats & custom seat covers.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
+    background_color: "#0b0f19",
     theme_color: "#dc2626",
     icons: [
       {
-        src: "/favicon.ico",
+        src: "/icon-48x48.png",
+        sizes: "48x48",
+        type: "image/png",
+      },
+      {
+        src: "/icon-96x96.png",
+        sizes: "96x96",
+        type: "image/png",
+      },
+      {
+        src: "/icon-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icon-512x512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
+      },
+      {
+        src: "/icon.svg",
         sizes: "any",
-        type: "image/x-icon",
+        type: "image/svg+xml",
       },
     ],
   };

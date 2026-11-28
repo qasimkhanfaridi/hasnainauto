@@ -58,7 +58,7 @@ export default function AiStudioPage() {
       if (apiKey) formData.append("apiKey", apiKey);
       if (mode === "flux") formData.append("prompt", prompt);
 
-      const res = await fetch("/api/ai-studio", {
+      const res = await fetch("/api/ai-studio/", {
         method: "POST",
         body: formData,
       });

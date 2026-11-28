@@ -29,12 +29,26 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     .filter(Boolean)
     .join(" ");
 
-  return pageMeta({
+  const meta = pageMeta({
     title: `${product.name} Price in Pakistan`,
     description,
     path: `/product/${params.slug}/`,
     image: product.images[0] ? { url: product.images[0], alt: product.name } : undefined,
   });
+
+  return {
+    ...meta,
+    keywords: [
+      product.name,
+      `${product.name} price in Pakistan`,
+      `${product.name} Rawalpindi`,
+      product.brand || "Hasnain Auto Decoration",
+      product.subcategory || product.category.replace(/-/g, " "),
+      "Hasnain Auto Decoration",
+      "Saddar Rawalpindi",
+      "Cash on Delivery Pakistan",
+    ],
+  };
 }
 
 export default function ProductLayout({ children }: ProductLayoutProps) {

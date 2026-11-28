@@ -416,12 +416,18 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     return p.category === product.category;
   }).slice(0, 4);
 
-  // Product JSON-LD Structured Data
+  const absUrl = (src: string) =>
+    src.startsWith("http") ? src : `${BUSINESS_CONFIG.meta.siteUrl}${src.startsWith("/") ? src : `/${src}`}`;
+
+  // Product JSON-LD Structured Data (absolute image URLs, SKU, Seller & PK Shipping)
   const productJsonLd = {
     "@context": "https://schema.org/",
     "@type": "Product",
     "name": product.name,
-    "image": product.images,
+    "sku": product.slug,
+    ...(product.productNumber ? { "mpn": `HA-${String(product.productNumber).padStart(3, "0")}` } : {}),
+    "category": product.subcategory || product.category.replace(/-/g, " "),
+    "image": product.images.map(absUrl),
     "description": product.shortDescription,
     "brand": {
       "@type": "Brand",
@@ -432,8 +438,37 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       "url": `${BUSINESS_CONFIG.meta.siteUrl}/product/${product.slug}/`,
       "priceCurrency": "PKR",
       "price": baseUnitPrice,
+      "priceValidUntil": "2027-12-31",
       "availability": product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       "itemCondition": "https://schema.org/NewCondition",
+      "seller": {
+        "@id": `${BUSINESS_CONFIG.meta.siteUrl}/#entity`,
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": baseUnitPrice >= BUSINESS_CONFIG.delivery.freeDeliveryThreshold ? 0 : BUSINESS_CONFIG.delivery.standardFee,
+          "currency": "PKR",
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "PK",
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
+          "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 4, "unitCode": "DAY" },
+        },
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "PK",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 7,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/ReturnShippingFees",
+      },
     },
     // Only published when the product has real reviews; a 0-review rating is invalid markup.
     ...(product.reviewCount > 0
@@ -455,19 +490,25 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": BUSINESS_CONFIG.meta.siteUrl,
+        "item": `${BUSINESS_CONFIG.meta.siteUrl}/`,
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Shop",
-        "item": `${BUSINESS_CONFIG.meta.siteUrl}/shop`,
+        "item": `${BUSINESS_CONFIG.meta.siteUrl}/shop/`,
       },
       {
         "@type": "ListItem",
         "position": 3,
+        "name": product.subcategory || product.category.replace(/-/g, " "),
+        "item": `${BUSINESS_CONFIG.meta.siteUrl}/categories/`,
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
         "name": product.name,
-        "item": `${BUSINESS_CONFIG.meta.siteUrl}/product/${product.slug}`,
+        "item": `${BUSINESS_CONFIG.meta.siteUrl}/product/${product.slug}/`,
       },
     ],
   };

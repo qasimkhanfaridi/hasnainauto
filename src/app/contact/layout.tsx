@@ -3,9 +3,9 @@ import { pageMeta } from "@/config/seo";
 import { BUSINESS_CONFIG } from "@/config/business";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact & Visit Our Saddar Showroom",
+  title: "Contact & Visit Hasnain Auto Decoration Saddar",
   description:
-    `Visit Hasnain Auto at ${BUSINESS_CONFIG.address.market}, ${BUSINESS_CONFIG.address.street}, Saddar, Rawalpindi or WhatsApp ${BUSINESS_CONFIG.whatsapp} for LED headlight fitting and orders.`,
+    `Visit Hasnain Auto Decoration at ${BUSINESS_CONFIG.address.market}, ${BUSINESS_CONFIG.address.street}, Saddar, Rawalpindi or WhatsApp ${BUSINESS_CONFIG.whatsapp} for car covers, LED fitting, airpress & accessories.`,
   path: "/contact/",
 });
 

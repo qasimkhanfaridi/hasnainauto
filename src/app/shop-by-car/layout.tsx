@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "LED Headlights by Car Make & Model",
+  title: "Car Accessories & LED Fitment by Make & Model",
   description:
-    "Select your Toyota, Honda, Suzuki, KIA or Hyundai to see the right LED headlight socket (H4, H11, 9005) and the plug-and-play kits that fit Pakistani models.",
+    "Select your Toyota, Honda, Suzuki, Kia, Hyundai, Changan or Haval to find custom car top covers, airpress, dashboard mats, floor mats & LED headlight kits in Pakistan.",
   path: "/shop-by-car/",
 });
 

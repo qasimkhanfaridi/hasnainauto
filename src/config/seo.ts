@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BUSINESS_CONFIG } from "@/config/business";
 
 export const DEFAULT_OG_IMAGE = {
   url: "/images/products/rego-racing-led-01.jpg",
@@ -25,7 +24,7 @@ type PageMetaInput = {
  * object replaces the root one in Next.js, so every field is set here).
  */
 export function pageMeta({ title, description, path, absoluteTitle, image }: PageMetaInput): Metadata {
-  const fullTitle = absoluteTitle ?? `${title} | ${BUSINESS_CONFIG.shortName} Rawalpindi`;
+  const fullTitle = absoluteTitle ?? `${title} | Hasnain Auto Decoration`;
   const images = [image ? { url: image.url, alt: image.alt } : DEFAULT_OG_IMAGE];
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
@@ -34,7 +33,7 @@ export function pageMeta({ title, description, path, absoluteTitle, image }: Pag
     openGraph: {
       type: "website",
       locale: "en_PK",
-      siteName: BUSINESS_CONFIG.name,
+      siteName: "Hasnain Auto Decoration",
       url: path,
       title: fullTitle,
       description,
