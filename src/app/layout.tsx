@@ -63,8 +63,15 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "AutoPartsStore",
     "name": BUSINESS_CONFIG.name,
+    "alternateName": [
+      "Hasnain Auto",
+      "Hasnain Auto Decoration",
+      "Hasnain Auto Rawalpindi",
+      "Hasnain Car Poshish Center",
+      "Hasnain Auto Decoration Accessories",
+    ],
     "image": `${BUSINESS_CONFIG.meta.siteUrl}/images/products/rego-racing-led-01.jpg`,
-    "@id": BUSINESS_CONFIG.meta.siteUrl,
+    "@id": `${BUSINESS_CONFIG.meta.siteUrl}/#store`,
     "url": BUSINESS_CONFIG.meta.siteUrl,
     "telephone": BUSINESS_CONFIG.phone,
     "priceRange": "Rs. 1,000 - Rs. 50,000",
@@ -81,6 +88,7 @@ export default function RootLayout({
       "latitude": 33.5920197,
       "longitude": 73.0514102,
     },
+    "hasMap": "https://maps.google.com/?q=Azhar+Shaheed+Auto+Market+Kashmir+Road+Saddar+Rawalpindi",
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
@@ -99,6 +107,7 @@ export default function RootLayout({
       BUSINESS_CONFIG.social.facebook,
       BUSINESS_CONFIG.social.tiktok,
       BUSINESS_CONFIG.social.instagram,
+      "https://www.google.com/search?kgmid=/g/11jhy2vn7_",
     ],
   };
 
