@@ -1431,8 +1431,8 @@ Key Features & Specifications:
       {
         name: "Vehicle Sizing",
         options: [
-          "Standard Cars (Mehran, Alto, Cultus, Wagon R, Corolla, Civic, City, Yaris, Alsvin)",
-          "SUVs, Crossovers & 4x4 (Sportage, Tucson, Vezel, Oshan X7, Haval H6, Prado, Revo)"
+          "Sedans & Hatchbacks (Mehran, Alto, Cultus, Wagon R, Corolla, Civic, City, Yaris, Alsvin)",
+          "SUVs & Crossovers (Sportage, Tucson, Vezel, Oshan X7, Haval H6, Prado, Revo)"
         ]
       }
     ],
@@ -1480,6 +1480,15 @@ Key Features & Luxury Engineering:
       "Set": "2-Piece Window Set"
     },
     vehicleCompatibility: { universal: true },
+    variants: [
+      {
+        name: "Set Package",
+        options: [
+          "2-Piece Set (Left & Right Window)",
+          "4-Piece Set (Full Cabin)"
+        ]
+      }
+    ],
     relatedSlugs: ["flexible-magnetic-window-curtains", "custom-dashboard-velvet-mat"],
     warranty: "1-Year Replacement Warranty",
   },

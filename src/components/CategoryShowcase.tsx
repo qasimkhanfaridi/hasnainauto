@@ -41,6 +41,41 @@ const collectionHref = (collectionId: string): string =>
 // photo because no car-perfume products are in stock yet.
 const TOP_COLLECTIONS: TopCollection[] = [
   {
+    id: "car-covers",
+    name: "Car Top Covers",
+    image: "/images/products/top-cover-01.jpg",
+    href: collectionHref("car-covers"),
+    count: countWhere("car-covers"),
+  },
+  {
+    id: "air-press",
+    name: "Door Visors & Air Press",
+    image: "/images/products/airpress-clip-on-01.jpg",
+    href: collectionHref("air-press"),
+    count: countWhere("air-press"),
+  },
+  {
+    id: "floor-mats",
+    name: "Floor & TP Mats",
+    image: "/images/products/7d-floor-mats-premium.jpg",
+    href: collectionHref("floor-mats"),
+    count: countWhere("floor-mats"),
+  },
+  {
+    id: "dashboard-mats",
+    name: "Dashboard Mats",
+    image: "/images/products/dashboard-velvet-mat-01.jpg",
+    href: collectionHref("dashboard-mats"),
+    count: countWhere("dashboard-mats"),
+  },
+  {
+    id: "sunshades-curtains",
+    name: "Sunshades & Curtains",
+    image: "/images/products/window-curtains-mesh-01.jpg",
+    href: collectionHref("sunshades-curtains"),
+    count: countWhere("sunshades-curtains"),
+  },
+  {
     id: "car-perfumes",
     name: "Car Perfumes",
     image: "/images/car-perfumes.jpg",

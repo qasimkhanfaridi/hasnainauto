@@ -143,7 +143,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
             {product.subcategory || product.category.replace(/-/g, " ")}
           </span>
           <span className="text-[10px] text-gray-500 dark:text-gray-400 font-mono bg-gray-100 dark:bg-black/40 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800">
-            {product.variants?.[0]?.options?.slice(0, 3).map(o => o.split(' ')[0]).join('/') || "H4/H11"}
+            {product.variants?.[0]?.options?.slice(0, 3).map(o => o.split(' ')[0].replace(/,/g, '')).join('/') || product.brand || "Universal"}
           </span>
         </div>
 
