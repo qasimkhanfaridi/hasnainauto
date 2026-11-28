@@ -30,8 +30,25 @@ const FAQ_ITEMS = [
 export const LedFaqSection: React.FC = () => {
   const [open, setOpen] = useState<number | null>(0);
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": FAQ_ITEMS.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a,
+      },
+    })),
+  };
+
   return (
     <section className="py-12 sm:py-16 bg-white dark:bg-carbon-900 border-b border-gray-200 dark:border-white/10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 text-red-brand text-xs font-black uppercase tracking-widest mb-2">

@@ -158,6 +158,6 @@ export const BUSINESS_CONFIG: BusinessConfig = {
       "7D floor mats Pakistan",
       "LED headlights Saddar",
     ],
-    siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://hasnainauto.vercel.app",
+    siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://hasnainauto.com",
   },
 };

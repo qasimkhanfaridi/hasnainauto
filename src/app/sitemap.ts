@@ -6,21 +6,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = BUSINESS_CONFIG.meta.siteUrl;
 
   const staticRoutes = [
-    "",
-    "/shop",
-    "/contact",
+    { path: "", priority: 1.0, changeFrequency: "daily" as const },
+    { path: "/shop", priority: 0.9, changeFrequency: "daily" as const },
+    { path: "/shop-by-car", priority: 0.85, changeFrequency: "weekly" as const },
+    { path: "/categories", priority: 0.85, changeFrequency: "weekly" as const },
+    { path: "/contact", priority: 0.8, changeFrequency: "monthly" as const },
   ].map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: `${baseUrl}${route.path}`,
     lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: route === "" ? 1.0 : 0.8,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 
   const categoryRoutes = ACTIVE_CATEGORIES_DATA.map((c) => ({
     url: `${baseUrl}/shop?category=${c.id}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: 0.8,
+    priority: 0.85,
   }));
 
   const productRoutes = ACTIVE_PRODUCTS_DATA.map((p) => ({
