@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PRODUCTS_DATA } from "@/data/products";
+import { pageMeta } from "@/config/seo";
 
 type ProductLayoutProps = {
   children: React.ReactNode;
@@ -18,20 +19,22 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     return { title: "Product Not Found" };
   }
 
-  const description =
-    product.shortDescription?.slice(0, 160) ||
-    product.description.replace(/\s+/g, " ").trim().slice(0, 160);
+  const price = product.price ? `Rs. ${product.price.toLocaleString("en-PK")}` : "";
+  const short = (product.shortDescription || product.description).replace(/\s+/g, " ").trim();
+  const description = [
+    short.length > 90 ? `${short.slice(0, 87).trimEnd()}...` : short,
+    price ? `Price in Pakistan: ${price}.` : "",
+    "Cash on Delivery nationwide or fitting in Saddar, Rawalpindi.",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
-  return {
-    title: product.name,
+  return pageMeta({
+    title: `${product.name} Price in Pakistan`,
     description,
-    alternates: { canonical: `/product/${params.slug}` },
-    openGraph: {
-      title: `${product.name} | Hasnain Auto Saddar`,
-      description,
-      images: product.images[0] ? [{ url: product.images[0], alt: product.name }] : undefined,
-    },
-  };
+    path: `/product/${params.slug}/`,
+    image: product.images[0] ? { url: product.images[0], alt: product.name } : undefined,
+  });
 }
 
 export default function ProductLayout({ children }: ProductLayoutProps) {

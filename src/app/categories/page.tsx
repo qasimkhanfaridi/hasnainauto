@@ -5,13 +5,14 @@ import { ACTIVE_CATEGORIES_DATA } from "@/data/products";
 import { ChevronRight } from "lucide-react";
 
 import type { Metadata } from "next";
+import { pageMeta } from "@/config/seo";
 
-export const metadata: Metadata = {
-  title: "Auto Accessories & Decoration Departments",
+export const metadata: Metadata = pageMeta({
+  title: "Car Accessories & Lighting Departments",
   description:
-    "Explore all car decoration departments: Custom Leather Seat Covers, 7D Floor Mats, LED Headlights, Mobile Holders, and Combo Bundles.",
-  alternates: { canonical: "/categories" },
-};
+    "Browse car accessories at Hasnain Auto, Saddar Rawalpindi: LED headlights, fog lights, interior LED bulbs and more, with Cash on Delivery across Pakistan.",
+  path: "/categories/",
+});
 
 export default function CategoriesPage() {
   return (

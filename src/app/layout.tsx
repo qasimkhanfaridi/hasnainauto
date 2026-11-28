@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: {
     default: "Hasnain Auto Decoration & Accessories | Saddar, Rawalpindi",
-    template: "%s | Hasnain Auto Saddar Rawalpindi",
+    template: "%s | Hasnain Auto Rawalpindi",
   },
   description:
     "Rawalpindi's premier auto accessories showroom in Saddar. Custom leatherette seat covers, 20,000 LM LED headlights, 7D floor mats, Octa-Core Android panels, ambient lighting & expert workshop installation. Order via WhatsApp.",
@@ -70,9 +70,9 @@ export default function RootLayout({
     "priceRange": "Rs. 1,000 - Rs. 50,000",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "1st Floor, Azhar Shaheed Auto Market, Kashmir Road",
-      "addressLocality": "Saddar",
-      "addressRegion": "Rawalpindi, Punjab",
+      "streetAddress": "1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar",
+      "addressLocality": "Rawalpindi",
+      "addressRegion": "Punjab",
       "postalCode": "46000",
       "addressCountry": "PK",
     },

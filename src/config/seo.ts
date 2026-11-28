@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { BUSINESS_CONFIG } from "@/config/business";
+
+export const DEFAULT_OG_IMAGE = {
+  url: "/images/products/rego-racing-led-01.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Rego Racing LED headlights at Hasnain Auto Saddar Rawalpindi",
+};
+
+type PageMetaInput = {
+  /** Page title without the brand suffix (the root layout template adds it). */
+  title: string;
+  description: string;
+  /** Path with leading and trailing slash, e.g. "/shop/". */
+  path: string;
+  /** Full <title> override, used where the brand is already in the title. */
+  absoluteTitle?: string;
+  image?: { url: string; alt: string };
+};
+
+/**
+ * One place that builds per-page metadata so the canonical URL, Open Graph
+ * and Twitter tags always describe the same page (a child `openGraph`
+ * object replaces the root one in Next.js, so every field is set here).
+ */
+export function pageMeta({ title, description, path, absoluteTitle, image }: PageMetaInput): Metadata {
+  const fullTitle = absoluteTitle ?? `${title} | ${BUSINESS_CONFIG.shortName} Rawalpindi`;
+  const images = [image ? { url: image.url, alt: image.alt } : DEFAULT_OG_IMAGE];
+  return {
+    title: absoluteTitle ? { absolute: absoluteTitle } : title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: "en_PK",
+      siteName: BUSINESS_CONFIG.name,
+      url: path,
+      title: fullTitle,
+      description,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: images.map((i) => i.url),
+    },
+  };
+}

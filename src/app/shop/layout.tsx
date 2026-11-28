@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/config/seo";
 
-export const metadata: Metadata = {
-  title: "Shop Auto Accessories & LED Headlights",
+export const metadata: Metadata = pageMeta({
+  title: "Shop Car LED Lights & Accessories",
   description:
-    "Browse 21+ in-stock items at Hasnain Auto Saddar: Rego & Mother LED kits, seat covers, 7D mats, and combos. Filter by H4, H11, 9005, vehicle fitment, and price.",
-  alternates: { canonical: "/shop" },
-};
+    "Shop LED headlights, fog lights and interior LED bulbs — Rego & Mother kits in H4, H11, 9005. See the price in Pakistan, filter by car, and order with Cash on Delivery.",
+  path: "/shop/",
+});
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
   return children;

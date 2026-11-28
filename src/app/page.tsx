@@ -5,13 +5,15 @@ import { VehicleSocketFinderHero } from "@/components/VehicleSocketFinderHero";
 import { CategoryShowcase } from "@/components/CategoryShowcase";
 import { HomeProductsShowcase } from "@/components/HomeProductsShowcase";
 import { ContactSection } from "@/components/ContactSection";
+import { pageMeta } from "@/config/seo";
 
-export const metadata: Metadata = {
-  title: "LED Headlights & Car Lights | Hasnain Auto Saddar Rawalpindi",
+export const metadata: Metadata = pageMeta({
+  title: "Car LED Headlights & Lights in Rawalpindi",
+  absoluteTitle: "Car LED Headlights & Lights in Rawalpindi | Hasnain Auto",
   description:
-    "Rego, Mother & copper LED headlights in Saddar — H4, H11, 9005. Cash on Delivery Pakistan, Canbus, 1-year warranty, WhatsApp order & workshop fitting.",
-  alternates: { canonical: "/" },
-};
+    "LED lights for car headlights, fog and interior — Rego, Mother & copper H4, H11, 9005 kits. Cash on Delivery across Pakistan, 1-year warranty, fitting in Saddar Rawalpindi.",
+  path: "/",
+});
 
 export default function HomePage() {
   return (

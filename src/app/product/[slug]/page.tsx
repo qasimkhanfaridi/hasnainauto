@@ -429,17 +429,22 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     },
     "offers": {
       "@type": "Offer",
-      "url": `${BUSINESS_CONFIG.meta.siteUrl}/product/${product.slug}`,
+      "url": `${BUSINESS_CONFIG.meta.siteUrl}/product/${product.slug}/`,
       "priceCurrency": "PKR",
       "price": baseUnitPrice,
       "availability": product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       "itemCondition": "https://schema.org/NewCondition",
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": product.rating,
-      "reviewCount": product.reviewCount,
-    },
+    // Only published when the product has real reviews; a 0-review rating is invalid markup.
+    ...(product.reviewCount > 0
+      ? {
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": product.rating,
+            "reviewCount": product.reviewCount,
+          },
+        }
+      : {}),
   };
 
   const breadcrumbJsonLd = {
@@ -606,13 +611,13 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     >
                       {slide.kind === "video" ? (
                         <>
-                          <Image src={product.images[1] || product.images[0]} alt="" fill className="object-cover" />
+                          <Image src={product.images[1] || product.images[0]} alt={`${product.name} video`} fill className="object-cover" />
                           <span className="absolute inset-0 flex items-center justify-center bg-black/35">
                             <Play className="w-6 h-6 text-white fill-white" />
                           </span>
                         </>
                       ) : (
-                        <Image src={slide.img} alt="" fill className="object-cover" />
+                        <Image src={slide.img} alt={`${product.name} photo ${sIdx + 1}`} fill className="object-cover" />
                       )}
                     </button>
                   ))}
