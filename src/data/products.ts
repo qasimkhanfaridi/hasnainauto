@@ -1247,6 +1247,8 @@ Key Features & Benefits:
     rating: 4.8,
     reviewCount: 42,
     images: [
+      "/images/products/airpress-marketing-02.jpg",
+      "/images/products/airpress-marketing-01.jpg",
       "/images/products/airpress-clip-on-01.jpg",
       "/images/products/airpress-clip-on-02.jpg",
       "/images/products/airpress-clip-on-03.jpg"
@@ -1302,6 +1304,8 @@ Key Features & Specifications:
     rating: 4.9,
     reviewCount: 19,
     images: [
+      "/images/products/airpress-marketing-01.jpg",
+      "/images/products/airpress-marketing-02.jpg",
       "/images/products/airpress-txr-01.jpg",
       "/images/products/airpress-txr-02.jpg",
       "/images/products/airpress-clip-on-01.jpg"
@@ -1359,7 +1363,11 @@ Key Features & Precision Craftsmanship:
     brand: "Hasnain Auto",
     rating: 4.8,
     reviewCount: 56,
-    images: ["/images/products/dashboard-velvet-mat-01.jpg"],
+    images: [
+      "/images/products/dashboard-mat-marketing-01.jpg",
+      "/images/products/dashboard-mat-marketing-02.jpg",
+      "/images/products/dashboard-velvet-mat-01.jpg"
+    ],
     features: [
       "Computerized laser cut for perfect AC vent & speaker fit",
       "Deep black anti-glare plush velvet fabric",
@@ -1415,7 +1423,11 @@ Key Features & Specifications:
     brand: "Hasnain Auto",
     rating: 4.7,
     reviewCount: 64,
-    images: ["/images/products/window-curtains-mesh-01.jpg"],
+    images: [
+      "/images/products/curtains-marketing-01.jpg",
+      "/images/products/window-curtains-mesh-01.jpg",
+      "/images/products/roller-curtains-02.jpg"
+    ],
     features: [
       "High-density dark breathable mesh fabric",
       "Flexible spring-memory steel outer frame",
@@ -1466,6 +1478,7 @@ Key Features & Luxury Engineering:
     rating: 4.9,
     reviewCount: 15,
     images: [
+      "/images/products/curtains-marketing-02.jpg",
       "/images/products/roller-curtains-01.jpg",
       "/images/products/roller-curtains-02.jpg"
     ],
@@ -1521,7 +1534,11 @@ Key Features & Specifications:
     brand: "Hasnain Auto",
     rating: 4.8,
     reviewCount: 51,
-    images: ["/images/products/7d-floor-mats-premium.jpg"],
+    images: [
+      "/images/products/floor-mats-marketing-01.jpg",
+      "/images/products/7d-floor-mats-premium.jpg",
+      "/images/products/tp-full-protection-mats.jpg"
+    ],
     features: [
       "High-rim deep dish traps water, mud & dust",
       "Reinforced driver foot heel pad",
@@ -1572,7 +1589,11 @@ Key Features & Extreme Durability:
     brand: "Hasnain Auto",
     rating: 5.0,
     reviewCount: 23,
-    images: ["/images/products/tp-full-protection-mats.jpg"],
+    images: [
+      "/images/products/floor-mats-marketing-02.jpg",
+      "/images/products/tp-full-protection-mats.jpg",
+      "/images/products/7d-floor-mats-premium.jpg"
+    ],
     features: [
       "Heavy-duty thermoplastic (TP) injection molded",
       "Extra deep dish spill-containment reservoirs",
