@@ -41,8 +41,7 @@ export const Footer: React.FC = () => {
               </div>
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed max-w-sm">
-              Premier automotive accessories showroom in Saddar, Rawalpindi.
-              LED headlights, laser fog projectors, and expert workshop installation.
+              Hasnain Auto Decoration & Accessories is Rawalpindi&apos;s established automotive aftermarket destination in Saddar. Custom car top covers, copper LED headlights, laser-cut dashboard mats, airpress &amp; workshop installation with nationwide Cash on Delivery.
             </p>
 
             {/* Payment icons */}

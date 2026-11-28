@@ -58,82 +58,110 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // LocalBusiness Schema structured data
-  const localBusinessJsonLd = {
+  // Comprehensive Disambiguated Entity Schema for Google Knowledge Graph, Wikidata & AI Search Engines
+  const entityJsonLd = {
     "@context": "https://schema.org",
-    "@type": "AutoPartsStore",
-    "name": BUSINESS_CONFIG.name,
-    "alternateName": [
-      "Hasnain Auto",
-      "Hasnain Auto Decoration",
-      "Hasnain Auto Rawalpindi",
-      "Hasnain Car Poshish Center",
-      "Hasnain Auto Decoration Accessories",
-    ],
-    "image": `${BUSINESS_CONFIG.meta.siteUrl}/images/products/rego-racing-led-01.jpg`,
-    "@id": `${BUSINESS_CONFIG.meta.siteUrl}/#store`,
-    "url": BUSINESS_CONFIG.meta.siteUrl,
-    "telephone": BUSINESS_CONFIG.phone,
-    "priceRange": "Rs. 1,000 - Rs. 50,000",
-    "currenciesAccepted": "PKR",
-    "paymentAccepted": [
-      "Cash",
-      "Cash on Delivery",
-      "Bank Transfer",
-      "JazzCash",
-      "Raast",
-      "Debit Card",
-      "Credit Card",
-    ],
-    "areaServed": [
-      { "@type": "City", "name": "Rawalpindi" },
-      { "@type": "City", "name": "Islamabad" },
-      { "@type": "AdministrativeArea", "name": "Punjab" },
-      { "@type": "Country", "name": "Pakistan" },
-    ],
-    "knowsAbout": [
-      "Car LED Headlights",
-      "Car Top Covers",
-      "Door Visors Airpress",
-      "Custom Dashboard Mats",
-      "Magnetic Car Sunshades",
-      "5D Floor Mats",
-      "TP Floor Mats",
-      "Car Seat Covers & Poshish",
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar",
-      "addressLocality": "Rawalpindi",
-      "addressRegion": "Punjab",
-      "postalCode": "46000",
-      "addressCountry": "PK",
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 33.5920197,
-      "longitude": 73.0514102,
-    },
-    "hasMap": "https://maps.google.com/?q=Azhar+Shaheed+Auto+Market+Kashmir+Road+Saddar+Rawalpindi",
-    "openingHoursSpecification": [
+    "@graph": [
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "10:30",
-        "closes": "22:00",
+        "@type": ["AutoPartsStore", "AutomotiveBusiness", "LocalBusiness", "Organization"],
+        "@id": `${BUSINESS_CONFIG.meta.siteUrl}/#entity`,
+        "name": "Hasnain Auto Decoration & Accessories",
+        "legalName": "Hasnain Auto Decoration",
+        "alternateName": [
+          "Hasnain Auto Decoration",
+          "Hasnain Auto",
+          "Hasnain Auto Rawalpindi",
+          "Hasnain Auto Saddar",
+          "Hasnain Car Poshish Center",
+          "Hasnain Auto Decoration Accessories",
+        ],
+        "disambiguatingDescription":
+          "Hasnain Auto Decoration & Accessories is a well-known automotive aftermarket retail store, car lighting specialist, and custom upholstery poshish workshop established in Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi, Pakistan.",
+        "description":
+          "Rawalpindi's premier auto accessories and car decoration showroom in Saddar. Custom-fit car top covers, copper LED headlights, laser-cut dashboard mats, OEM clip-on airpress, 5D/TP floor mats, and expert workshop installation. Cash on Delivery across Pakistan.",
+        "url": BUSINESS_CONFIG.meta.siteUrl,
+        "logo": `${BUSINESS_CONFIG.meta.siteUrl}/images/hasnain-auto-logo-lockup.jpg`,
+        "image": `${BUSINESS_CONFIG.meta.siteUrl}/images/products/top-cover-marketing-01.jpg`,
+        "telephone": BUSINESS_CONFIG.phone,
+        "priceRange": "Rs. 1,000 - Rs. 50,000",
+        "currenciesAccepted": "PKR",
+        "paymentAccepted": [
+          "Cash",
+          "Cash on Delivery",
+          "Bank Transfer",
+          "JazzCash",
+          "Raast",
+          "Debit Card",
+          "Credit Card",
+        ],
+        "areaServed": [
+          { "@type": "City", "name": "Rawalpindi" },
+          { "@type": "City", "name": "Islamabad" },
+          { "@type": "AdministrativeArea", "name": "Punjab" },
+          { "@type": "Country", "name": "Pakistan" },
+        ],
+        "knowsAbout": [
+          "Car LED Headlights",
+          "Car Top Covers",
+          "Door Visors Airpress",
+          "Custom Dashboard Mats",
+          "Magnetic Car Sunshades",
+          "5D Floor Mats",
+          "TP Floor Mats",
+          "Car Seat Covers & Poshish",
+          "Auto Decoration Saddar Rawalpindi",
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar",
+          "addressLocality": "Rawalpindi",
+          "addressRegion": "Punjab",
+          "postalCode": "46000",
+          "addressCountry": "PK",
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 33.5920197,
+          "longitude": 73.0514102,
+        },
+        "hasMap": "https://maps.google.com/?q=Azhar+Shaheed+Auto+Market+Kashmir+Road+Saddar+Rawalpindi",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "10:30",
+            "closes": "22:00",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Sunday",
+            "opens": "13:00",
+            "closes": "20:00",
+          },
+        ],
+        "sameAs": [
+          BUSINESS_CONFIG.social.facebook,
+          BUSINESS_CONFIG.social.tiktok,
+          BUSINESS_CONFIG.social.instagram,
+          "https://www.google.com/search?kgmid=/g/11jhy2vn7_",
+        ],
+        "slogan": "Rawalpindi's Leading Automotive Accessories & Car Lighting Center",
       },
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Sunday",
-        "opens": "13:00",
-        "closes": "20:00",
+        "@type": "WebSite",
+        "@id": `${BUSINESS_CONFIG.meta.siteUrl}/#website`,
+        "url": BUSINESS_CONFIG.meta.siteUrl,
+        "name": "Hasnain Auto Decoration & Accessories",
+        "alternateName": "Hasnain Auto Decoration",
+        "publisher": {
+          "@id": `${BUSINESS_CONFIG.meta.siteUrl}/#entity`,
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": `${BUSINESS_CONFIG.meta.siteUrl}/shop?search={search_term_string}`,
+          "query-input": "required name=search_term_string",
+        },
       },
-    ],
-    "sameAs": [
-      BUSINESS_CONFIG.social.facebook,
-      BUSINESS_CONFIG.social.tiktok,
-      BUSINESS_CONFIG.social.instagram,
-      "https://www.google.com/search?kgmid=/g/11jhy2vn7_",
     ],
   };
 
@@ -190,7 +218,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(entityJsonLd) }}
         />
         <script
           type="application/ld+json"
