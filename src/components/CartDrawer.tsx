@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { X, Trash2, Plus, Minus, ShoppingBag, CreditCard, ArrowRight, Flame, Timer } from "lucide-react";
+import { X, Trash2, Plus, Minus, ShoppingBag, Flame, Timer } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { BUSINESS_CONFIG } from "@/config/business";
@@ -21,16 +20,10 @@ const WHATSAPP_PATH =
 const DEAL_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 export const CartDrawer: React.FC = () => {
-  const router = useRouter();
   const { items, updateQuantity, removeFromCart, cartSubtotal, isCartOpen, closeCart } = useCart();
   const { selectedVehicle } = useVehicle();
 
-  const [customerName, setCustomerName] = useState("");
-  const [customerPhone, setCustomerPhone] = useState("");
-  const [city, setCity] = useState("Rawalpindi");
-  const [address, setAddress] = useState("");
   const [deliveryMethod, setDeliveryMethod] = useState<"pickup" | "delivery">("pickup");
-  const [notes, setNotes] = useState("");
 
   // 2026-11-17 (sumair): close the cart with the Escape key. Guard AFTER all hooks (never before).
   useEffect(() => {
@@ -110,19 +103,13 @@ export const CartDrawer: React.FC = () => {
 
   if (!visible) return null;
 
-  const handleWhatsAppCheckout = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleWhatsAppCheckout = () => {
     if (items.length === 0) return;
 
     const url = createCartWhatsAppUrl({
       items,
-      customerName: customerName || "Valued Customer",
-      customerPhone,
-      city,
-      address: deliveryMethod === "pickup" ? "Store Pickup: Saddar Auto Market" : address,
       deliveryMethod,
       selectedVehicle,
-      notes,
     });
 
     window.open(url, "_blank");
@@ -331,94 +318,41 @@ export const CartDrawer: React.FC = () => {
                   })}
                 </div>
 
-                {/* Order Form */}
-                <div className="pt-4 border-t border-gray-200 space-y-3">
-                  <div className="text-xs font-black text-carbon-900 uppercase tracking-wider">
-                    WhatsApp Order Details
+                {/* Delivery Choice & Vehicle Attachment */}
+                <div className="pt-3 border-t border-gray-200 space-y-2.5">
+                  <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                    Fulfillment Preference:
                   </div>
 
-                  {/* Delivery Choice */}
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <button
                       type="button"
                       onClick={() => setDeliveryMethod("pickup")}
-                      className={`p-2.5 rounded-xl border text-center transition-all font-semibold ${
+                      className={`p-2 rounded-xl border text-center transition-all font-semibold ${
                         deliveryMethod === "pickup"
                           ? "bg-red-light border-red-brand text-red-brand"
                           : "bg-white border-gray-200 text-gray-500 hover:border-gray-300"
                       }`}
                     >
-                      🏬 Saddar Pickup (Free)
+                      🏬 Saddar Showroom (Free Fitting)
                     </button>
                     <button
                       type="button"
                       onClick={() => setDeliveryMethod("delivery")}
-                      className={`p-2.5 rounded-xl border text-center transition-all font-semibold ${
+                      className={`p-2 rounded-xl border text-center transition-all font-semibold ${
                         deliveryMethod === "delivery"
                           ? "bg-red-light border-red-brand text-red-brand"
                           : "bg-white border-gray-200 text-gray-500 hover:border-gray-300"
                       }`}
                     >
-                      🚚 Courier Delivery
+                      🚚 Nationwide COD Delivery
                     </button>
                   </div>
 
-                  {/* Customer Name */}
-                  <input
-                    type="text"
-                    placeholder="Your Full Name *"
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    className="w-full h-10 px-3 bg-white border border-gray-200 rounded-xl text-xs text-carbon-900 placeholder-gray-400 focus:outline-none focus:border-red-brand transition-colors"
-                  />
-
-                  {/* Phone */}
-                  <input
-                    type="tel"
-                    placeholder="Phone / WhatsApp Number *"
-                    value={customerPhone}
-                    onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="w-full h-10 px-3 bg-white border border-gray-200 rounded-xl text-xs text-carbon-900 placeholder-gray-400 focus:outline-none focus:border-red-brand transition-colors"
-                  />
-
-                  {/* Address (if delivery) */}
-                  {deliveryMethod === "delivery" && (
-                    <div className="space-y-2">
-                      <div className="grid grid-cols-2 gap-2">
-                        <select
-                          value={city}
-                          onChange={(e) => setCity(e.target.value)}
-                          className="h-10 px-2.5 bg-white border border-gray-200 rounded-xl text-xs text-carbon-900 focus:outline-none focus:border-red-brand"
-                        >
-                          <option value="Rawalpindi">Rawalpindi</option>
-                          <option value="Islamabad">Islamabad</option>
-                          <option value="Wah Cantt">Wah Cantt</option>
-                          <option value="Other City">Other City</option>
-                        </select>
-                        <input
-                          type="text"
-                          placeholder="Sector / Area"
-                          value={address}
-                          onChange={(e) => setAddress(e.target.value)}
-                          className="h-10 px-3 bg-white border border-gray-200 rounded-xl text-xs text-carbon-900 placeholder-gray-400 focus:outline-none focus:border-red-brand"
-                        />
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Notes */}
-                  <textarea
-                    rows={2}
-                    placeholder="Order notes (vehicle model, fitting request, etc.)"
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    className="w-full p-2.5 bg-white border border-gray-200 rounded-xl text-xs text-carbon-900 placeholder-gray-400 focus:outline-none focus:border-red-brand resize-none transition-colors"
-                  />
-
                   {selectedVehicle && (
-                    <div className="p-2 rounded-lg bg-red-light border border-red-soft text-[11px] text-red-brand font-medium flex items-center justify-between">
-                      <span>Vehicle: {selectedVehicle.make} {selectedVehicle.model} {selectedVehicle.year || ""}</span>
-                      <span className="font-bold">✓ Attached</span>
+                    <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-700 font-medium flex items-center justify-between">
+                      <span className="truncate">🚗 {selectedVehicle.make} {selectedVehicle.model} {selectedVehicle.year || ""}</span>
+                      <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Attached</span>
                     </div>
                   )}
                 </div>
@@ -426,49 +360,38 @@ export const CartDrawer: React.FC = () => {
             )}
           </div>
 
-          {/* Footer */}
+          {/* Footer — 1-Click WhatsApp Instant Order */}
           {items.length > 0 && (
             <div className="p-4 sm:p-5 border-t border-gray-200 bg-white space-y-3">
-              {/* Total */}
+              {/* Total Summary */}
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Total:</span>
-                <span className="text-xl font-black text-red-brand">
+                <div>
+                  <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block">Estimated Total:</span>
+                  <span className="text-[11px] text-emerald-600 font-semibold">✓ Free Showroom Fitting</span>
+                </div>
+                <span className="text-2xl font-black text-red-brand">
                   {BUSINESS_CONFIG.currency.symbol} {cartSubtotal.toLocaleString()}
                 </span>
               </div>
 
-              {/* Checkout */}
-              <button
-                type="button"
-                onClick={() => {
-                  closeCart();
-                  router.push("/checkout");
-                }}
-                className="w-full py-3.5 px-4 rounded-xl bg-red-brand hover:bg-red-dark text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-red-glow transition-all"
-              >
-                <CreditCard className="w-4 h-4" />
-                <span>PROCEED TO CHECKOUT</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-
-              {/* WhatsApp */}
+              {/* Direct WhatsApp Checkout Button */}
               <button
                 type="button"
                 onClick={handleWhatsAppCheckout}
-                className="w-full py-3 px-4 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-whatsapp-glow transition-all"
+                className="w-full py-4 px-4 rounded-2xl bg-whatsapp hover:bg-whatsapp-hover text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-whatsapp-glow transition-all hover:scale-[1.01]"
               >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
-                <span>ORDER VIA WHATSAPP</span>
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 shrink-0" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
+                <span>ORDER ON WHATSAPP</span>
               </button>
 
               <div className="text-center text-[10px] text-gray-400">
-                Cash on Delivery • Meezan Bank IBFT • JazzCash
+                ⚡ Instant WhatsApp Chat • Cash on Delivery • 1-Year Warranty
               </div>
 
               <button
                 type="button"
                 onClick={closeCart}
-                className="w-full py-2 text-center text-xs font-bold text-gray-400 hover:text-gray-700 uppercase tracking-wider transition-colors"
+                className="w-full py-1 text-center text-xs font-bold text-gray-400 hover:text-gray-700 uppercase tracking-wider transition-colors"
               >
                 Continue Shopping
               </button>

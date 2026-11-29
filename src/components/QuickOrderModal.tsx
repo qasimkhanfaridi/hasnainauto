@@ -17,8 +17,6 @@ interface QuickOrderModalProps {
 export const QuickOrderModal: React.FC<QuickOrderModalProps> = ({ isOpen, onClose }) => {
   const { selectedVehicle } = useVehicle();
 
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
   const [carMake, setCarMake] = useState(selectedVehicle?.make || "");
   const [carModel, setCarModel] = useState(selectedVehicle?.model || "");
   const [carYear, setCarYear] = useState(selectedVehicle?.year ? String(selectedVehicle.year) : "");
@@ -29,11 +27,11 @@ export const QuickOrderModal: React.FC<QuickOrderModalProps> = ({ isOpen, onClos
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !requirement) return;
+    if (!requirement) return;
 
     const url = createQuickOrderWhatsAppUrl({
-      name,
-      phone,
+      name: "Customer",
+      phone: "",
       carMake,
       carModel,
       carYear,
@@ -59,54 +57,38 @@ export const QuickOrderModal: React.FC<QuickOrderModalProps> = ({ isOpen, onClos
         </button>
 
         <div className="space-y-2 mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-brand/10 border border-amber-brand/30 text-amber-brand text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Fast Consultation & Order</span>
+            <span>Instant 1-Click WhatsApp Inquiries</span>
           </div>
           <h2 className="text-2xl font-black text-white uppercase tracking-tight">
-            QUICK WHATSAPP ORDER
+            QUICK WHATSAPP INQUIRY
           </h2>
           <p className="text-xs text-silver-400">
-            Tell us what you need for your vehicle. We will respond directly with available designs, prices, and fitment details.
+            Select what you need for your vehicle. Tap below to chat instantly with our Saddar showroom team on WhatsApp.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3.5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-[11px] font-bold text-silver-300 uppercase tracking-wider mb-1">
-                Your Name *
-              </label>
-              <input
-                type="text"
-                required
-                placeholder="e.g. Ali Khan"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full h-11 px-3.5 bg-carbon-950 border border-white/10 rounded-xl text-xs text-white placeholder-silver-500 focus:outline-none focus:border-amber-brand"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-bold text-silver-300 uppercase tracking-wider mb-1">
-                Phone / WhatsApp *
-              </label>
-              <input
-                type="tel"
-                required
-                placeholder="0312 XXXXXXX"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full h-11 px-3.5 bg-carbon-950 border border-white/10 rounded-xl text-xs text-white placeholder-silver-500 focus:outline-none focus:border-amber-brand"
-              />
-            </div>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-[11px] font-bold text-silver-300 uppercase tracking-wider mb-1">
+              What accessory or part do you need? *
+            </label>
+            <input
+              type="text"
+              required
+              placeholder="e.g. LED Headlights, Car Top Cover, TXR Airpress, Floor Mats"
+              value={requirement}
+              onChange={(e) => setRequirement(e.target.value)}
+              className="w-full h-11 px-3.5 bg-carbon-950 border border-white/10 rounded-xl text-xs text-white placeholder-silver-500 focus:outline-none focus:border-emerald-500"
+            />
           </div>
 
           {/* Car details */}
           <div className="p-3.5 rounded-xl bg-carbon-950 border border-white/5 space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-amber-brand uppercase tracking-wider">
-              <Car className="w-4 h-4" />
-              <span>Vehicle Details</span>
+            <div className="flex items-center gap-1.5 text-xs font-bold text-silver-300 uppercase tracking-wider">
+              <Car className="w-4 h-4 text-emerald-400" />
+              <span>Your Vehicle (Optional)</span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               <input
@@ -114,58 +96,44 @@ export const QuickOrderModal: React.FC<QuickOrderModalProps> = ({ isOpen, onClos
                 placeholder="Make (e.g. Toyota)"
                 value={carMake}
                 onChange={(e) => setCarMake(e.target.value)}
-                className="h-9 px-2.5 bg-carbon-900 border border-white/10 rounded-lg text-xs text-white placeholder-silver-500 focus:outline-none focus:border-amber-brand"
+                className="h-9 px-2.5 bg-carbon-900 border border-white/10 rounded-lg text-xs text-white placeholder-silver-500 focus:outline-none focus:border-emerald-500"
               />
               <input
                 type="text"
                 placeholder="Model (e.g. Corolla)"
                 value={carModel}
                 onChange={(e) => setCarModel(e.target.value)}
-                className="h-9 px-2.5 bg-carbon-900 border border-white/10 rounded-lg text-xs text-white placeholder-silver-500 focus:outline-none focus:border-amber-brand"
+                className="h-9 px-2.5 bg-carbon-900 border border-white/10 rounded-lg text-xs text-white placeholder-silver-500 focus:outline-none focus:border-emerald-500"
               />
               <input
                 type="text"
-                placeholder="Year (e.g. 2018)"
+                placeholder="Year (e.g. 2021)"
                 value={carYear}
                 onChange={(e) => setCarYear(e.target.value)}
-                className="h-9 px-2.5 bg-carbon-900 border border-white/10 rounded-lg text-xs text-white placeholder-silver-500 focus:outline-none focus:border-amber-brand"
+                className="h-9 px-2.5 bg-carbon-900 border border-white/10 rounded-lg text-xs text-white placeholder-silver-500 focus:outline-none focus:border-emerald-500"
               />
             </div>
           </div>
 
           <div>
             <label className="block text-[11px] font-bold text-silver-300 uppercase tracking-wider mb-1">
-              Product / Requirement *
-            </label>
-            <input
-              type="text"
-              required
-              placeholder="e.g. Leatherette Seat Covers, 9-inch Android Panel, LED Headlights"
-              value={requirement}
-              onChange={(e) => setRequirement(e.target.value)}
-              className="w-full h-11 px-3.5 bg-carbon-950 border border-white/10 rounded-xl text-xs text-white placeholder-silver-500 focus:outline-none focus:border-amber-brand"
-            />
-          </div>
-
-          <div>
-            <label className="block text-[11px] font-bold text-silver-300 uppercase tracking-wider mb-1">
-              Additional Details / Color Preference
+              Additional Details / Questions (Optional)
             </label>
             <textarea
               rows={2}
-              placeholder="Specific design, installation at Saddar store, or home delivery..."
+              placeholder="e.g. Need fitting at your Saddar store, or shipping to Lahore..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full p-3 bg-carbon-950 border border-white/10 rounded-xl text-xs text-white placeholder-silver-500 focus:outline-none focus:border-amber-brand resize-none"
+              className="w-full p-3 bg-carbon-950 border border-white/10 rounded-xl text-xs text-white placeholder-silver-500 focus:outline-none focus:border-emerald-500 resize-none"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full py-3.5 px-4 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-carbon-950 font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-whatsapp-glow transition-all"
+            className="w-full py-4 px-4 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-whatsapp-glow transition-all hover:scale-[1.01]"
           >
-            <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
-            <span>SEND REQUEST ON WHATSAPP</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 shrink-0" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
+            <span>CHAT ON WHATSAPP</span>
           </button>
         </form>
       </div>

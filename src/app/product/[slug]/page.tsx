@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound, useRouter } from "next/navigation";
+import { notFound } from "next/navigation";
 import { Archivo_Black } from "next/font/google";
 import { 
   Star, 
@@ -18,7 +18,6 @@ import {
   Sparkles,
   Layers,
   Palette,
-  Zap,
   Maximize2,
   Play,
   Minus,
@@ -187,8 +186,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     notFound();
   }
 
-  const router = useRouter();
-  const { addToCart } = useCart();
+  const { addToCart, openCart } = useCart();
   const { selectedVehicle, getCompatibilityBadge } = useVehicle();
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -282,14 +280,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const reviewWhatsAppUrl = `https://wa.me/${BUSINESS_CONFIG.whatsappRaw}?text=${encodeURIComponent(
     `Assalam-o-Alaikum ${BUSINESS_CONFIG.name},\n\nI want to write a review for *${product.name}*:\n\n*Rating:* ${"★".repeat(reviewRating)}${"☆".repeat(5 - reviewRating)}\n*Name:* ${reviewName || "Customer"}\n*Review:* ${reviewText}`
   )}`;
-
-  const handleBuyNow = () => {
-    const variantStr = product.isSeatCover
-      ? `${selectedQuality.label} | ${selectedColor.color}`
-      : selectedVariant;
-    addToCart(product, quantity, variantStr, baseUnitPrice, fitment);
-    router.push("/checkout");
-  };
 
   // Seat Cover specific configurator state
   const [selectedQuality, setSelectedQuality] = useState<SeatCoverQuality>(
@@ -952,37 +942,32 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => addToCart(product, quantity, product.isSeatCover ? `${selectedQuality.label} | ${selectedColor.color}` : selectedVariant, baseUnitPrice, fitment)}
-                    className="flex-1 min-w-0 py-2.5 px-2 sm:px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-[10px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 sm:gap-2 border border-red-600 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
-                  >
-                    <ShoppingBag className="w-4 h-4 hidden sm:block" />
-                    <span className="whitespace-nowrap">Add To Cart</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleBuyNow}
-                    className="flex-1 min-w-0 py-2.5 px-2 sm:px-4 rounded-xl bg-white dark:bg-carbon-900 hover:bg-gray-50 dark:hover:bg-carbon-850 text-gray-900 dark:text-white font-black text-[10px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 sm:gap-2 border border-gray-900 dark:border-white/40 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
-                  >
-                    <Zap className="w-4 h-4 hidden sm:block" />
-                    <span className="whitespace-nowrap">Buy It Now</span>
-                  </button>
-
-                  {/* WhatsApp icon — real WhatsApp logo, hover transition (scale + shadow). */}
+                  {/* Order on WhatsApp Button (Direct & Instant) */}
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 sm:w-12 shrink-0 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 hover:bg-emerald-100 hover:scale-110 hover:shadow-md flex items-center justify-center transition-all duration-300 shadow-sm"
-                    aria-label="Order on WhatsApp"
-                    title="Order on WhatsApp"
+                    className="flex-1 min-w-0 py-3.5 px-3 sm:px-5 rounded-2xl bg-whatsapp hover:bg-whatsapp-hover text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-whatsapp-glow transition-all duration-300 hover:scale-[1.01]"
                   >
-                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 shrink-0" aria-hidden="true">
                       <path d={WHATSAPP_PATH} />
                     </svg>
+                    <span className="whitespace-nowrap">Order on WhatsApp</span>
                   </a>
+
+                  {/* Add To Cart (Multi-item shopping) */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      addToCart(product, quantity, product.isSeatCover ? `${selectedQuality.label} | ${selectedColor.color}` : selectedVariant, baseUnitPrice, fitment);
+                      openCart();
+                    }}
+                    className="py-3.5 px-3 sm:px-5 rounded-2xl bg-gray-100 dark:bg-carbon-800 hover:bg-gray-200 dark:hover:bg-carbon-700 text-gray-900 dark:text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-gray-300 dark:border-white/10 transition-all duration-300 shrink-0"
+                    title="Add to shopping cart"
+                  >
+                    <ShoppingBag className="w-4 h-4" />
+                    <span className="hidden sm:inline">Add To Cart</span>
+                  </button>
                 </div>
               </div>
 
@@ -1335,14 +1320,15 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   <Plus className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <button
-                type="button"
-                onClick={() => addToCart(product, quantity, product.isSeatCover ? `${selectedQuality.label} | ${selectedColor.color}` : selectedVariant, baseUnitPrice, fitment)}
-                className="py-2.5 px-4 sm:px-6 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-red-600 transition-all duration-300 hover:shadow-md shrink-0"
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2.5 px-4 sm:px-6 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-whatsapp-glow transition-all duration-300 shrink-0"
               >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Add To Cart</span>
-              </button>
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
+                <span>Order on WhatsApp</span>
+              </a>
             </div>
           </div>
           </>

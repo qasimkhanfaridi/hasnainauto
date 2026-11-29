@@ -20,11 +20,11 @@ export interface CartOrderDetails {
     beam?: string;
     socket?: string;
   }[];
-  customerName: string;
-  customerPhone: string;
-  city: string;
-  address: string;
-  deliveryMethod: "pickup" | "delivery";
+  customerName?: string;
+  customerPhone?: string;
+  city?: string;
+  address?: string;
+  deliveryMethod?: "pickup" | "delivery";
   selectedVehicle?: SelectedVehicle | null;
   notes?: string;
 }
@@ -92,7 +92,7 @@ Thank you.`;
  * Creates multi-item Cart WhatsApp order link
  */
 export function createCartWhatsAppUrl(details: CartOrderDetails): string {
-  const { items, customerName, customerPhone, city, address, deliveryMethod, selectedVehicle, notes } = details;
+  const { items, selectedVehicle, deliveryMethod, city, notes } = details;
 
   const itemsList = items
     .map((item, index) => {
@@ -101,9 +101,9 @@ export function createCartWhatsAppUrl(details: CartOrderDetails): string {
       const extra = item.customDetails ? ` (${item.customDetails})` : "";
       const fit = [item.beam ? `Beam: ${item.beam}` : "", item.socket ? `Socket: ${item.socket}` : ""].filter(Boolean).join(" · ");
       const fitStr = fit ? ` (${fit})` : "";
-      return `${index + 1}. *${item.product.name}*${variant}${extra}${fitStr} × ${item.quantity} = ${BUSINESS_CONFIG.currency.symbol} ${price.toLocaleString()}`;
+      return `${index + 1}. *${item.product.name}*${variant}${extra}${fitStr}\n   • Qty: ${item.quantity} × Rs. ${(item.finalPrice || item.product.salePrice || item.product.price).toLocaleString()} = *Rs. ${price.toLocaleString()}*`;
     })
-    .join("\n");
+    .join("\n\n");
 
   const grandTotal = items.reduce(
     (sum, item) => sum + (item.finalPrice || item.product.salePrice || item.product.price) * item.quantity,
@@ -112,29 +112,25 @@ export function createCartWhatsAppUrl(details: CartOrderDetails): string {
 
   const vehicleStr = selectedVehicle && selectedVehicle.make
     ? `${selectedVehicle.make} ${selectedVehicle.model} ${selectedVehicle.year || ""}`.trim()
-    : "Not Specified";
+    : "";
 
   const deliveryStr = deliveryMethod === "pickup"
-    ? "🏬 Store Pickup at Saddar, Rawalpindi"
-    : `🚚 Delivery to ${city || "Address"}`;
+    ? "🏬 Store Pickup (Saddar, Rawalpindi)"
+    : city ? `🚚 Courier Delivery to ${city}` : "🚚 Cash on Delivery (COD)";
 
   const text = `Assalam-o-Alaikum ${BUSINESS_CONFIG.name},
 
-*NEW ORDER REQUEST*
--------------------------------
-${itemsList}
--------------------------------
-*Total Amount:* ${BUSINESS_CONFIG.currency.symbol} ${grandTotal.toLocaleString()}
-*Delivery Option:* ${deliveryStr}
+I want to place an order for the following items:
 
-*Customer Details:*
-• *Name:* ${customerName || "Customer"}
-• *Phone:* ${customerPhone || "N/A"}
-• *City:* ${city || "Rawalpindi / Islamabad"}
-• *Address:* ${address || "Store Pickup / Pending"}
-• *Vehicle:* ${vehicleStr}
-${notes ? `• *Special Notes:* ${notes}\n` : ""}
-Please confirm the order and dispatch timeline.`;
+------------------------------------
+${itemsList}
+------------------------------------
+*Total Calculated Price:* ${BUSINESS_CONFIG.currency.symbol} ${grandTotal.toLocaleString()}
+*Delivery Preference:* ${deliveryStr}
+${vehicleStr ? `*My Car:* ${vehicleStr}\n` : ""}${notes ? `*Notes:* ${notes}\n` : ""}
+Please confirm availability and dispatch details.
+
+Thank you!`;
 
   return `https://wa.me/${BUSINESS_CONFIG.whatsappRaw}?text=${encodeURIComponent(text)}`;
 }
@@ -143,17 +139,14 @@ Please confirm the order and dispatch timeline.`;
  * Creates Quick WhatsApp Order / Quote link
  */
 export function createQuickOrderWhatsAppUrl(details: QuickOrderDetails): string {
-  const vehicleStr = `${details.carMake} ${details.carModel} ${details.carYear}`.trim() || "Unspecified Car";
+  const vehicleStr = `${details.carMake} ${details.carModel} ${details.carYear}`.trim();
 
   const text = `Assalam-o-Alaikum ${BUSINESS_CONFIG.name},
 
-*QUICK INQUIRY / CUSTOM QUOTE*
-• *Customer Name:* ${details.name}
-• *Phone Number:* ${details.phone}
-• *Vehicle:* ${vehicleStr}
-• *Accessory Needed:* ${details.requirement}
-${details.message ? `• *Details:* ${details.message}\n` : ""}
-Please guide me with the available options, price, and fitment. Thank you!`;
+I want to inquire about:
+*Requirement / Product:* ${details.requirement}
+${vehicleStr ? `*Vehicle:* ${vehicleStr}\n` : ""}${details.message ? `*Notes:* ${details.message}\n` : ""}
+Please share available options, pricing, and fitment. Thank you!`;
 
   return `https://wa.me/${BUSINESS_CONFIG.whatsappRaw}?text=${encodeURIComponent(text)}`;
 }
