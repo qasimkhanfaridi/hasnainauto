@@ -925,17 +925,17 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="w-7 sm:w-9 h-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors disabled:opacity-40"
+                      className="w-6 sm:w-8 h-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors disabled:opacity-40"
                       disabled={quantity <= 1}
                       aria-label="Decrease quantity"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
-                    <span className="w-6 sm:w-8 text-center text-xs sm:text-sm font-black text-gray-900 dark:text-white">{quantity}</span>
+                    <span className="w-5 sm:w-7 text-center text-xs sm:text-sm font-black text-gray-900 dark:text-white">{quantity}</span>
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.min(99, q + 1))}
-                      className="w-7 sm:w-9 h-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+                      className="w-6 sm:w-8 h-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
                       aria-label="Increase quantity"
                     >
                       <Plus className="w-4 h-4" />
@@ -947,12 +947,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 min-w-0 py-3.5 px-3 sm:px-5 rounded-2xl bg-whatsapp hover:bg-whatsapp-hover text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-whatsapp-glow transition-all duration-300 hover:scale-[1.01]"
+                    className="flex-[1.4] min-w-0 py-3.5 px-2 sm:px-4 rounded-2xl bg-whatsapp hover:bg-whatsapp-hover text-white font-black text-[11px] sm:text-[13px] uppercase tracking-wide flex items-center justify-center gap-1.5 shadow-whatsapp-glow transition-all duration-300 hover:scale-[1.01]"
                   >
-                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" aria-hidden="true">
                       <path d={WHATSAPP_PATH} />
                     </svg>
-                    <span className="whitespace-nowrap">Order on WhatsApp</span>
+                    <span className="whitespace-nowrap leading-none">Order on WhatsApp</span>
                   </a>
 
                   {/* Add To Cart (Multi-item shopping) */}
@@ -962,7 +962,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       addToCart(product, quantity, product.isSeatCover ? `${selectedQuality.label} | ${selectedColor.color}` : selectedVariant, baseUnitPrice, fitment);
                       openCart();
                     }}
-                    className="py-3.5 px-3 sm:px-5 rounded-2xl bg-gray-100 dark:bg-carbon-800 hover:bg-gray-200 dark:hover:bg-carbon-700 text-gray-900 dark:text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-gray-300 dark:border-white/10 transition-all duration-300 shrink-0"
+                    className="py-3.5 px-2.5 sm:px-4 rounded-2xl bg-gray-100 dark:bg-carbon-800 hover:bg-gray-200 dark:hover:bg-carbon-700 text-gray-900 dark:text-white font-black text-[11px] uppercase tracking-wide flex items-center justify-center gap-1.5 border border-gray-300 dark:border-white/10 transition-all duration-300 shrink-0"
                     title="Add to shopping cart"
                   >
                     <ShoppingBag className="w-4 h-4" />
