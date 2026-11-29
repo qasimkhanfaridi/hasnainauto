@@ -1174,10 +1174,6 @@ Chinese Fur covers provide exceptional scratch protection and water repellency; 
     rating: 4.9,
     reviewCount: 38,
     images: [
-      "/images/products/top-cover-marketing-02.jpg",
-      "/images/products/top-cover-marketing-04.jpg",
-      "/images/products/top-cover-marketing-03.jpg",
-      "/images/products/top-cover-marketing-01.jpg",
       "/images/products/top-cover-01.jpg",
       "/images/products/top-cover-03.jpg"
     ],
@@ -1247,11 +1243,10 @@ Key Features & Benefits:
     rating: 4.8,
     reviewCount: 42,
     images: [
-      "/images/products/airpress-marketing-02.jpg",
-      "/images/products/airpress-marketing-01.jpg",
       "/images/products/airpress-clip-on-01.jpg",
       "/images/products/airpress-clip-on-02.jpg",
-      "/images/products/airpress-clip-on-03.jpg"
+      "/images/products/airpress-clip-on-03.jpg",
+      "/images/products/airpress-txr-clean-studio.jpg"
     ],
     features: [
       "Stainless steel OEM locking clips + automotive tape",
@@ -1304,11 +1299,10 @@ Key Features & Specifications:
     rating: 4.9,
     reviewCount: 19,
     images: [
-      "/images/products/airpress-marketing-01.jpg",
-      "/images/products/airpress-marketing-02.jpg",
+      "/images/products/airpress-txr-clean-studio.jpg",
+      "/images/products/airpress-txr-installed.jpg",
       "/images/products/airpress-txr-01.jpg",
-      "/images/products/airpress-txr-02.jpg",
-      "/images/products/airpress-clip-on-01.jpg"
+      "/images/products/airpress-txr-02.jpg"
     ],
     features: [
       "Original TXR heavy-gauge injection molded acrylic",
@@ -1364,8 +1358,7 @@ Key Features & Precision Craftsmanship:
     rating: 4.8,
     reviewCount: 56,
     images: [
-      "/images/products/dashboard-mat-marketing-01.jpg",
-      "/images/products/dashboard-mat-marketing-02.jpg",
+      "/images/products/dashboard-velvet-mat-installed.jpg",
       "/images/products/dashboard-velvet-mat-01.jpg"
     ],
     features: [
@@ -1424,9 +1417,8 @@ Key Features & Specifications:
     rating: 4.7,
     reviewCount: 64,
     images: [
-      "/images/products/curtains-marketing-01.jpg",
-      "/images/products/window-curtains-mesh-01.jpg",
-      "/images/products/roller-curtains-02.jpg"
+      "/images/products/window-curtains-magnetic-installed.jpg",
+      "/images/products/window-curtains-mesh-01.jpg"
     ],
     features: [
       "High-density dark breathable mesh fabric",
@@ -1478,7 +1470,6 @@ Key Features & Luxury Engineering:
     rating: 4.9,
     reviewCount: 15,
     images: [
-      "/images/products/curtains-marketing-02.jpg",
       "/images/products/roller-curtains-01.jpg",
       "/images/products/roller-curtains-02.jpg"
     ],
@@ -1535,9 +1526,8 @@ Key Features & Specifications:
     rating: 4.8,
     reviewCount: 51,
     images: [
-      "/images/products/floor-mats-marketing-01.jpg",
-      "/images/products/7d-floor-mats-premium.jpg",
-      "/images/products/tp-full-protection-mats.jpg"
+      "/images/products/floor-mats-5d-studio.jpg",
+      "/images/products/7d-floor-mats-premium.jpg"
     ],
     features: [
       "High-rim deep dish traps water, mud & dust",
@@ -1590,9 +1580,8 @@ Key Features & Extreme Durability:
     rating: 5.0,
     reviewCount: 23,
     images: [
-      "/images/products/floor-mats-marketing-02.jpg",
       "/images/products/tp-full-protection-mats.jpg",
-      "/images/products/7d-floor-mats-premium.jpg"
+      "/images/products/floor-mats-5d-studio.jpg"
     ],
     features: [
       "Heavy-duty thermoplastic (TP) injection molded",
