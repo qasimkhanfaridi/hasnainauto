@@ -9,10 +9,10 @@ import { pageMeta } from "@/config/seo";
 import { BUSINESS_CONFIG } from "@/config/business";
 
 export const metadata: Metadata = pageMeta({
-  title: "Hasnain Auto Decoration | Car Accessories & LEDs Rawalpindi",
-  absoluteTitle: "Hasnain Auto Decoration | Car Accessories & LEDs Rawalpindi",
+  title: "Best Car Seat Covers, Poshish & Auto Decoration Saddar Rawalpindi | Hasnain Auto",
+  absoluteTitle: "Best Car Seat Covers, Poshish & Auto Decoration Saddar Rawalpindi | Hasnain Auto",
   description:
-    "Hasnain Auto Decoration, Saddar Rawalpindi — waterproof car top covers, copper LED headlights, OEM airpress, dashboard mats, 5D/TP mats & seat covers. COD Pakistan.",
+    "Top-rated car seat covers, custom VIP leather poshish, 5D/7D floor mats, car covers & copper LED headlights in Saddar Rawalpindi. Walk-in fitting at Azhar Shaheed Market & COD Pakistan. Call 0312-5127096.",
   path: "/",
 });
 
@@ -39,6 +39,22 @@ const HOMEPAGE_FAQ_JSONLD = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where can I find the best car seat covers and leather poshish in Rawalpindi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hasnain Auto Decoration at 1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi provides the highest quality custom-fit car seat covers and VIP leather poshish in Rawalpindi and Islamabad. We offer breathable leatherette, diamond-stitch VIP poshish, and honeycomb comfort seat covers with same-day on-spot installation.",
+      },
+    },
+    {
+      "@type": "Question",
+      "name": "Which is the top auto decoration shop in Saddar Rawalpindi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hasnain Auto Decoration is recognized as the top auto decoration shop in Saddar Rawalpindi. Located at Azhar Shaheed Auto Market on Kashmir Road, we specialize in custom car seat covers, 5D/7D all-weather floor mats, waterproof car covers, copper LED headlights, and full car interior accessories with workshop fitting and nationwide Cash on Delivery.",
+      },
+    },
     {
       "@type": "Question",
       "name": "What is Hasnain Auto Decoration & Accessories and where is it located?",

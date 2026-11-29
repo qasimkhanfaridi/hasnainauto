@@ -142,9 +142,9 @@ export const BUSINESS_CONFIG: BusinessConfig = {
     storePickupAddress: "1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi",
   },
   meta: {
-    title: "LED Headlights Saddar | Hasnain Auto Rawalpindi",
+    title: "Best Car Seat Covers, Poshish & Auto Decoration Saddar Rawalpindi | Hasnain Auto",
     description:
-      "Copper LED headlights — Rego, Mother, B Pro — H4, H11, 9005. Canbus, 1-year warranty, COD Pakistan, Saddar fitting. Seat covers & 7D mats also available.",
+      "Top-rated car seat covers, custom VIP leather poshish, 5D/7D floor mats, car covers & copper LED headlights in Saddar Rawalpindi. Walk-in fitting at Azhar Shaheed Market & COD Pakistan. Call 0312-5127096.",
     keywords: [
       "Hasnain Auto",
       "Hasnain Auto Decoration",

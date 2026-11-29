@@ -146,6 +146,10 @@ export const Footer: React.FC = () => {
             Hasnain Auto Decoration & Accessories is your local trusted car modification and auto parts provider in Saddar, Rawalpindi.
             Serving drivers across Rawalpindi, Islamabad, Bahria Town, DHA, Westridge, and Chaklala with premium automotive seat covers,
             LED headlights, laser fog projectors, 7D floor mats, Android panels, Apple CarPlay setups, and expert workshop installation.
+            Order online nationwide with Cash on Delivery through our digital storefront{" "}
+            <a href="https://carinterior.pk" target="_blank" rel="noopener" className="underline font-semibold hover:text-red-brand">
+              CarInterior.pk
+            </a>.
           </p>
         </div>
 
