@@ -23,8 +23,8 @@ const HERO_SLIDES = [
       </>
     ),
     subtitle: "Powerful LED headlights — brighter road, sharper cutoff, zero glare. Fitted free at our Saddar Rawalpindi workshop.",
-    image: "/images/hero-civic-x-white.jpg",
-    imageAlt: "White Honda Civic X with Hasnain Auto number plate in a dark showroom",
+    image: "/images/hero-civic-x-red.jpg",
+    imageAlt: "Red Honda Civic X with Hasnain Auto number plate in a dark showroom",
     imageClassName: "object-[56%_center]",
     ctaLink: "/shop",
     ctaText: "SHOP LED LIGHTS",
