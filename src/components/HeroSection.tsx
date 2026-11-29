@@ -23,8 +23,9 @@ const HERO_SLIDES = [
       </>
     ),
     subtitle: "Powerful LED headlights — brighter road, sharper cutoff, zero glare. Fitted free at our Saddar Rawalpindi workshop.",
-    image: "/images/hero-sedan.jpg",
-    imageAlt: "White sedan with bright LED headlights at Hasnain Auto",
+    image: "/images/hero-civic-x-white.jpg",
+    imageAlt: "White Honda Civic X with Hasnain Auto number plate in a dark showroom",
+    imageClassName: "object-[56%_center]",
     ctaLink: "/shop",
     ctaText: "SHOP LED LIGHTS",
   },
@@ -40,6 +41,7 @@ const HERO_SLIDES = [
     subtitle: "Fog-proof beams, Canbus-ready drivers and crisp 6500K white light — built for Pakistani highways, city streets and winter fog.",
     image: "/images/hero-night-cars.jpg",
     imageAlt: "Two cars driving at night with bright LED headlights on",
+    imageClassName: "",
     ctaLink: "/shop",
     ctaText: "EXPLORE LIGHTS",
   },
@@ -304,7 +306,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                     fill
                     priority={slideIndex === 0}
                     sizes="(max-width: 1024px) 100vw, 75vw"
-                    className="object-cover"
+                    className={`object-cover ${slide.imageClassName}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
