@@ -2,13 +2,12 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
-import { X, Trash2, Plus, Minus, ShoppingBag, Flame, Timer, Truck } from "lucide-react";
+import { X, Trash2, Plus, Minus, ShoppingBag, Flame, Timer } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { HOT_DEAL_SLUGS } from "@/data/products";
 import { createCartWhatsAppUrl } from "@/utils/whatsapp";
-import { QuickCodModal } from "@/components/QuickCodModal";
 
 // Real WhatsApp logo (same glyph as the floating WhatsApp button) — 2026-11-17 (sumair): the generic MessageCircle bubble is NOT the WhatsApp logo.
 const WHATSAPP_PATH =
@@ -23,7 +22,6 @@ const DEAL_WINDOW_MS = 24 * 60 * 60 * 1000;
 export const CartDrawer: React.FC = () => {
   const { items, updateQuantity, removeFromCart, cartSubtotal, isCartOpen, closeCart } = useCart();
   const { selectedVehicle } = useVehicle();
-  const [codOpen, setCodOpen] = useState(false);
 
   const [deliveryMethod, setDeliveryMethod] = useState<"pickup" | "delivery">("pickup");
 
@@ -376,28 +374,18 @@ export const CartDrawer: React.FC = () => {
                 </span>
               </div>
 
-              {/* Option 1: Fast Cash on Delivery (Zero WhatsApp Redirect) */}
-              <button
-                type="button"
-                onClick={() => setCodOpen(true)}
-                className="w-full py-3.5 px-4 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-red-glow transition-all hover:scale-[1.01]"
-              >
-                <Truck className="w-5 h-5 shrink-0" />
-                <span>CASH ON DELIVERY (FAST ORDER)</span>
-              </button>
-
-              {/* Option 2: Order on WhatsApp (Direct Chat) */}
+              {/* Direct WhatsApp Checkout Button */}
               <button
                 type="button"
                 onClick={handleWhatsAppCheckout}
-                className="w-full py-3 px-4 rounded-xl bg-whatsapp/10 border border-whatsapp/30 hover:bg-whatsapp/20 text-emerald-600 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                className="w-full py-4 px-4 rounded-2xl bg-whatsapp hover:bg-whatsapp-hover text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-whatsapp-glow transition-all hover:scale-[1.01]"
               >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
-                <span>Or Order via WhatsApp Chat</span>
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 shrink-0" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
+                <span>ORDER ON WHATSAPP</span>
               </button>
 
               <div className="text-center text-[10px] text-gray-400">
-                ⚡ Instant Dispatch • Pay Cash on Delivery • 1-Year Warranty
+                ⚡ Instant WhatsApp Chat • Cash on Delivery • 1-Year Warranty
               </div>
 
               <button
@@ -411,26 +399,6 @@ export const CartDrawer: React.FC = () => {
           )}
         </div>
       </div>
-
-      {/* Quick COD Modal for Cart items */}
-      <QuickCodModal
-        isOpen={codOpen}
-        onClose={() => setCodOpen(false)}
-        items={items.map(it => ({
-          id: it.product.id,
-          name: it.product.name,
-          image: it.product.images[0],
-          quantity: it.quantity,
-          price: it.unitPrice || (it.product.salePrice || it.product.price),
-          variant: it.selectedVariant,
-          beam: it.beam,
-          socket: it.socket,
-        }))}
-        totalPrice={cartSubtotal}
-        onOrderSuccess={() => {
-          // Keep cart drawer state clean after success
-        }}
-      />
     </div>
   );
 };
