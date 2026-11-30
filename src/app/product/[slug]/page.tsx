@@ -22,6 +22,7 @@ import {
   Play,
   Minus,
   Plus,
+  Truck,
   X
 } from "lucide-react";
 import { 
@@ -38,6 +39,7 @@ import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductFitmentVerifier } from "@/components/ProductFitmentVerifier";
+import { QuickCodModal } from "@/components/QuickCodModal";
 
 // Headings display font — the heavy AuxLEDs-style face from sumair's
 // recording (2026-11-20): product title + section headings + sticky bar name.
@@ -216,6 +218,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   // AuxLEDs product-page rebuild (2026-11-20, sumair): quantity stepper,
   // policy accordions, sticky buy bar, recently viewed.
   const [quantity, setQuantity] = useState(1);
+  const [codOpen, setCodOpen] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
   const [showSticky, setShowSticky] = useState(false);
   const [barMounted, setBarMounted] = useState(false);
@@ -942,17 +945,28 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     </button>
                   </div>
 
-                  {/* Order on WhatsApp Button (Direct & Instant) */}
+                  {/* Direct On-Site Cash on Delivery (Zero WhatsApp Redirect) */}
+                  <button
+                    type="button"
+                    onClick={() => setCodOpen(true)}
+                    className="flex-1 min-w-0 py-3.5 px-3 sm:px-5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-red-glow transition-all duration-300 hover:scale-[1.01]"
+                  >
+                    <Truck className="w-4 h-4 shrink-0" />
+                    <span className="whitespace-nowrap">Cash on Delivery</span>
+                  </button>
+
+                  {/* Order on WhatsApp Button (Optional direct chat) */}
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-[1.4] min-w-0 py-3.5 px-2 sm:px-4 rounded-2xl bg-whatsapp hover:bg-whatsapp-hover text-white font-black text-[11px] sm:text-[13px] uppercase tracking-wide flex items-center justify-center gap-1.5 shadow-whatsapp-glow transition-all duration-300 hover:scale-[1.01]"
+                    className="py-3.5 px-3 sm:px-4 rounded-2xl bg-whatsapp hover:bg-whatsapp-hover text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-whatsapp-glow transition-all duration-300 shrink-0"
+                    title="Order via WhatsApp Chat"
                   >
-                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0" aria-hidden="true">
                       <path d={WHATSAPP_PATH} />
                     </svg>
-                    <span className="whitespace-nowrap leading-none">Order on WhatsApp</span>
+                    <span className="hidden sm:inline">WhatsApp</span>
                   </a>
 
                   {/* Add To Cart (Multi-item shopping) */}
@@ -962,11 +976,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       addToCart(product, quantity, product.isSeatCover ? `${selectedQuality.label} | ${selectedColor.color}` : selectedVariant, baseUnitPrice, fitment);
                       openCart();
                     }}
-                    className="py-3.5 px-2.5 sm:px-4 rounded-2xl bg-gray-100 dark:bg-carbon-800 hover:bg-gray-200 dark:hover:bg-carbon-700 text-gray-900 dark:text-white font-black text-[11px] uppercase tracking-wide flex items-center justify-center gap-1.5 border border-gray-300 dark:border-white/10 transition-all duration-300 shrink-0"
+                    className="py-3.5 px-3 sm:px-4 rounded-2xl bg-gray-100 dark:bg-carbon-800 hover:bg-gray-200 dark:hover:bg-carbon-700 text-gray-900 dark:text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 border border-gray-300 dark:border-white/10 transition-all duration-300 shrink-0"
                     title="Add to shopping cart"
                   >
                     <ShoppingBag className="w-4 h-4" />
-                    <span className="hidden sm:inline">Add To Cart</span>
                   </button>
                 </div>
               </div>
@@ -1320,19 +1333,46 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   <Plus className="w-3.5 h-3.5" />
                 </button>
               </div>
+              <button
+                type="button"
+                onClick={() => setCodOpen(true)}
+                className="py-2.5 px-4 sm:px-6 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-red-glow transition-all duration-300 shrink-0"
+              >
+                <Truck className="w-4 h-4 shrink-0" />
+                <span>Cash on Delivery</span>
+              </button>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-2.5 px-4 sm:px-6 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-whatsapp-glow transition-all duration-300 shrink-0"
+                className="p-2.5 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white flex items-center justify-center transition-all duration-300 shrink-0 shadow-sm"
+                title="Order on WhatsApp"
               >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
-                <span>Order on WhatsApp</span>
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
               </a>
             </div>
           </div>
           </>
         )}
+
+        {/* Quick COD Modal — Zero External App Redirect */}
+        <QuickCodModal
+          isOpen={codOpen}
+          onClose={() => setCodOpen(false)}
+          items={[
+            {
+              id: product.id,
+              name: product.name,
+              image: product.images[0],
+              quantity,
+              price: baseUnitPrice,
+              variant: product.isSeatCover ? `${selectedQuality.label} | ${selectedColor.color}` : selectedVariant,
+              beam: fitment?.beam,
+              socket: fitment?.socket,
+            }
+          ]}
+          totalPrice={currentTotalPrice}
+        />
       </div>
     </>
   );

@@ -5,6 +5,10 @@ const isStaticExport = process.env.STATIC_EXPORT === '1';
 
 const nextConfig = {
   trailingSlash: true,
+  experimental: {
+    workerThreads: false,
+    cpus: 1,
+  },
   ...(isStaticExport
     ? { output: 'export' }
     : {}),
