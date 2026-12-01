@@ -23,13 +23,13 @@ export const CATEGORIES_DATA: CategoryInfo[] = [
   {
     id: "seat-covers",
     slug: "seat-covers",
-    name: "Seat Covers",
-    description: "Custom-fit premium leather & scratchless covers",
-    shortDesc: "Custom-fit premium leather & scratchless covers for all car models.",
-    itemCount: "Custom Fitted",
-    image: "/images/products/premium-leather-seat-covers.jpg",
+    name: "Custom Poshish",
+    description: "Custom-made seat covers with original fitting – 5-year warranty",
+    shortDesc: "Hand-stitched custom seat covers for any car. Original fitting, 5-year warranty on stitching.",
+    itemCount: "5 Tiers",
+    image: "/images/poshish/ai_stitching-closeup-detail.jpg",
     isHero: true,
-    subcategories: ["Custom Leather Upholstery", "Bucket Fit Covers", "Perforated Covers"],
+    subcategories: ["Plain Premium", "Leatherite 9-Panel", "Diamond Stitch", "Nappa Style"],
   },
   {
     id: "led-lights",
@@ -96,12 +96,11 @@ export interface SeatCoverQuality {
 }
 
 export const SEAT_COVER_QUALITIES: SeatCoverQuality[] = [
-  { id: "LR9", label: "LR9", description: "Economy Leather Rite", basePrice: 12000 },
-  { id: "ST8", label: "ST8", description: "Standard Leather Rite", basePrice: 15000 },
-  { id: "ST27", label: "ST27", description: "Premium Leather Rite", basePrice: 18500 },
-  { id: "NS3", label: "NS3", description: "Advanced Leather Rite", basePrice: 22000 },
-  { id: "Japanese Scratchless", label: "Japanese", description: "Scratchless Material", basePrice: 25000 },
-  { id: "Scratchless Premium", label: "Premium", description: "Scratchless Leather", basePrice: 28000 },
+  { id: "PP", label: "PP", description: "Plain Premium Leatherite", basePrice: 10000 },
+  { id: "LR9", label: "LR9", description: "Leatherite 9-Panel", basePrice: 14500 },
+  { id: "ST8", label: "ST8", description: "Diamond Stitch 8-Panel", basePrice: 18500 },
+  { id: "ST27", label: "ST27", description: "Diamond Stitch 27-Panel", basePrice: 21500 },
+  { id: "NS3", label: "NS3", description: "Nappa Style 3 Premium", basePrice: 25000 },
 ];
 
 export interface CoverColor {
@@ -1607,6 +1606,185 @@ Key Features & Extreme Durability:
     ],
     relatedSlugs: ["5d-all-weather-floor-mats", "waterproof-car-top-cover", "oem-clip-on-airpress"],
     warranty: "3-Year Durability Guarantee",
+  },
+  {
+    id: "poshish-plain-premium-pp",
+    productNumber: 27,
+    name: "Plain Premium Poshish – Custom Fit Seat Covers (PP)",
+    slug: "poshish-plain-premium-pp",
+    shortDescription: "Smooth plain leatherite custom seat covers with original fitting. 5-year warranty.",
+    description: `Clean, Minimal, Built to Last.
+
+Our entry-level Plain Premium poshish delivers a factory-fresh look at an unbeatable price. Smooth premium leatherite panels with clean lines and no quilting — perfect for those who prefer understated elegance.
+
+Every set is custom-made for your exact car model with original fitting. We measure, cut, and hand-stitch each piece to match your seats perfectly — headrests, armrests, and rear bench included.
+
+Starting from Rs 9,000 (Alto/hatchback) and Rs 10,000 (sedan). Custom color combinations quoted on request.
+
+Highlights:
+- Custom-fitted to your exact car model — not universal, not off-the-shelf
+- Premium breathable leatherite — cool in summer, easy to clean
+- 5-year warranty on stitching and fitting
+- Complete set: front seats, rear bench, headrests, armrest cover
+- Walk-in fitting at our Rawalpindi shop or nationwide delivery`,
+    category: "seat-covers",
+    subcategory: "Plain Premium",
+    isSeatCover: true,
+    isFeatured: true,
+    basePrice: 10000,
+    price: 10000,
+    inStock: true,
+    rating: 0,
+    reviewCount: 0,
+    images: ["/images/poshish/ai_pp-plain-beige-sedan.jpg", "/images/poshish/ai_pp-plain-beige-alto.jpg", "/images/poshish/ai_stitching-closeup-detail.jpg"],
+    features: ["Custom-fitted to your exact car", "Smooth plain leatherite", "5-year warranty", "Complete set including headrests"],
+    specifications: { "Material": "Premium PU Leatherite", "Pattern": "Plain smooth panels", "Warranty": "5 years on stitching & fitting", "Alto/Hatchback": "Rs 9,000", "Sedan": "Rs 10,000", "Fitting": "Walk-in or delivery" },
+    vehicleCompatibility: { universal: true, note: "Custom-made for any car model" },
+    relatedSlugs: ["poshish-leatherite-9-panel-lr9", "poshish-diamond-stitch-8-st8"],
+    warranty: "5-Year Warranty on Stitching & Fitting",
+  },
+  {
+    id: "poshish-leatherite-9-panel-lr9",
+    productNumber: 28,
+    name: "Leatherite 9-Panel Poshish – Custom Fit Seat Covers (LR9)",
+    slug: "poshish-leatherite-9-panel-lr9",
+    shortDescription: "9-panel leatherite design with two-tone finish and contrast piping. Custom fit, 5-year warranty.",
+    description: `Refined Two-Tone Design, Tailored to Your Car.
+
+The LR9 steps up with a stylish 9-panel layout and contrast piping that gives your interior a designer look. Two-tone color combinations add depth and character — tan with brown, beige with black, or any custom combo you choose.
+
+Every set is custom-made for your exact car model with original fitting. Hand-stitched construction ensures durability that lasts.
+
+Starting from Rs 10,500 (Alto/hatchback) and Rs 14,500 (sedan). Custom designs quoted separately.
+
+Highlights:
+- 9-panel leatherite design with contrast piping
+- Custom-fitted to your exact car model — original fitting
+- 5-year warranty on stitching and fitting
+- Two-tone color options available
+- Complete set: front seats, rear bench, headrests, armrest cover`,
+    category: "seat-covers",
+    subcategory: "Leatherite 9-Panel",
+    isSeatCover: true,
+    basePrice: 14500,
+    price: 14500,
+    inStock: true,
+    rating: 0,
+    reviewCount: 0,
+    images: ["/images/poshish/ai_corolla-tan-diamond.jpg", "/images/poshish/ai_pp-plain-beige-sedan.jpg", "/images/poshish/ai_stitching-closeup-detail.jpg"],
+    features: ["9-panel design with contrast piping", "Two-tone color combos", "5-year warranty", "Custom-fitted original fitting"],
+    specifications: { "Material": "Premium PU Leatherite", "Pattern": "9-panel with piping", "Warranty": "5 years on stitching & fitting", "Alto/Hatchback": "Rs 10,500", "Sedan": "Rs 14,500", "Fitting": "Walk-in or delivery" },
+    vehicleCompatibility: { universal: true, note: "Custom-made for any car model" },
+    relatedSlugs: ["poshish-plain-premium-pp", "poshish-diamond-stitch-8-st8"],
+    warranty: "5-Year Warranty on Stitching & Fitting",
+  },
+  {
+    id: "poshish-diamond-stitch-8-st8",
+    productNumber: 29,
+    name: "Diamond Stitch 8-Panel Poshish – Custom Fit Seat Covers (St8)",
+    slug: "poshish-diamond-stitch-8-st8",
+    shortDescription: "Diamond quilted 8-panel sporty design. Custom fit for any car, 5-year warranty.",
+    description: `Sporty Diamond Quilting That Turns Heads.
+
+The St8 brings the popular diamond stitch pattern in an 8-panel sporty layout. Bold contrast colors like red and black or cream and black create a head-turning interior that looks like a luxury upgrade.
+
+Every set is custom-made for your exact car model. Hand-stitched diamond quilting with precision alignment across all panels.
+
+Starting from Rs 13,000 (Alto/hatchback) and Rs 18,500 (sedan). Custom designs quoted separately.
+
+Highlights:
+- Diamond quilted stitching with 8-panel sporty design
+- Bold two-tone color combinations
+- Custom-fitted to your exact car model — original fitting
+- 5-year warranty on stitching and fitting
+- Complete set: front seats, rear bench, headrests, armrest cover`,
+    category: "seat-covers",
+    subcategory: "Diamond Stitch",
+    isSeatCover: true,
+    isFeatured: true,
+    basePrice: 18500,
+    price: 18500,
+    inStock: true,
+    rating: 0,
+    reviewCount: 0,
+    images: ["/images/poshish/ai_st8-red-black-swift.jpg", "/images/poshish/ai_civic-red-black-vsitch.jpg", "/images/poshish/ai_stitching-closeup-detail.jpg"],
+    features: ["Diamond quilted 8-panel design", "Sporty two-tone colors", "5-year warranty", "Custom-fitted original fitting"],
+    specifications: { "Material": "Premium PU Leatherite", "Pattern": "Diamond stitch, 8 panels", "Warranty": "5 years on stitching & fitting", "Alto/Hatchback": "Rs 13,000", "Sedan": "Rs 18,500", "Fitting": "Walk-in or delivery" },
+    vehicleCompatibility: { universal: true, note: "Custom-made for any car model" },
+    relatedSlugs: ["poshish-diamond-stitch-27-st27", "poshish-leatherite-9-panel-lr9"],
+    warranty: "5-Year Warranty on Stitching & Fitting",
+  },
+  {
+    id: "poshish-diamond-stitch-27-st27",
+    productNumber: 30,
+    name: "Diamond Stitch 27-Panel Poshish – Custom Fit Seat Covers (St27)",
+    slug: "poshish-diamond-stitch-27-st27",
+    shortDescription: "Full 27-panel diamond stitch covering seats, headrests and armrests. 5-year warranty.",
+    description: `Full Diamond Coverage — The Complete Luxury Treatment.
+
+The St27 is our most popular premium tier. Full 27-panel diamond stitch coverage wraps every surface — seats, headrests, armrests, and even the rear bench center fold. The result is a fully quilted interior that rivals factory luxury upgrades.
+
+Every set is custom-made for your exact car model with original fitting. This is the tier most customers choose for a complete interior transformation.
+
+Starting from Rs 14,500 (Alto/hatchback) and Rs 21,500 (sedan). Custom designs quoted separately.
+
+Highlights:
+- Full 27-panel diamond stitch — seats, headrests, armrests all covered
+- Premium leatherite with contrast stitching
+- Custom-fitted to your exact car model — original fitting
+- 5-year warranty on stitching and fitting
+- Most popular tier for complete interior makeover`,
+    category: "seat-covers",
+    subcategory: "Diamond Stitch",
+    isSeatCover: true,
+    bestSeller: true,
+    basePrice: 21500,
+    price: 21500,
+    inStock: true,
+    rating: 0,
+    reviewCount: 0,
+    images: ["/images/poshish/ai_st27-black-diamond-full.jpg", "/images/poshish/ai_corolla-tan-diamond.jpg", "/images/poshish/ai_stitching-closeup-detail.jpg"],
+    features: ["Full 27-panel diamond stitch", "Every surface covered", "5-year warranty", "Most popular premium tier"],
+    specifications: { "Material": "Premium PU Leatherite", "Pattern": "Diamond stitch, 27 panels", "Warranty": "5 years on stitching & fitting", "Alto/Hatchback": "Rs 14,500", "Sedan": "Rs 21,500", "Fitting": "Walk-in or delivery" },
+    vehicleCompatibility: { universal: true, note: "Custom-made for any car model" },
+    relatedSlugs: ["poshish-nappa-style-3-ns3", "poshish-diamond-stitch-8-st8"],
+    warranty: "5-Year Warranty on Stitching & Fitting",
+  },
+  {
+    id: "poshish-nappa-style-3-ns3",
+    productNumber: 31,
+    name: "Nappa Style 3 Premium Poshish – Custom Fit Seat Covers (NS3)",
+    slug: "poshish-nappa-style-3-ns3",
+    shortDescription: "Premium nappa-style leather with elegant curved panel design. The ultimate poshish tier.",
+    description: `The Ultimate in Automotive Luxury.
+
+The NS3 Nappa Style 3 is our flagship tier — premium nappa-style leather with an elegant curved panel design that flows with the contours of your seats. The soft-touch material, refined stitching, and sophisticated color palettes create an interior that looks and feels like a European luxury car.
+
+Every set is custom-made for your exact car model with original fitting. This is the pinnacle of custom poshish craftsmanship.
+
+Starting from Rs 16,500 (Alto/hatchback) and Rs 25,000 (sedan). Custom designs quoted separately.
+
+Highlights:
+- Premium nappa-style leather with curved flowing panels
+- Soft-touch material with refined hand-stitching
+- Custom-fitted to your exact car model — original fitting
+- 5-year warranty on stitching and fitting
+- Our flagship tier — the best we make`,
+    category: "seat-covers",
+    subcategory: "Nappa Style",
+    isSeatCover: true,
+    basePrice: 25000,
+    price: 25000,
+    badge: "Premium",
+    inStock: true,
+    rating: 0,
+    reviewCount: 0,
+    images: ["/images/poshish/ai_ns3-nappa-cream-rear.jpg", "/images/poshish/ai_yaris-white-black-rear.jpg", "/images/poshish/ai_stitching-closeup-detail.jpg"],
+    features: ["Nappa-style leather", "Curved flowing panel design", "5-year warranty", "Flagship premium tier"],
+    specifications: { "Material": "Nappa-style Premium Leather", "Pattern": "Curved 3-panel flowing design", "Warranty": "5 years on stitching & fitting", "Alto/Hatchback": "Rs 16,500", "Sedan": "Rs 25,000", "Fitting": "Walk-in or delivery" },
+    vehicleCompatibility: { universal: true, note: "Custom-made for any car model" },
+    relatedSlugs: ["poshish-diamond-stitch-27-st27", "poshish-diamond-stitch-8-st8"],
+    warranty: "5-Year Warranty on Stitching & Fitting",
   },
 ];
 
