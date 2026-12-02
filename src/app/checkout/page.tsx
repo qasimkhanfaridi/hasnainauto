@@ -103,7 +103,7 @@ export default function CheckoutPage() {
         totalPrice: cartSubtotal,
       };
 
-      const res = await fetch("/api/order/", {
+      const res = await fetch("https://api.hasnainauto.com/api/order/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
