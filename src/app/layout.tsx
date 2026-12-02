@@ -12,11 +12,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Hasnain Auto Decoration & Accessories | Saddar, Rawalpindi",
+    default: "Custom Car Poshish, Seat Covers & Auto Accessories Pakistan | Hasnain Auto",
     template: "%s | Hasnain Auto Decoration",
   },
   description:
-    "Hasnain Auto Decoration, Saddar Rawalpindi — waterproof car top covers, copper LED headlights, OEM airpress, laser-cut dashboard mats, 5D/TP floor mats & seat covers. COD Pakistan.",
+    "Pakistan's trusted custom car poshish & seat covers with 5-year stitching warranty. Hand-fitted leather poshish, 5D/7D floor mats, car covers & copper LED headlights. Walk-in Rawalpindi or COD delivery all Pakistan. Call 0312-5127096.",
   keywords: BUSINESS_CONFIG.meta.keywords,
   applicationName: "Hasnain Auto Decoration",
   appleWebApp: {
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_PK",
     url: `${BUSINESS_CONFIG.meta.siteUrl}/`,
-    title: "Hasnain Auto Decoration & Accessories | Saddar, Rawalpindi",
+    title: "Custom Car Poshish, Seat Covers & Auto Accessories Pakistan | Hasnain Auto",
     description:
-      "Hasnain Auto Decoration in Saddar, Rawalpindi: car top covers, copper LED headlights, airpress, dashboard mats, 5D/TP mats & workshop installation. COD Pakistan.",
+      "Pakistan's trusted custom car poshish & seat covers with 5-year stitching warranty. Hand-fitted leather poshish, floor mats, car covers & copper LED headlights. COD delivery all Pakistan.",
     siteName: "Hasnain Auto Decoration",
     images: [
       {
@@ -56,9 +56,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hasnain Auto Decoration & Accessories | Saddar Rawalpindi",
+    title: "Custom Car Poshish & Auto Accessories Pakistan | Hasnain Auto",
     description:
-      "Car top covers, copper LED headlights, OEM airpress, velvet dashboard mats & 5D/TP floor mats in Saddar, Rawalpindi. COD Pakistan.",
+      "Custom car poshish with 5-year warranty, copper LED headlights, floor mats & car covers. Walk-in Rawalpindi or COD delivery all Pakistan.",
     images: ["/images/products/rego-racing-led-01.jpg"],
   },
   robots: {
@@ -102,7 +102,7 @@ export default function RootLayout({
         "disambiguatingDescription":
           "Hasnain Auto Decoration & Accessories is a well-known automotive aftermarket retail store, car lighting specialist, and custom upholstery poshish workshop established in Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi, Pakistan.",
         "description":
-          "Rawalpindi's premier auto accessories and car decoration showroom in Saddar. Custom-fit car top covers, copper LED headlights, laser-cut dashboard mats, OEM clip-on airpress, 5D/TP floor mats, and expert workshop installation. Cash on Delivery across Pakistan.",
+          "Pakistan's trusted custom car poshish & auto accessories shop. Hand-stitched leather seat covers with 5-year warranty, custom-fit car top covers, copper LED headlights, 5D/TP floor mats, dashboard mats & airpress. Walk-in workshop Rawalpindi or COD delivery across Pakistan.",
         "url": BUSINESS_CONFIG.meta.siteUrl,
         "logo": {
           "@type": "ImageObject",
@@ -127,21 +127,33 @@ export default function RootLayout({
           "Credit Card",
         ],
         "areaServed": [
+          { "@type": "Country", "name": "Pakistan" },
           { "@type": "City", "name": "Rawalpindi" },
           { "@type": "City", "name": "Islamabad" },
+          { "@type": "City", "name": "Lahore" },
+          { "@type": "City", "name": "Karachi" },
+          { "@type": "City", "name": "Faisalabad" },
+          { "@type": "City", "name": "Multan" },
+          { "@type": "City", "name": "Peshawar" },
+          { "@type": "City", "name": "Sialkot" },
+          { "@type": "City", "name": "Gujranwala" },
+          { "@type": "City", "name": "Quetta" },
           { "@type": "AdministrativeArea", "name": "Punjab" },
-          { "@type": "Country", "name": "Pakistan" },
+          { "@type": "AdministrativeArea", "name": "Sindh" },
+          { "@type": "AdministrativeArea", "name": "KPK" },
+          { "@type": "AdministrativeArea", "name": "Balochistan" },
         ],
         "knowsAbout": [
+          "Custom Car Poshish Pakistan",
+          "Car Seat Covers Pakistan",
+          "Leather Seat Covers Custom Fitting",
           "Car LED Headlights",
           "Car Top Covers",
-          "Door Visors Airpress",
-          "Custom Dashboard Mats",
-          "Magnetic Car Sunshades",
           "5D Floor Mats",
           "TP Floor Mats",
-          "Car Seat Covers & Poshish",
-          "Auto Decoration Saddar Rawalpindi",
+          "Door Visors Airpress",
+          "Custom Dashboard Mats",
+          "Car Interior Accessories Pakistan",
         ],
         "address": {
           "@type": "PostalAddress",
@@ -177,7 +189,7 @@ export default function RootLayout({
           BUSINESS_CONFIG.social.instagram,
           "https://www.google.com/search?kgmid=/g/11jhy2vn7_",
         ],
-        "slogan": "Rawalpindi's Leading Automotive Accessories & Car Lighting Center",
+        "slogan": "Pakistan's Trusted Custom Car Poshish & Auto Accessories — COD All Pakistan",
       },
     ],
   };
