@@ -201,6 +201,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(entityJsonLd) }}
         />
+        {/* Vercel Web Analytics (free on Hobby): page views + referrers, no cookies */}
+        <script defer src="/_vercel/insights/script.js" />
       </head>
       <body className="min-h-screen bg-surface-200 text-carbon-900 font-sans antialiased">
         <Providers>{children}</Providers>
