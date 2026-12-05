@@ -1609,7 +1609,7 @@ Key Features & Extreme Durability:
   },
   {
     id: "poshish-plain-premium-pp",
-    productNumber: 27,
+    productNumber: 36,
     name: "Plain Premium Poshish – Custom Fit Seat Covers (PP)",
     slug: "poshish-plain-premium-pp",
     shortDescription: "Smooth plain leatherite custom seat covers with original fitting. 5-year warranty.",
@@ -1645,7 +1645,7 @@ Highlights:
   },
   {
     id: "poshish-leatherite-9-panel-lr9",
-    productNumber: 28,
+    productNumber: 37,
     name: "Leatherite 9-Panel Poshish – Custom Fit Seat Covers (LR9)",
     slug: "poshish-leatherite-9-panel-lr9",
     shortDescription: "9-panel leatherite design with two-tone finish and contrast piping. Custom fit, 5-year warranty.",
@@ -1680,7 +1680,7 @@ Highlights:
   },
   {
     id: "poshish-diamond-stitch-8-st8",
-    productNumber: 29,
+    productNumber: 38,
     name: "Diamond Stitch 8-Panel Poshish – Custom Fit Seat Covers (St8)",
     slug: "poshish-diamond-stitch-8-st8",
     shortDescription: "Diamond quilted 8-panel sporty design. Custom fit for any car, 5-year warranty.",
@@ -1716,7 +1716,7 @@ Highlights:
   },
   {
     id: "poshish-diamond-stitch-27-st27",
-    productNumber: 30,
+    productNumber: 39,
     name: "Diamond Stitch 27-Panel Poshish – Custom Fit Seat Covers (St27)",
     slug: "poshish-diamond-stitch-27-st27",
     shortDescription: "Full 27-panel diamond stitch covering seats, headrests and armrests. 5-year warranty.",
@@ -1752,7 +1752,7 @@ Highlights:
   },
   {
     id: "poshish-nappa-style-3-ns3",
-    productNumber: 31,
+    productNumber: 40,
     name: "Nappa Style 3 Premium Poshish – Custom Fit Seat Covers (NS3)",
     slug: "poshish-nappa-style-3-ns3",
     shortDescription: "Premium nappa-style leather with elegant curved panel design. The ultimate poshish tier.",
@@ -1810,6 +1810,9 @@ export interface CollectionInfo {
 }
 
 export const COLLECTIONS_LIST: CollectionInfo[] = [
+  // 2026-12-06: the 5 custom poshish tiers (added 2026-12-01) were in no
+  // collection, so no menu or category page reached them.
+  { id: "seat-covers", name: "Custom Poshish" },
   { id: "car-covers", name: "Car Top Covers" },
   { id: "air-press", name: "Door Visors & Air Press" },
   { id: "floor-mats", name: "Floor & TP Mats" },
@@ -1829,10 +1832,17 @@ export const COLLECTIONS_LIST: CollectionInfo[] = [
   { id: "brake-lights", name: "Brake Lights" },
   { id: "fender-lights", name: "Fender Lights" },
   { id: "reverse-lights", name: "Reverse Lights" },
-  { id: "motorcycle-leds", name: "Motorcycle Leds" },
+  { id: "motorcycle-leds", name: "Motorcycle LEDs" },
 ];
 
 export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
+  "seat-covers": [
+    "poshish-plain-premium-pp",
+    "poshish-leatherite-9-panel-lr9",
+    "poshish-diamond-stitch-8-st8",
+    "poshish-diamond-stitch-27-st27",
+    "poshish-nappa-style-3-ns3",
+  ],
   "car-covers": ["waterproof-car-top-cover"],
   "air-press": ["oem-clip-on-airpress", "txr-premium-airpress"],
   "floor-mats": ["5d-all-weather-floor-mats", "tp-all-weather-floor-mats"],
