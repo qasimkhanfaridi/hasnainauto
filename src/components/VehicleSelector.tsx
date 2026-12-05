@@ -231,7 +231,7 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({
           <button
             type="submit"
             disabled={!make}
-            className="w-full h-12 px-5 rounded-xl bg-red-brand hover:bg-red-dark text-white font-black text-sm tracking-wider uppercase flex items-center justify-center gap-2 shadow-red-glow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full h-12 px-5 rounded-xl bg-red-brand hover:bg-red-dark text-white font-black text-sm tracking-wider uppercase flex items-center justify-center gap-2 shadow-red-glow-sm transition-all disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none dark:disabled:bg-white/10 disabled:cursor-not-allowed"
           >
             <span>Show Compatible Parts</span>
             <ChevronRight className="w-4 h-4" />

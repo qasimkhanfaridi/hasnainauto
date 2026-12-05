@@ -317,7 +317,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
                 type="button"
                 onClick={handleSearch}
                 disabled={!canSearch}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 disabled:bg-red-300 dark:disabled:bg-red-900/60 disabled:cursor-not-allowed text-white text-sm font-black uppercase tracking-wider shadow-md shadow-red-600/25 transition"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none dark:disabled:bg-white/10 dark:disabled:text-gray-500 disabled:cursor-not-allowed text-white text-sm font-black uppercase tracking-wider shadow-md shadow-red-600/25 transition"
               >
                 <Search className="w-4 h-4" />
                 Search

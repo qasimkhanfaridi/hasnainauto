@@ -184,7 +184,7 @@ export const ProductFitmentVerifier: React.FC<{ product: Product }> = ({
               type="button"
               onClick={handleVerify}
               disabled={!canVerify}
-              className="flex-1 py-2 rounded-md bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-black uppercase tracking-wider transition"
+              className="flex-1 py-2 rounded-md bg-red-600 hover:bg-red-700 disabled:bg-gray-300 disabled:text-gray-500 dark:disabled:bg-white/10 disabled:cursor-not-allowed text-white text-xs font-black uppercase tracking-wider transition"
             >
               Verify
             </button>

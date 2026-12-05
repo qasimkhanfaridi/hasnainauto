@@ -154,7 +154,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
           </h3>
         </Link>
 
-        {/* Rating */}
+        {/* Rating — hidden until the product has real reviews (no "0.0 (0 verified)") */}
+        {product.reviewCount > 0 && (
         <div className="flex items-center gap-1.5">
           <div className="flex items-center gap-0.5">
             {[1, 2, 3, 4, 5].map((i) => (
@@ -167,6 +168,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
           <span className="text-[10px] font-bold text-gray-900 dark:text-gray-200">{product.rating.toFixed(1)}</span>
           <span className="text-[10px] text-gray-400">({product.reviewCount} verified)</span>
         </div>
+        )}
 
         {specChips.length > 0 && (
           <div className="flex flex-wrap gap-1">

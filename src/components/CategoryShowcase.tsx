@@ -8,8 +8,9 @@ import { ACTIVE_PRODUCTS_DATA, COLLECTION_PRODUCT_SLUGS } from "@/data/products"
  * TOP COLLECTIONS — the 15 light-type collections customers shop by.
  * Counts come from the explicit slug map in src/data/products.ts
  * (COLLECTION_PRODUCT_SLUGS) — never invented. Every tile links to the shop
- * filtered to that collection; empty collections land on their own empty
- * page and show "Coming soon" instead of a fake count.
+ * filtered to that collection. Empty collections are hidden from the grid
+ * (2026-12-06): a wall of "Coming soon" tiles made the shop look unfinished.
+ * They come back on their own once a product is mapped to them.
  */
 interface TopCollection {
   id: string;
@@ -20,7 +21,7 @@ interface TopCollection {
   count: number | null;
 }
 
-// Zero products means "Coming soon" (never a fake "0 products" label).
+// Zero products returns null; those collections are hidden from the grid.
 const countWhere = (collectionId: string): number | null => {
   const count = ACTIVE_PRODUCTS_DATA.filter((p) =>
     (COLLECTION_PRODUCT_SLUGS[collectionId] ?? []).includes(p.slug)
@@ -182,6 +183,9 @@ const TOP_COLLECTIONS: TopCollection[] = [
   },
 ];
 
+// Only collections that have at least one product are shown.
+const VISIBLE_COLLECTIONS = TOP_COLLECTIONS.filter((c) => c.count !== null);
+
 export const CategoryShowcase: React.FC = () => {
   return (
     <section id="categories" className="py-10 sm:py-14 bg-white dark:bg-carbon-900 border-b border-gray-200 dark:border-white/10">
@@ -192,7 +196,7 @@ export const CategoryShowcase: React.FC = () => {
               Top Collections
             </h2>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-              Shop by light type — headlights, fog lights, interior glow &amp; more.
+              Shop by category — top covers, mats, LED lights &amp; more.
             </p>
           </div>
           <Link
@@ -204,7 +208,7 @@ export const CategoryShowcase: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 lg:gap-6">
-          {TOP_COLLECTIONS.map((collection) => (
+          {VISIBLE_COLLECTIONS.map((collection) => (
             <Link
               key={collection.id}
               href={collection.href}
@@ -224,15 +228,9 @@ export const CategoryShowcase: React.FC = () => {
               <span className="text-xs sm:text-sm font-bold text-carbon-900 dark:text-white group-hover:text-red-brand transition-colors text-center leading-snug px-1 w-full">
                 {collection.name}
               </span>
-              {collection.count !== null ? (
-                <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-400 -mt-1.5">
-                  {collection.count} {collection.count === 1 ? "product" : "products"}
-                </span>
-              ) : (
-                <span className="text-[11px] font-bold text-red-brand uppercase tracking-wider -mt-1.5">
-                  Coming soon
-                </span>
-              )}
+              <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-400 -mt-1.5">
+                {collection.count} {collection.count === 1 ? "product" : "products"}
+              </span>
             </Link>
           ))}
         </div>

@@ -645,13 +645,13 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     >
                       {slide.kind === "video" ? (
                         <>
-                          <Image src={product.images[1] || product.images[0]} alt={`${product.name} video`} fill className="object-cover" />
+                          <Image src={product.images[1] || product.images[0]} alt={`${product.name} video`} fill sizes="80px" className="object-cover" />
                           <span className="absolute inset-0 flex items-center justify-center bg-black/35">
                             <Play className="w-6 h-6 text-white fill-white" />
                           </span>
                         </>
                       ) : (
-                        <Image src={slide.img} alt={`${product.name} photo ${sIdx + 1}`} fill className="object-cover" />
+                        <Image src={slide.img} alt={`${product.name} photo ${sIdx + 1}`} fill sizes="80px" className="object-cover" />
                       )}
                     </button>
                   ))}
@@ -697,18 +697,27 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
                 {/* Rating */}
                 <div className="flex items-center gap-3 pt-1">
-                  <div className="flex items-center gap-1 text-amber-brand">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-brand" />
-                    ))}
-                    <span className="text-xs font-black text-gray-900 dark:text-white ml-1">
-                      {product.rating.toFixed(1)}
-                    </span>
-                  </div>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">
-                    ({product.reviewCount} verified reviews)
+                  {product.reviewCount > 0 && (
+                    <>
+                      <div className="flex items-center gap-1 text-amber-brand">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-4 h-4 ${i < Math.round(product.rating) ? "fill-amber-brand" : "fill-gray-300 text-gray-300 dark:fill-gray-700 dark:text-gray-700"}`}
+                          />
+                        ))}
+                        <span className="text-xs font-black text-gray-900 dark:text-white ml-1">
+                          {product.rating.toFixed(1)}
+                        </span>
+                      </div>
+                      <span className="text-xs text-gray-500 dark:text-gray-400">
+                        ({product.reviewCount} verified review{product.reviewCount === 1 ? "" : "s"})
+                      </span>
+                    </>
+                  )}
+                  <span className="text-xs text-emerald-600 font-semibold">
+                    {product.reviewCount > 0 ? "• In Stock" : "In Stock"}
                   </span>
-                  <span className="text-xs text-emerald-600 font-semibold">• In Stock</span>
                 </div>
               </div>
 

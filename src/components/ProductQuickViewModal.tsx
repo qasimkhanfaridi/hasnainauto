@@ -173,12 +173,18 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({ pr
                 {product.name}
               </h2>
               <div className="flex items-center gap-3 mt-2">
-                <div className="flex items-center gap-1 text-amber-brand">
-                  <Star className="w-4 h-4 fill-amber-brand" />
-                  <span className="text-xs font-bold text-gray-900">{product.rating.toFixed(1)}</span>
-                </div>
-                <span className="text-xs text-gray-500">• {product.reviewCount} customer reviews</span>
-                <span className="text-xs text-emerald-600 font-semibold">• In Stock</span>
+                {product.reviewCount > 0 && (
+                  <>
+                    <div className="flex items-center gap-1 text-amber-brand">
+                      <Star className="w-4 h-4 fill-amber-brand" />
+                      <span className="text-xs font-bold text-gray-900">{product.rating.toFixed(1)}</span>
+                    </div>
+                    <span className="text-xs text-gray-500">• {product.reviewCount} customer reviews</span>
+                  </>
+                )}
+                <span className="text-xs text-emerald-600 font-semibold">
+                  {product.reviewCount > 0 ? "• In Stock" : "In Stock"}
+                </span>
               </div>
             </div>
 
