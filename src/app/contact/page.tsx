@@ -203,7 +203,7 @@ export default function ContactPage() {
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[10px] text-gray-500 uppercase font-bold">Call Store Directly</div>
+                  <div className="text-[11px] text-gray-500 uppercase font-bold">Call Store Directly</div>
                   <a href={`tel:${BUSINESS_CONFIG.phoneRaw}`} className="text-xs font-black text-carbon-900 dark:text-white hover:text-red-brand">
                     {BUSINESS_CONFIG.phone}
                   </a>
@@ -215,7 +215,7 @@ export default function ContactPage() {
                   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
                 </div>
                 <div>
-                  <div className="text-[10px] text-gray-500 uppercase font-bold">WhatsApp Orders &amp; Fitting</div>
+                  <div className="text-[11px] text-gray-500 uppercase font-bold">WhatsApp Orders &amp; Fitting</div>
                   <a
                     href={`https://wa.me/${BUSINESS_CONFIG.whatsappRaw}`}
                     target="_blank"
@@ -233,7 +233,7 @@ export default function ContactPage() {
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[10px] text-gray-500 uppercase font-bold">Store Location</div>
+                  <div className="text-[11px] text-gray-500 uppercase font-bold">Store Location</div>
                   <div className="text-xs text-gray-700 dark:text-silver-300 leading-snug">{BUSINESS_CONFIG.address.full}</div>
                 </div>
               </div>

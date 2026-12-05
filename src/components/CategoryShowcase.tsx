@@ -192,17 +192,17 @@ export const CategoryShowcase: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div data-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 sm:mb-8">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-carbon-900 dark:text-white uppercase tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-carbon-900 dark:text-white tracking-tight">
               Top Collections
             </h2>
             <span aria-hidden="true" className="ha-accent mt-2 block h-1 w-12 rounded-full bg-red-600" />
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
               Shop by category — top covers, mats, LED lights &amp; more.
             </p>
           </div>
           <Link
             href="/shop"
-            className="text-xs sm:text-sm font-bold text-red-brand hover:text-red-dark uppercase tracking-wider transition-colors"
+            className="text-sm font-semibold text-red-brand hover:text-red-dark transition-colors"
           >
             View All Products
           </Link>
@@ -226,10 +226,10 @@ export const CategoryShowcase: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
               </div>
 
-              <span className="text-xs sm:text-sm font-bold text-carbon-900 dark:text-white group-hover:text-red-brand transition-colors text-center leading-snug px-1 w-full">
+              <span className="text-sm font-semibold text-carbon-900 dark:text-white group-hover:text-red-brand transition-colors text-center leading-snug px-1 w-full">
                 {collection.name}
               </span>
-              <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-400 -mt-1.5">
+              <span className="text-xs text-gray-500 dark:text-gray-400 -mt-1.5">
                 {collection.count} {collection.count === 1 ? "product" : "products"}
               </span>
             </Link>

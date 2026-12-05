@@ -23,7 +23,7 @@ export const LedHeadlightsShowcase: React.FC<LedHeadlightsShowcaseProps> = ({ on
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-brand/10 text-red-brand text-[10px] font-black uppercase tracking-widest mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-brand/10 text-red-brand text-[11px] font-black uppercase tracking-widest mb-2">
               <Zap className="w-3.5 h-3.5 fill-red-brand" />
               Complete LED Lineup
             </div>

@@ -746,7 +746,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     <span className="text-xs text-emerald-600 font-bold block">
                       Direct WhatsApp Dispatch
                     </span>
-                    <span className="text-[10px] text-gray-500 dark:text-gray-400">Saddar, Rawalpindi</span>
+                    <span className="text-[11px] text-gray-500 dark:text-gray-400">Saddar, Rawalpindi</span>
                   </div>
                 </div>
 
@@ -805,7 +805,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                               <CheckCircle2 className="w-3 h-3 text-red-brand" />
                             )}
                           </div>
-                          <div className="text-[10px] text-gray-500 dark:text-gray-400 leading-tight mt-0.5">
+                          <div className="text-[11px] text-gray-500 dark:text-gray-400 leading-tight mt-0.5">
                             {grade.description}
                           </div>
                           <div className="text-[11px] font-black text-red-accent mt-1">
@@ -846,7 +846,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                           />
                           <span>{c.color}</span>
                           {c.surcharge > 0 && (
-                            <span className="text-[10px] text-red-accent">+500</span>
+                            <span className="text-[11px] text-red-accent">+500</span>
                           )}
                         </button>
                       ))}
@@ -1317,7 +1317,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
               <div className="min-w-0 flex-1 hidden md:block">
                 <p className={`${archivo.className} text-xs text-gray-900 dark:text-white truncate uppercase`}>{product.name}</p>
-                <p className="text-[10px] text-gray-500 dark:text-gray-400">{product.brand || "Hasnain Auto"}</p>
+                <p className="text-[11px] text-gray-500 dark:text-gray-400">{product.brand || "Hasnain Auto"}</p>
               </div>
               <span className="px-3 py-2 rounded-lg border border-gray-300 dark:border-white/10 bg-white dark:bg-carbon-850 text-sm font-black text-gray-900 dark:text-white shrink-0 shadow-sm">
                 {BUSINESS_CONFIG.currency.symbol} {currentTotalPrice.toLocaleString()}

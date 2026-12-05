@@ -81,7 +81,7 @@ export const LightingShowcase: React.FC = () => {
 
               <div className="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-gray-200 flex items-center justify-between shadow-sm">
                 <div>
-                  <div className="text-[10px] font-bold text-red-brand uppercase tracking-widest">
+                  <div className="text-[11px] font-bold text-red-brand uppercase tracking-widest">
                     Precision Optical Cut-Off
                   </div>
                   <div className="text-sm font-black text-carbon-900">

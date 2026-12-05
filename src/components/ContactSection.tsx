@@ -23,7 +23,7 @@ export const ContactSection: React.FC = () => {
                 <MapPin className="w-3.5 h-3.5" />
                 <span>Rawalpindi Showroom</span>
               </div>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-gray-900 dark:text-white uppercase tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
                 Walk in Today
               </h2>
               <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mt-2 leading-relaxed">
@@ -71,7 +71,7 @@ export const ContactSection: React.FC = () => {
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-semibold">Call Store</div>
+                    <div className="text-[11px] text-gray-500 dark:text-gray-400 uppercase font-semibold">Call Store</div>
                     <a
                       href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
                       className="text-xs font-bold text-gray-900 dark:text-white hover:text-red-600 dark:hover:text-red-400 transition-colors"
@@ -86,7 +86,7 @@ export const ContactSection: React.FC = () => {
                     <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
                   </div>
                   <div>
-                    <div className="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-semibold">WhatsApp Line</div>
+                    <div className="text-[11px] text-gray-500 dark:text-gray-400 uppercase font-semibold">WhatsApp Line</div>
                     <a
                       href={`https://wa.me/${BUSINESS_CONFIG.whatsappRaw}`}
                       target="_blank"
@@ -145,13 +145,13 @@ export const ContactSection: React.FC = () => {
               />
               <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md border border-gray-200 dark:border-neutral-700 flex items-center justify-between gap-3 shadow-sm">
                 <div className="min-w-0">
-                  <div className="text-[10px] font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
+                  <div className="text-[11px] font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
                     Saddar Rawalpindi Store
                   </div>
                   <div className="text-xs font-bold text-gray-900 dark:text-white truncate">
                     1st Floor, Azhar Shaheed Auto Market
                   </div>
-                  <div className="text-[10px] text-gray-500 dark:text-gray-400">
+                  <div className="text-[11px] text-gray-500 dark:text-gray-400">
                     Kashmir Road, Saddar
                   </div>
                 </div>

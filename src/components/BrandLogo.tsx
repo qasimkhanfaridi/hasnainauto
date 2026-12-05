@@ -60,7 +60,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className = "", size = "md
         </div>
         <span
           className={`tracking-[0.2em] text-silver-400 font-medium uppercase ${
-            isSm ? "text-[8px]" : isLg ? "text-xs" : "text-[10px]"
+            isSm ? "text-[8px]" : isLg ? "text-xs" : "text-[11px]"
           }`}
         >
           Decoration & Accessories • Saddar

@@ -189,7 +189,7 @@ function OrderSuccessContent() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="font-bold text-white truncate">{item.name}</div>
-                      {item.variant && <div className="text-[10px] text-amber-brand">{item.variant}</div>}
+                      {item.variant && <div className="text-[11px] text-amber-brand">{item.variant}</div>}
                       <div className="text-silver-400 text-[11px]">
                         Qty: {item.quantity} × Rs. {item.unitPrice.toLocaleString()}
                       </div>

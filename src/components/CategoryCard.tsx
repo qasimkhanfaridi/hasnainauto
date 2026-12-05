@@ -29,7 +29,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
 
       {/* Top Header Elements */}
       <div className="relative z-10 p-5 flex items-center justify-between mb-auto">
-        <span className="px-3 py-1 rounded-full bg-carbon-950/80 backdrop-blur-md border border-white/10 text-[10px] font-bold tracking-widest text-amber-brand uppercase">
+        <span className="px-3 py-1 rounded-full bg-carbon-950/80 backdrop-blur-md border border-white/10 text-[11px] font-bold tracking-widest text-amber-brand uppercase">
           {category.itemCount}
         </span>
         <div className="w-8 h-8 rounded-full bg-carbon-950/70 border border-white/10 flex items-center justify-center text-silver-300 group-hover:text-amber-brand group-hover:border-amber-brand/40 group-hover:bg-amber-brand/10 transition-all">
@@ -53,13 +53,13 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
           {category.subcategories.slice(0, 4).map((sub, i) => (
             <span
               key={i}
-              className="px-2 py-0.5 rounded bg-carbon-900/90 text-silver-300 border border-white/5 text-[10px] font-medium"
+              className="px-2 py-0.5 rounded bg-carbon-900/90 text-silver-300 border border-white/5 text-[11px] font-medium"
             >
               {sub}
             </span>
           ))}
           {category.subcategories.length > 4 && (
-            <span className="px-1.5 py-0.5 rounded bg-carbon-900/90 text-amber-brand/90 border border-white/5 text-[10px] font-bold">
+            <span className="px-1.5 py-0.5 rounded bg-carbon-900/90 text-amber-brand/90 border border-white/5 text-[11px] font-bold">
               +{category.subcategories.length - 4} more
             </span>
           )}

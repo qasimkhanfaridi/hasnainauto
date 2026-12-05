@@ -100,74 +100,74 @@ function HotDealsCard() {
           router.push(`/product/${deal.slug}`);
         }
       }}
-      className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border-2 border-red-600/20 bg-white shadow-lg ring-1 ring-red-600/10 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-600/40 hover:shadow-xl hover:shadow-red-600/15 dark:bg-gray-900"
+      className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-red-600/30 hover:shadow-lg dark:border-white/10 dark:bg-gray-900"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
       <style>{`@keyframes dealFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } } .deal-fade { animation: dealFadeIn 0.45s ease both; } @keyframes dealProgress { from { width: 0%; } to { width: 100%; } } .deal-progress { animation: dealProgress 5s linear forwards; }`}</style>
-      <div className="flex items-center justify-between bg-gradient-to-r from-red-600 to-red-500 px-4 py-2.5">
-        <span className="inline-flex items-center gap-1.5 text-sm font-black uppercase tracking-wider text-white">
-          <Flame className="w-4 h-4 fill-white" />
-          Hot Deals
+      <div className="flex items-center justify-between px-3 pt-3 lg:px-4">
+        <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-gray-900 dark:text-white">
+          <Flame className="w-4 h-4 fill-red-600 text-red-600" />
+          Hot deals
         </span>
-        <span className="rounded-full bg-amber-400 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-gray-900">
-          Limited-Time Offers
+        <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+          {index + 1} / {HOT_DEALS.length}
         </span>
       </div>
-      <div className="h-[3px] w-full bg-red-100 dark:bg-red-950/40">
+      <div className="mx-3 mt-2 h-[2px] rounded-full bg-gray-100 dark:bg-white/10 lg:mx-4">
         <div
           key={`progress-${index}`}
-          className="deal-progress h-full bg-amber-400"
+          className="deal-progress h-full rounded-full bg-red-600"
           style={{ animationPlayState: paused ? "paused" : "running" }}
         />
       </div>
 
-      <div key={deal.slug} className="deal-fade flex min-h-0 flex-1 flex-col">
-      <div className="relative w-full flex-1 min-h-[180px] bg-gray-50 dark:bg-gray-800">
+      <div key={deal.slug} className="deal-fade flex min-h-0 flex-1 flex-row items-center gap-3 p-3 lg:flex-col lg:items-stretch lg:gap-0 lg:p-0">
+      <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-gray-50 dark:bg-gray-800 sm:h-28 sm:w-28 lg:mt-3 lg:h-auto lg:min-h-[180px] lg:w-full lg:flex-1 lg:rounded-none">
         <Image
           src={deal.images[0]}
           alt={deal.name}
           fill
-          sizes="(max-width: 1024px) 100vw, 340px"
-          className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 1024px) 112px, 340px"
+          className="object-contain p-1.5 lg:p-4 transition-transform duration-500 group-hover:scale-105"
         />
         {discount > 0 && (
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-1 text-xs font-black text-white shadow">
+          <span className="absolute left-1.5 top-1.5 lg:left-3 lg:top-3 inline-flex items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 lg:px-2.5 lg:py-1 text-[11px] lg:text-xs font-bold text-white shadow">
             <Tag className="w-3 h-3" />
             {discount}% OFF
           </span>
         )}
         {deal.badge && (
-          <span className="absolute right-3 top-3 rounded-full bg-gray-900/85 px-2.5 py-1 text-[11px] font-bold text-white">
+          <span className="absolute right-3 top-3 hidden lg:inline rounded-full bg-gray-900/85 px-2.5 py-1 text-[11px] font-bold text-white">
             {deal.badge}
           </span>
         )}
       </div>
 
-      <div className="flex flex-col px-4 pb-4 pt-3">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+      <div className="flex min-w-0 flex-1 flex-col lg:px-4 lg:pb-4 lg:pt-3">
+        <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-400">
           {deal.subcategory || deal.category.replace(/-/g, " ")}
         </span>
-        <h3 className="mt-1 line-clamp-1 text-base font-black leading-snug text-gray-900 dark:text-white">
+        <h3 className="mt-0.5 line-clamp-2 lg:line-clamp-1 text-sm lg:text-base font-bold leading-snug text-gray-900 dark:text-white">
           {deal.name}
         </h3>
-        <div className="mt-2 flex items-baseline gap-2">
+        <div className="mt-1 lg:mt-2 flex flex-wrap items-baseline gap-x-2">
           {deal.originalPrice && deal.originalPrice > deal.price && (
             <span className="text-sm font-bold text-gray-400 line-through">
               {formatPrice(deal.originalPrice)}
             </span>
           )}
-          <span className="text-xl font-black text-amber-500">{formatPrice(deal.price)}</span>
+          <span className="text-base lg:text-xl font-extrabold text-red-600">{formatPrice(deal.price)}</span>
         </div>
         <Link
           href={`/product/${deal.slug}`}
           onClick={(e) => e.stopPropagation()}
-          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-black uppercase tracking-wide text-white transition-all hover:bg-red-700 active:scale-[0.98]"
+          className="mt-2 lg:mt-3 inline-flex w-fit lg:w-full items-center justify-center gap-1.5 rounded-lg lg:rounded-xl bg-red-600 px-3 py-1.5 lg:px-5 lg:py-2.5 text-xs lg:text-sm font-bold text-white transition-all hover:bg-red-700 active:scale-[0.98]"
         >
           View Deal
           <ChevronRight className="w-4 h-4" />
         </Link>
-        <div className="mt-3 flex items-center justify-center gap-1.5">
+        <div className="mt-3 hidden lg:flex items-center justify-center gap-1.5">
           {HOT_DEALS.map((d, i) => (
             <button
               key={d.slug}
@@ -342,7 +342,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
         </div>
 
         {HOT_DEALS.length > 0 && (
-          <div className="w-full shrink-0 bg-white p-3 dark:bg-gray-950 sm:p-4 lg:w-[320px] lg:p-4 xl:w-[340px]">
+          <div className="w-full shrink-0 bg-white px-3 pt-3 pb-1 dark:bg-gray-950 sm:p-4 lg:w-[320px] lg:p-4 xl:w-[340px]">
             <HotDealsCard />
           </div>
         )}
@@ -354,12 +354,12 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
           <div data-reveal-stagger className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">
             {trustPillars.map((p) => (
               <div key={p.label} className="flex items-center justify-center sm:justify-start gap-2.5 px-2">
-                <div className="w-7 h-7 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center shrink-0">
                   <p.icon className="w-3.5 h-3.5 text-red-600" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-gray-900 dark:text-white leading-tight">{p.label}</div>
-                  <div className="text-[10px] text-gray-500 dark:text-gray-400 hidden sm:block">{p.sub}</div>
+                  <div className="text-xs font-semibold text-gray-900 dark:text-white leading-tight">{p.label}</div>
+                  <div className="text-[11px] text-gray-500 dark:text-gray-400 hidden sm:block">{p.sub}</div>
                 </div>
               </div>
             ))}

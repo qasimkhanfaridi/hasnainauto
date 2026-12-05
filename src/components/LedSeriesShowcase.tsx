@@ -25,7 +25,7 @@ export const LedSeriesShowcase: React.FC = () => {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-brand/15 border border-amber-brand/30 text-amber-glow text-[10px] font-black uppercase tracking-widest mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-brand/15 border border-amber-brand/30 text-amber-glow text-[11px] font-black uppercase tracking-widest mb-3">
               <Flame className="w-3.5 h-3.5 text-amber-brand" />
               Saddar Workshop Fitted
             </div>
@@ -60,7 +60,7 @@ export const LedSeriesShowcase: React.FC = () => {
                   className="object-contain p-4 sm:p-6 transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 640px) 100vw, 25vw"
                 />
-                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-carbon-950/90 text-[10px] font-black uppercase tracking-wider text-amber-brand border border-white/10">
+                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-carbon-950/90 text-[11px] font-black uppercase tracking-wider text-amber-brand border border-white/10">
                   {line.seriesLabel}
                 </span>
               </div>
@@ -80,7 +80,7 @@ export const LedSeriesShowcase: React.FC = () => {
                     </span>
                   ))}
                 </div>
-                <div className="mt-auto pt-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-silver-400 group-hover:text-white">
+                <div className="mt-auto pt-3 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-silver-400 group-hover:text-white">
                   <span>Shop series</span>
                   <ArrowRight className="w-4 h-4 text-red-accent opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>

@@ -30,7 +30,7 @@ export const MultimediaShowcase: React.FC = () => {
 
               <div className="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-carbon-900/90 backdrop-blur-md border border-white/10 flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] font-bold text-amber-brand uppercase tracking-widest">
+                  <div className="text-[11px] font-bold text-amber-brand uppercase tracking-widest">
                     Vehicle-Specific Fascia Frame
                   </div>
                   <div className="text-sm font-black text-white">

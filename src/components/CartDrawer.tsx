@@ -219,7 +219,7 @@ export const CartDrawer: React.FC = () => {
                             style={{ width: `${dealFraction * 100}%` }}
                           />
                         </div>
-                        <p className="text-[10px] text-gray-400 mt-1.5">
+                        <p className="text-[11px] text-gray-400 mt-1.5">
                           Sale ends 24 hours after you added it to the cart.
                         </p>
                       </div>
@@ -252,12 +252,12 @@ export const CartDrawer: React.FC = () => {
                             {item.product.name}
                           </h4>
                           {item.selectedVariant && (
-                            <p className="text-[10px] text-amber-vibrant font-medium">
+                            <p className="text-[11px] text-amber-vibrant font-medium">
                               Variant: {item.selectedVariant}
                             </p>
                           )}
                           {(item.beam || item.socket) && (
-                            <p className="text-[10px] text-gray-500 font-medium">
+                            <p className="text-[11px] text-gray-500 font-medium">
                               {[item.beam, item.socket].filter(Boolean).join(" · ")}
                             </p>
                           )}
@@ -354,7 +354,7 @@ export const CartDrawer: React.FC = () => {
                   {selectedVehicle && (
                     <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-700 font-medium flex items-center justify-between">
                       <span className="truncate">🚗 {selectedVehicle.make} {selectedVehicle.model} {selectedVehicle.year || ""}</span>
-                      <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Attached</span>
+                      <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Attached</span>
                     </div>
                   )}
                 </div>
@@ -396,7 +396,7 @@ export const CartDrawer: React.FC = () => {
                 <span>Or Order via WhatsApp Chat</span>
               </button>
 
-              <div className="text-center text-[10px] text-gray-400">
+              <div className="text-center text-[11px] text-gray-400">
                 ⚡ Instant Dispatch • Pay Cash on Delivery • 1-Year Warranty
               </div>
 

@@ -204,7 +204,7 @@ export default function AiStudioPage() {
                   <p className="text-xs font-semibold text-gray-200">
                     {selectedFile ? selectedFile.name : "Click or drag mobile photo here"}
                   </p>
-                  <p className="text-[10px] text-gray-500 mt-1">PNG, JPG, WebP up to 25MB</p>
+                  <p className="text-[11px] text-gray-500 mt-1">PNG, JPG, WebP up to 25MB</p>
                 </div>
               </div>
 
@@ -215,7 +215,7 @@ export default function AiStudioPage() {
                     <Key className="w-3.5 h-3.5 text-cyan-400" />
                     API Key ({mode === "catalog" ? "Photoroom" : mode === "flux" ? "Fal.ai" : "Gemini"})
                   </span>
-                  <span className="text-[10px] text-gray-500">Optional if set in .env.local</span>
+                  <span className="text-[11px] text-gray-500">Optional if set in .env.local</span>
                 </label>
                 <input
                   type="password"
@@ -284,7 +284,7 @@ export default function AiStudioPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 items-center">
               {/* Before View */}
               <div className="flex flex-col items-center">
-                <span className="text-[10px] text-gray-500 uppercase tracking-widest mb-2 font-mono">
+                <span className="text-[11px] text-gray-500 uppercase tracking-widest mb-2 font-mono">
                   Original Mobile Photo
                 </span>
                 <div className="relative w-full aspect-square bg-[#080d16] border border-gray-800 rounded-xl overflow-hidden flex items-center justify-center">
@@ -305,7 +305,7 @@ export default function AiStudioPage() {
 
               {/* After View */}
               <div className="flex flex-col items-center">
-                <span className="text-[10px] text-cyan-400 uppercase tracking-widest mb-2 font-mono">
+                <span className="text-[11px] text-cyan-400 uppercase tracking-widest mb-2 font-mono">
                   8K AI Studio Master
                 </span>
                 <div className="relative w-full aspect-square bg-gradient-to-b from-[#131b2e] to-[#080c14] border border-cyan-500/40 rounded-xl overflow-hidden flex items-center justify-center shadow-2xl shadow-cyan-950/60">

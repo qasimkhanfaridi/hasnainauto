@@ -46,10 +46,10 @@ export const Footer: React.FC = () => {
 
             {/* Payment icons */}
             <div>
-              <p className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-2">PAYMENT METHODS</p>
+              <p className="text-[11px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-2">PAYMENT METHODS</p>
               <div className="flex items-center gap-2 flex-wrap">
                 {["COD", "Meezan Bank", "JazzCash"].map((pm) => (
-                  <span key={pm} className="px-2.5 py-1 rounded-md bg-gray-100 dark:bg-carbon-800 border border-gray-200 dark:border-carbon-750 text-[10px] text-gray-700 dark:text-gray-300 font-semibold">
+                  <span key={pm} className="px-2.5 py-1 rounded-md bg-gray-100 dark:bg-carbon-800 border border-gray-200 dark:border-carbon-750 text-[11px] text-gray-700 dark:text-gray-300 font-semibold">
                     {pm}
                   </span>
                 ))}

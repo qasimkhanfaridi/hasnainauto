@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, Flame } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { ACTIVE_PRODUCTS_DATA, Product } from "@/data/products";
 import { ProductCard } from "./ProductCard";
 import { ProductQuickViewModal } from "./ProductQuickViewModal";
@@ -61,22 +61,18 @@ export const HomeProductsShowcase: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/10 border border-red-600/30 text-red-600 dark:text-red-400 text-[10px] font-black uppercase tracking-widest mb-2">
-              <Flame className="w-3.5 h-3.5" />
-              Limited Stock · On Sale Now · COD Pakistan
-            </div>
-            <h2 className="text-xl sm:text-3xl font-black text-carbon-900 dark:text-white uppercase tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-carbon-900 dark:text-white tracking-tight">
               Best Sellers
             </h2>
             <span aria-hidden="true" className="ha-accent mt-2 block h-1 w-12 rounded-full bg-red-600" />
-            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1 max-w-xl">
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 max-w-xl">
               Hand-picked flagship LEDs — our most-loved upgrades. Every one is on sale while stock lasts.
             </p>
           </div>
 
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 text-xs font-black text-red-brand uppercase tracking-wider hover:text-red-dark group shrink-0"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-red-brand hover:text-red-dark group shrink-0"
           >
             <span>View All Products</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -96,7 +92,6 @@ export const HomeProductsShowcase: React.FC = () => {
                   product={product}
                   onQuickView={(p) => setQuickViewProduct(p)}
                   variant={product.category === "led-lights" ? "novsight" : "default"}
-                  limitedBadge
                 />
               </div>
             ))}
@@ -125,7 +120,7 @@ export const HomeProductsShowcase: React.FC = () => {
         <div data-reveal className="mt-10 text-center">
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-red-brand hover:bg-red-dark text-white font-black text-xs uppercase tracking-wider shadow-red-glow-sm transition-all min-h-[48px] active:scale-[0.97]"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-carbon-900 hover:bg-black dark:bg-white dark:text-carbon-900 text-white font-semibold text-sm transition-all min-h-[48px] active:scale-[0.97]"
           >
             <span>View All Products</span>
             <ArrowRight className="w-4 h-4" />

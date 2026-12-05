@@ -79,7 +79,7 @@ export const LedShopQuickStart: React.FC = () => {
               className="group flex flex-col gap-2 p-4 sm:p-5 rounded-2xl bg-carbon-950/80 border border-white/10 hover:border-red-brand/50 hover:bg-carbon-900 transition-all"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-black text-silver-400 uppercase tracking-wider">
+                <span className="text-[11px] font-black text-silver-400 uppercase tracking-wider">
                   Step {step + 1} · Socket
                 </span>
                 <ChevronRight className="w-4 h-4 text-red-brand opacity-0 group-hover:opacity-100 transition-opacity" />

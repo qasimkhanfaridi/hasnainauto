@@ -65,7 +65,7 @@ export const CustomerReviews: React.FC = () => {
                   <Star key={i} className="w-3.5 h-3.5 fill-amber-brand text-amber-brand" />
                 ))}
               </div>
-              <div className="text-[10px] text-gray-500 mt-0.5">240+ Verified Drivers</div>
+              <div className="text-[11px] text-gray-500 mt-0.5">240+ Verified Drivers</div>
             </div>
           </div>
         </div>
@@ -82,7 +82,7 @@ export const CustomerReviews: React.FC = () => {
                   <div>
                     <div className="flex items-center gap-2">
                       <h4 className="text-sm font-bold text-carbon-900">{rev.name}</h4>
-                      <span className="flex items-center gap-1 text-[10px] text-whatsapp font-semibold">
+                      <span className="flex items-center gap-1 text-[11px] text-whatsapp font-semibold">
                         <CheckCircle className="w-3 h-3" />
                         Verified
                       </span>

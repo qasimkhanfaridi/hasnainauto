@@ -204,7 +204,7 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
                     <div key={idx} className="py-1.5 flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="font-bold text-gray-900 dark:text-white truncate">{it.name}</span>
-                        {it.variant && <span className="text-[10px] text-gray-400">({it.variant})</span>}
+                        {it.variant && <span className="text-[11px] text-gray-400">({it.variant})</span>}
                       </div>
                       <span className="text-gray-500 shrink-0">Qty: {it.quantity}</span>
                     </div>
@@ -349,7 +349,7 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
                 )}
               </button>
 
-              <div className="text-center text-[10px] text-gray-400 flex items-center justify-center gap-1.5">
+              <div className="text-center text-[11px] text-gray-400 flex items-center justify-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                 <span>Pay cash when package arrives • 100% Guaranteed Fitment</span>
               </div>

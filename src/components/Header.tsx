@@ -71,19 +71,20 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
   return (
     <>
       {/* ─── Top Info Bar (Novsight & Auxleds High-Converting Style) ─── */}
-      <div className="bg-red-brand text-white py-1.5 px-1.5 sm:px-4 border-b border-white/10 text-[9px] min-[390px]:text-[10px] sm:text-xs leading-none">
+      <div className="bg-carbon-900 text-white py-1.5 px-3 sm:px-4 text-[11px] sm:text-xs leading-none">
         <div className="max-w-7xl mx-auto flex flex-row flex-nowrap items-center justify-center md:justify-between gap-1 sm:gap-4 whitespace-nowrap">
-          <div className="flex items-center gap-1.5 sm:gap-6 text-white text-[9px] min-[390px]:text-[10px] sm:text-xs min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-6 text-white/90 min-w-0">
             <span className="flex items-center gap-1 sm:gap-1.5 text-white font-bold whitespace-nowrap">
-              <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-white shrink-0" />
-              <span>1-Year Replacement Warranty</span>
+              <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-amber-400 text-amber-400 shrink-0" />
+              <span className="sm:hidden">1-Year Warranty</span>
+              <span className="hidden sm:inline">1-Year Replacement Warranty</span>
             </span>
             <span className="hidden sm:inline text-white/70">•</span>
             <span className="hidden sm:inline">🚚 COD — Poora Pakistan</span>
             <span className="hidden lg:inline text-white/70">•</span>
             <span className="hidden lg:inline">📍 Azhar Shaheed Market, Saddar Rawalpindi</span>
           </div>
-          <div className="flex items-center gap-1 sm:gap-4 text-[9px] min-[390px]:text-[10px] sm:text-xs shrink-0">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             <a
               href={`https://wa.me/${BUSINESS_CONFIG.whatsappRaw}`}
               target="_blank"
@@ -91,7 +92,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
               className="flex items-center gap-1 text-white hover:text-white transition-colors font-bold whitespace-nowrap"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
-              <span>WhatsApp: 0312-5127096</span>
+              <span>0312-5127096</span>
             </a>
             <span className="hidden sm:inline text-white/50">|</span>
             <a
@@ -99,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
               className="flex items-center gap-1 text-white hover:text-white transition-colors font-medium whitespace-nowrap"
             >
               <Phone className="w-3 h-3 text-white shrink-0" />
-              <span>Call Now</span>
+              <span className="hidden min-[400px]:inline">Call</span>
             </a>
           </div>
         </div>
@@ -201,7 +202,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
               >
                 <ShoppingBag className="w-5 h-5" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-amber-brand text-carbon-900 font-black text-[10px]">
+                  <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-amber-brand text-carbon-900 font-black text-[11px]">
                     {cartCount}
                   </span>
                 )}

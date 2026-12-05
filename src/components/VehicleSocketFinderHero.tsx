@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
+  ChevronDown,
   Car,
   ShieldCheck,
   Search,
@@ -181,6 +182,9 @@ export const VehicleSocketFinderHero: React.FC = () => {
   const [selectedModel, setSelectedModel] = useState<string>("");
   const [selectedYear, setSelectedYear] = useState<string>("");
   const [searched, setSearched] = useState(false);
+  // Phones: the form starts collapsed behind one button so products show
+  // sooner (2026-12-06). From `sm` up it is always open.
+  const [openOnPhone, setOpenOnPhone] = useState(false);
   const [match, setMatch] = useState<VehicleSpec | undefined>(undefined);
 
   const makes = VEHICLE_MAKES.map((v) => v.name);
@@ -240,8 +244,8 @@ export const VehicleSocketFinderHero: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
         {/* ─── Compact "SELECT YOUR VEHICLE" box (AuxLEDs style) ─── */}
-        <div data-reveal className="max-w-4xl mx-auto bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-lg shadow-neutral-900/5 dark:shadow-black/40 p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-red-600/40">
-          <div className="mb-4 flex items-center justify-center gap-4 sm:gap-5">
+        <div data-reveal className="max-w-4xl mx-auto bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm p-4 sm:p-5 transition-all duration-300 hover:shadow-lg hover:border-red-600/30">
+          <div className={`flex items-center justify-center gap-4 sm:gap-5 sm:mb-4 ${openOnPhone ? "mb-4" : "mb-3"}`}>
             <Car
               className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 fill-neutral-900 text-neutral-900 dark:fill-white dark:text-white"
               strokeWidth={1.5}
@@ -249,7 +253,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
             />
             <span aria-hidden="true" className="h-10 w-[2px] shrink-0 bg-red-600" />
             <div className="text-left">
-              <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-neutral-900 dark:text-white">
+              <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
                 Select Your Vehicle
               </h2>
               <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
@@ -258,6 +262,19 @@ export const VehicleSocketFinderHero: React.FC = () => {
             </div>
           </div>
 
+          {!openOnPhone && (
+            <button
+              type="button"
+              onClick={() => setOpenOnPhone(true)}
+              className="sm:hidden w-full inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-300 dark:border-neutral-700 px-4 py-3 text-sm font-semibold text-neutral-900 dark:text-white active:scale-[0.98] transition"
+              aria-expanded="false"
+            >
+              Find LEDs for my car
+              <ChevronDown className="w-4 h-4" />
+            </button>
+          )}
+
+          <div className={openOnPhone ? "" : "hidden sm:block"}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
               <label htmlFor="vehicle-make" className="block text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1.5">
@@ -317,7 +334,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
                 type="button"
                 onClick={handleSearch}
                 disabled={!canSearch}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none dark:disabled:bg-white/10 dark:disabled:text-gray-500 disabled:cursor-not-allowed text-white text-sm font-black uppercase tracking-wider shadow-md shadow-red-600/25 transition"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 disabled:bg-gray-300 disabled:text-gray-500 disabled:shadow-none dark:disabled:bg-white/10 dark:disabled:text-gray-500 disabled:cursor-not-allowed text-white text-sm font-bold shadow-sm transition"
               >
                 <Search className="w-4 h-4" />
                 Search
@@ -346,6 +363,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
               Clear Filters
             </button>
           </div>
+          </div>
         </div>
 
         {/* ─── Search result: fitment match ─── */}
@@ -371,7 +389,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/50 p-2 rounded-xl">
-                    <span className="text-[10px] text-neutral-500 dark:text-neutral-400 uppercase tracking-wider block font-semibold">
+                    <span className="text-[11px] text-neutral-500 dark:text-neutral-400 uppercase tracking-wider block font-semibold">
                       Headlight Socket
                     </span>
                     <span className="text-xs font-black text-red-600 dark:text-red-400">
@@ -379,7 +397,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
                     </span>
                   </div>
                   <div className="bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700 p-2 rounded-xl">
-                    <span className="text-[10px] text-neutral-500 dark:text-neutral-400 uppercase tracking-wider block font-semibold">
+                    <span className="text-[11px] text-neutral-500 dark:text-neutral-400 uppercase tracking-wider block font-semibold">
                       Fog Light Socket
                     </span>
                     <span className="text-xs font-bold text-neutral-800 dark:text-neutral-200">
@@ -438,8 +456,8 @@ export const VehicleSocketFinderHero: React.FC = () => {
         )}
 
         {/* Quick Sockets Bar */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-neutral-500 dark:text-neutral-400">
-          <span className="font-semibold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">Quick Direct Sockets:</span>
+        <div className="mt-4 sm:mt-8 -mx-4 px-4 sm:mx-0 sm:px-0 flex flex-nowrap sm:flex-wrap items-center sm:justify-center gap-2 sm:gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-xs text-neutral-500 dark:text-neutral-400">
+          <span className="shrink-0 font-semibold text-neutral-500 dark:text-neutral-400">Popular sockets:</span>
           {["H4 Dual Beam", "H11 Low/Fog", "9005 High Beam", "9006 Low", "H7 Projector"].map((sock) => (
             <Link
               key={sock}
@@ -447,7 +465,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
               // any more (it fell back to all 26 products) and ?socket= was ignored
               // by /shop — now the link carries only ?socket= and /shop filters by it.
               href={`/shop?socket=${sock.split(" ")[0]}`}
-              className="px-3 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 hover:border-red-600/50 text-neutral-700 dark:text-neutral-300 hover:text-red-600 dark:hover:text-red-400 transition duration-300 hover:-translate-y-0.5 hover:shadow-md font-mono text-[11px]"
+              className="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 hover:border-red-600/50 text-neutral-700 dark:text-neutral-300 hover:text-red-600 dark:hover:text-red-400 transition duration-300 hover:-translate-y-0.5 hover:shadow-md font-mono text-[11px]"
             >
               {sock} →
             </Link>

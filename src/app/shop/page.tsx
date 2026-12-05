@@ -206,10 +206,11 @@ function ShopContent() {
       <Suspense fallback={null}>
         <SearchParamsBridge onChange={setSearchParams} />
       </Suspense>
-      {/* Red title bar — "All Products" (Novsight-style), same red as the top announcement bar — 2026-11-17 (sumair) */}
-      <div className="w-full bg-red-brand border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-          <h1 className="text-3xl sm:text-4xl font-black text-white uppercase tracking-tight">
+      {/* Title bar — "All Products" (Novsight-style), same dark as the top announcement bar
+          (was red until the 2026-12-06 design polish, when the top bar went dark) */}
+      <div className="w-full bg-carbon-900 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             {activeCategory ? activeCategory.name : "All Products"}
           </h1>
         </div>

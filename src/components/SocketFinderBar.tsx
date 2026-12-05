@@ -117,7 +117,7 @@ export const SocketFinderBar: React.FC = () => {
             >
               {/* Badge if available */}
               {item.badge && (
-                <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-red-brand/10 dark:bg-red-brand/20 text-red-brand text-[10px] font-black uppercase tracking-wider">
+                <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-red-brand/10 dark:bg-red-brand/20 text-red-brand text-[11px] font-black uppercase tracking-wider">
                   {item.badge}
                 </span>
               )}
@@ -139,11 +139,11 @@ export const SocketFinderBar: React.FC = () => {
                 {item.popularCars}
               </p>
 
-              <div className="flex items-center gap-3 mt-3 pt-2.5 border-t border-gray-200 dark:border-white/10 text-[10px] font-semibold text-gray-600 dark:text-gray-300">
+              <div className="flex items-center gap-3 mt-3 pt-2.5 border-t border-gray-200 dark:border-white/10 text-[11px] font-semibold text-gray-600 dark:text-gray-300">
                 <span className="text-red-brand font-bold">{item.wattage}</span>
                 <span>•</span>
                 <span className="text-amber-brand font-bold">{item.lumens}</span>
-                <span className="ml-auto text-[10px] font-bold text-carbon-900 dark:text-gray-300 group-hover:text-red-brand flex items-center gap-0.5">
+                <span className="ml-auto text-[11px] font-bold text-carbon-900 dark:text-gray-300 group-hover:text-red-brand flex items-center gap-0.5">
                   View <ChevronRight className="w-3 h-3" />
                 </span>
               </div>

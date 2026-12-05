@@ -104,17 +104,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10 pointer-events-none">
           {/* Product number — 2026-11-18 (sumair): #01 to #26 on every card, catalog order */}
           {typeof product.productNumber === "number" && (
-            <span className="px-2 py-0.5 rounded-md bg-gray-900 text-white dark:bg-white dark:text-gray-900 text-[10px] font-black tracking-wider shadow-sm">
+            <span className="px-2 py-0.5 rounded-md bg-gray-900 text-white dark:bg-white dark:text-gray-900 text-[11px] font-black tracking-wider shadow-sm">
               #{String(product.productNumber).padStart(2, "0")}
             </span>
           )}
           {product.badge && (
-            <span className="px-2 py-0.5 rounded-md bg-red-brand text-white text-[10px] font-black uppercase tracking-wider shadow-sm">
+            <span className="px-2 py-0.5 rounded-md bg-red-brand text-white text-[11px] font-black uppercase tracking-wider shadow-sm">
               {product.badge}
             </span>
           )}
           {discountPercent > 0 && (
-            <span className="px-2 py-0.5 rounded-md bg-amber-brand text-white text-[10px] font-black uppercase tracking-wider">
+            <span className="px-2 py-0.5 rounded-md bg-amber-brand text-white text-[11px] font-black uppercase tracking-wider">
               -{discountPercent}%
             </span>
           )}
@@ -135,7 +135,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
 
         {/* Limited — On Sale pill, INSIDE the product image (bottom-center) */}
         {limitedBadge && (
-          <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap px-3 py-1 rounded-full bg-red-600 text-white text-[10px] font-black uppercase tracking-wider shadow-lg shadow-red-600/40 animate-in zoom-in duration-300">
+          <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-black uppercase tracking-wider shadow-lg shadow-red-600/40 animate-in zoom-in duration-300">
             Limited — On Sale
           </span>
         )}
@@ -145,17 +145,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
       <div className={`p-3.5 sm:p-4 flex flex-col flex-1 gap-2 bg-white dark:bg-[#0e1422]${cx("max-sm:p-2.5 max-sm:gap-1.5")}`}>
         {/* Category & Sockets */}
         <div className="flex items-center justify-between gap-1">
-          <span className="text-[10px] font-bold text-red-600 uppercase tracking-wider">
+          <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-400">
             {product.subcategory || product.category.replace(/-/g, " ")}
           </span>
-          <span className={`text-[10px] text-gray-500 dark:text-gray-400 font-mono bg-gray-100${cx("max-sm:hidden")} dark:bg-black/40 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800`}>
+          <span className={`text-[11px] text-gray-500 dark:text-gray-400 font-mono bg-gray-100${cx("max-sm:hidden")} dark:bg-black/40 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800`}>
             {product.variants?.[0]?.options?.slice(0, 3).map(o => o.split(' ')[0].replace(/,/g, '')).join('/') || product.brand || "Universal"}
           </span>
         </div>
 
         {/* Title */}
         <Link href={`/product/${product.slug}`}>
-          <h3 className="text-sm font-black text-gray-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-600 transition-colors line-clamp-2 leading-snug">
+          <h3 className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-600 transition-colors line-clamp-2 leading-snug">
             {product.name}
           </h3>
         </Link>
@@ -171,8 +171,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
               />
             ))}
           </div>
-          <span className="text-[10px] font-bold text-gray-900 dark:text-gray-200">{product.rating.toFixed(1)}</span>
-          <span className="text-[10px] text-gray-400">({product.reviewCount} verified)</span>
+          <span className="text-[11px] font-bold text-gray-900 dark:text-gray-200">{product.rating.toFixed(1)}</span>
+          <span className="text-[11px] text-gray-400">({product.reviewCount} verified)</span>
         </div>
         )}
 
@@ -181,7 +181,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
             {specChips.map((chip) => (
               <span
                 key={chip}
-                className="px-2 py-0.5 rounded bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 text-[9px] font-bold text-red-600 dark:text-red-400 uppercase tracking-tight"
+                className="px-2 py-0.5 rounded bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-[11px] font-medium text-gray-600 dark:text-gray-300"
               >
                 {chip}
               </span>
@@ -203,7 +203,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
                 </span>
               )}
             </div>
-            <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+            <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
               COD Free Delivery
             </span>
