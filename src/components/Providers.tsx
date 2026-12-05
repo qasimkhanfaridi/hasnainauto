@@ -13,6 +13,7 @@ import { SearchModal } from "./SearchModal";
 import { QuickOrderModal } from "./QuickOrderModal";
 import { Product } from "@/data/products";
 import { ProductQuickViewModal } from "./ProductQuickViewModal";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -35,6 +36,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
             {/* Persistent Mobile Bottom Navigation */}
             <MobileBottomNav />
+
+            {/* Site-wide scroll-reveal motion (data-reveal / data-reveal-stagger) */}
+            <ScrollReveal />
 
             {/* Floating Action Button */}
             <FloatingWhatsApp />

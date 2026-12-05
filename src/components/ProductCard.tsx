@@ -20,9 +20,15 @@ interface ProductCardProps {
   variant?: "default" | "novsight";
   /** Red "Limited — On Sale" pill, rendered INSIDE the product image. */
   limitedBadge?: boolean;
+  /** Two-column grids on phones (shop page): below `sm` the card drops the
+   *  socket/spec chips and stacks price over full-width buttons so nothing
+   *  is clipped at ~170px wide. No effect from `sm` up. */
+  compact?: boolean;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, variant = "default", limitedBadge = false }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, variant = "default", limitedBadge = false, compact = false }) => {
+  /** Classes that only apply in compact (2-up on phones) mode. */
+  const cx = (cls: string) => (compact ? ` ${cls}` : "");
   const { addToCart, openCart } = useCart();
   const { selectedVehicle } = useVehicle();
 
@@ -56,7 +62,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
 
   return (
     <div
-      className={`group relative flex h-full flex-col ${cardShell} rounded-2xl border shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden`}
+      className={`group relative flex h-full flex-col ${cardShell} rounded-2xl border shadow-lg hover:-translate-y-1 active:scale-[0.985] transition-all duration-300 overflow-hidden${cx("max-sm:rounded-xl max-sm:shadow-md")}`}
     >
       {/* ─── Image ─── */}
       <div
@@ -67,8 +73,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
             src={product.images[0]}
             alt={product.name}
             fill
-            className="object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-105"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className={`object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-105${cx("max-sm:p-2")}`}
+            sizes={compact ? "(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"}
           />
           {product.images[1] && (
             <Image
@@ -136,13 +142,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
       </div>
 
       {/* ─── Card Body ─── */}
-      <div className="p-3.5 sm:p-4 flex flex-col flex-1 gap-2 bg-white dark:bg-[#0e1422]">
+      <div className={`p-3.5 sm:p-4 flex flex-col flex-1 gap-2 bg-white dark:bg-[#0e1422]${cx("max-sm:p-2.5 max-sm:gap-1.5")}`}>
         {/* Category & Sockets */}
         <div className="flex items-center justify-between gap-1">
           <span className="text-[10px] font-bold text-red-600 uppercase tracking-wider">
             {product.subcategory || product.category.replace(/-/g, " ")}
           </span>
-          <span className="text-[10px] text-gray-500 dark:text-gray-400 font-mono bg-gray-100 dark:bg-black/40 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800">
+          <span className={`text-[10px] text-gray-500 dark:text-gray-400 font-mono bg-gray-100${cx("max-sm:hidden")} dark:bg-black/40 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800`}>
             {product.variants?.[0]?.options?.slice(0, 3).map(o => o.split(' ')[0].replace(/,/g, '')).join('/') || product.brand || "Universal"}
           </span>
         </div>
@@ -171,7 +177,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
         )}
 
         {specChips.length > 0 && (
-          <div className="flex flex-wrap gap-1">
+          <div className={`flex flex-wrap gap-1${cx("max-sm:hidden")}`}>
             {specChips.map((chip) => (
               <span
                 key={chip}
@@ -184,9 +190,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
         )}
 
         {/* Price + Direct Order row */}
-        <div className="flex items-center justify-between gap-2 pt-2.5 mt-auto border-t border-gray-200 dark:border-gray-800/80">
+        <div className={`flex items-center justify-between gap-2 pt-2.5 mt-auto border-t border-gray-200 dark:border-gray-800/80${cx("max-sm:flex-col max-sm:items-stretch max-sm:gap-1.5 max-sm:pt-2")}`}>
           <div>
-            <div className="flex items-baseline gap-1.5">
+            <div className={`flex items-baseline gap-1.5${cx("max-sm:flex-wrap max-sm:gap-x-1.5 max-sm:gap-y-0")}`}>
               <span className="text-base font-black text-gray-900 dark:text-white">
                 <span className="text-xs text-red-600 mr-0.5">Rs.</span>
                 {currentPrice.toLocaleString()}
@@ -203,11 +209,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
             </span>
           </div>
           {/* Order + WhatsApp icon — 2026-11-17 (sumair): like the JS Auto card — compact green WhatsApp icon button next to Order. */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className={`flex items-center gap-1.5 shrink-0${cx("max-sm:w-full")}`}>
             <button
               type="button"
               onClick={handleDirectOrder}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-black transition-all shadow-md shadow-red-600/25"
+              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-black transition-all shadow-md shadow-red-600/25 active:scale-95${cx("max-sm:flex-1 max-sm:justify-center max-sm:py-2")}`}
               aria-label="Order now"
               title="Add to cart & Checkout"
             >

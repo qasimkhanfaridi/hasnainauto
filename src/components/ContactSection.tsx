@@ -16,7 +16,7 @@ export const ContactSection: React.FC = () => {
           transform does not override the hover lift. */}
       <style>{`@keyframes walkin-fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }`}</style>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div data-reveal-stagger className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-6 space-y-6">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-xs font-bold uppercase tracking-widest mb-2">
@@ -171,7 +171,7 @@ export const ContactSection: React.FC = () => {
         </div>
 
         {/* Clickable map — opens Google Maps for the shop */}
-        <div className="mt-10">
+        <div data-reveal className="mt-10">
           <a
             href={BUSINESS_CONFIG.googleMapsUrl}
             target="_blank"

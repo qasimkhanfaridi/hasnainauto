@@ -7,7 +7,9 @@ import { Home, ShoppingCart, LayoutGrid, Info } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 export const MobileBottomNav: React.FC = () => {
-  const pathname = usePathname();
+  // trailingSlash is on, so the path is "/shop/" — strip it so the
+  // active-tab checks below ("/shop", "/contact") actually match.
+  const pathname = (usePathname() || "/").replace(/(.)\/$/, "$1");
   const { cartCount, openCart } = useCart();
 
   return (
@@ -16,11 +18,12 @@ export const MobileBottomNav: React.FC = () => {
         {/* 1. Home */}
         <Link
           href="/"
-          className={`flex flex-col items-center justify-center h-full min-h-[44px] gap-0.5 transition-colors ${
+          className={`relative flex flex-col items-center justify-center h-full min-h-[44px] gap-0.5 transition-[color,transform] duration-200 active:scale-90 ${
             pathname === "/" ? "text-red-brand" : "text-gray-400 hover:text-gray-700"
           }`}
           aria-label="Home"
         >
+          <span aria-hidden="true" className={`ha-nav-dot absolute top-0 h-[3px] w-8 rounded-b-full bg-red-brand ${pathname === "/" ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0"}`} />
           <Home className={`w-5 h-5 ${pathname === "/" ? "fill-red-brand" : ""}`} />
           <span className={`text-[10px] font-bold tracking-wider uppercase ${pathname === "/" ? "text-red-brand" : "text-gray-400"}`}>
             Home
@@ -32,11 +35,12 @@ export const MobileBottomNav: React.FC = () => {
             stays as it is. */}
         <Link
           href="/shop"
-          className={`flex flex-col items-center justify-center h-full min-h-[44px] gap-0.5 transition-colors ${
+          className={`relative flex flex-col items-center justify-center h-full min-h-[44px] gap-0.5 transition-[color,transform] duration-200 active:scale-90 ${
             pathname === "/shop" ? "text-red-brand" : "text-gray-400 hover:text-gray-700"
           }`}
           aria-label="All Products"
         >
+          <span aria-hidden="true" className={`ha-nav-dot absolute top-0 h-[3px] w-8 rounded-b-full bg-red-brand ${pathname === "/shop" ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0"}`} />
           <LayoutGrid className={`w-5 h-5 ${pathname === "/shop" ? "fill-red-brand" : ""}`} />
           <span className={`text-[10px] font-bold tracking-wider uppercase ${pathname === "/shop" ? "text-red-brand" : "text-gray-400"}`}>
             All Products
@@ -47,13 +51,13 @@ export const MobileBottomNav: React.FC = () => {
         <button
           type="button"
           onClick={openCart}
-          className="relative flex flex-col items-center justify-center h-full min-h-[44px] gap-0.5 text-gray-400 hover:text-gray-700 transition-colors"
+          className="relative flex flex-col items-center justify-center h-full min-h-[44px] gap-0.5 text-gray-400 hover:text-gray-700 transition-[color,transform] duration-200 active:scale-90"
           aria-label="Shopping Cart"
         >
           <div className="relative">
             <ShoppingCart className="w-5 h-5" />
             {cartCount > 0 && (
-              <span className="absolute -top-2 -right-2.5 flex items-center justify-center min-w-[17px] h-[17px] px-1 rounded-full bg-red-brand text-white font-black text-[10px] shadow-sm">
+              <span key={cartCount} className="ha-badge-pop absolute -top-2 -right-2.5 flex items-center justify-center min-w-[17px] h-[17px] px-1 rounded-full bg-red-brand text-white font-black text-[10px] shadow-sm">
                 {cartCount}
               </span>
             )}
@@ -65,11 +69,12 @@ export const MobileBottomNav: React.FC = () => {
             to /contact, the same place as the hamburger menu's About Us. */}
         <Link
           href="/contact"
-          className={`flex flex-col items-center justify-center h-full min-h-[44px] gap-0.5 transition-colors ${
+          className={`relative flex flex-col items-center justify-center h-full min-h-[44px] gap-0.5 transition-[color,transform] duration-200 active:scale-90 ${
             pathname === "/contact" ? "text-red-brand" : "text-gray-400 hover:text-gray-700"
           }`}
           aria-label="About Us"
         >
+          <span aria-hidden="true" className={`ha-nav-dot absolute top-0 h-[3px] w-8 rounded-b-full bg-red-brand ${pathname === "/contact" ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0"}`} />
           <Info className="w-5 h-5" />
           <span className={`text-[10px] font-bold tracking-wider uppercase ${pathname === "/contact" ? "text-red-brand" : "text-gray-400"}`}>
             About Us

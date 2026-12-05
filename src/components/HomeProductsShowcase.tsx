@@ -59,7 +59,7 @@ export const HomeProductsShowcase: React.FC = () => {
   return (
     <section id="led-catalog" className="py-12 sm:py-16 bg-white dark:bg-carbon-900 text-carbon-900 dark:text-white border-b border-gray-200 dark:border-white/10 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/10 border border-red-600/30 text-red-600 dark:text-red-400 text-[10px] font-black uppercase tracking-widest mb-2">
               <Flame className="w-3.5 h-3.5" />
@@ -68,6 +68,7 @@ export const HomeProductsShowcase: React.FC = () => {
             <h2 className="text-xl sm:text-3xl font-black text-carbon-900 dark:text-white uppercase tracking-tight">
               Best Sellers
             </h2>
+            <span aria-hidden="true" className="ha-accent mt-2 block h-1 w-12 rounded-full bg-red-600" />
             <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1 max-w-xl">
               Hand-picked flagship LEDs — our most-loved upgrades. Every one is on sale while stock lasts.
             </p>
@@ -86,6 +87,7 @@ export const HomeProductsShowcase: React.FC = () => {
           <div
             ref={scrollRef}
             onScroll={updateArrows}
+            data-reveal-stagger
             className="flex items-stretch gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {BEST_SELLERS.map((product) => (
@@ -120,10 +122,10 @@ export const HomeProductsShowcase: React.FC = () => {
           </button>
         </div>
 
-        <div className="mt-10 text-center">
+        <div data-reveal className="mt-10 text-center">
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-red-brand hover:bg-red-dark text-white font-black text-xs uppercase tracking-wider shadow-red-glow-sm transition-all min-h-[48px]"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-red-brand hover:bg-red-dark text-white font-black text-xs uppercase tracking-wider shadow-red-glow-sm transition-all min-h-[48px] active:scale-[0.97]"
           >
             <span>View All Products</span>
             <ArrowRight className="w-4 h-4" />

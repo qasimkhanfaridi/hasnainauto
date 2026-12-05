@@ -39,7 +39,7 @@ export const FloatingWhatsApp: React.FC = () => {
         )}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white shadow-whatsapp-glow transition-all hover:scale-110 animate-in zoom-in duration-500"
+        className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white shadow-whatsapp-glow transition-all hover:scale-110 active:scale-95 ha-wa-pop ha-wa-ring isolate"
         aria-label="Chat on WhatsApp"
       >
         <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7" aria-hidden="true">

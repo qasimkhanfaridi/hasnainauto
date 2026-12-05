@@ -240,7 +240,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
         {/* ─── Compact "SELECT YOUR VEHICLE" box (AuxLEDs style) ─── */}
-        <div className="max-w-4xl mx-auto bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-lg shadow-neutral-900/5 dark:shadow-black/40 p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-red-600/40">
+        <div data-reveal className="max-w-4xl mx-auto bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-lg shadow-neutral-900/5 dark:shadow-black/40 p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-red-600/40">
           <div className="mb-4 flex items-center justify-center gap-4 sm:gap-5">
             <Car
               className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 fill-neutral-900 text-neutral-900 dark:fill-white dark:text-white"

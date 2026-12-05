@@ -118,3 +118,100 @@
 @media (min-width: 1024px) {
   body.ha-stickybar-visible .ha-popup { bottom: 5rem; }
 }
+
+/* ───────────────────────────────────────────────────────────────────────
+   Motion (2026-12-06). Transform/opacity only, so it stays smooth on
+   low-end phones. Everything here is off for "reduce motion" users.
+   Scroll reveal is driven by src/components/ScrollReveal.tsx.
+   ─────────────────────────────────────────────────────────────────────── */
+:root {
+  --ha-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ha-rise {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ha-kenburns {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+@keyframes ha-pop {
+  0%   { transform: scale(0.6); opacity: 0; }
+  70%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes ha-ring {
+  0%   { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveal: single element */
+  .reveal-ready [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  .reveal-ready [data-reveal]:not(.reveal-done) {
+    transition: opacity 0.65s var(--ha-ease-out), transform 0.65s var(--ha-ease-out);
+  }
+
+  /* Scroll reveal: children one after another */
+  .reveal-ready [data-reveal-stagger]:not(.is-revealed) > * {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  .reveal-ready [data-reveal-stagger]:not(.reveal-done) > * {
+    transition: opacity 0.55s var(--ha-ease-out), transform 0.55s var(--ha-ease-out);
+    transition-delay: calc(var(--reveal-i, 0) * 60ms);
+  }
+
+  /* data-reveal-each: children reveal on their own as each scrolls in;
+     a small left-to-right delay within a row */
+  .reveal-ready [data-reveal-each] > [data-reveal]:not(.reveal-done) {
+    transition-delay: calc(var(--reveal-i, 0) * 70ms);
+  }
+
+  /* Red accent bar under section headings grows in with its section */
+  .ha-accent {
+    transform-origin: left center;
+    transition: transform 0.8s var(--ha-ease-out) 0.15s;
+  }
+  .reveal-ready [data-reveal]:not(.is-revealed) .ha-accent {
+    transform: scaleX(0);
+  }
+
+  /* Hero: active slide's text rises in, photo slowly settles */
+  [data-active="true"] .ha-hero-in {
+    animation: ha-rise 0.75s var(--ha-ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+  [data-active="true"] .ha-kenburns {
+    animation: ha-kenburns 7s ease-out both;
+  }
+
+  /* Floating WhatsApp: pops in once, then a soft ring every few seconds */
+  .ha-wa-pop {
+    animation: ha-pop 0.6s var(--ha-ease-out) 0.8s both;
+  }
+  .ha-wa-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: currentColor;
+    color: #25d366;
+    z-index: -1;
+    animation: ha-ring 2.4s ease-out 2s infinite;
+  }
+
+  /* Cart count badge pops each time the number changes */
+  .ha-badge-pop {
+    animation: ha-pop 0.45s var(--ha-ease-out) both;
+  }
+
+  /* Bottom nav: active tab indicator slides/grows in */
+  .ha-nav-dot {
+    transition: transform 0.35s var(--ha-ease-out), opacity 0.35s;
+  }
+}

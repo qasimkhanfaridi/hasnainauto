@@ -255,7 +255,7 @@ function HeroCarousel({
           style={{ transform: `translateX(-${index * 100}%)` }}
         >
           {slides.map((slide, i) => (
-            <div key={i} className="h-full w-full shrink-0">
+            <div key={i} className="h-full w-full shrink-0" data-active={i === index ? "true" : "false"}>
               {slide}
             </div>
           ))}
@@ -306,15 +306,15 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                     fill
                     priority={slideIndex === 0}
                     sizes="(max-width: 1024px) 100vw, 75vw"
-                    className={`object-cover ${slide.imageClassName}`}
+                    className={`object-cover ha-kenburns ${slide.imageClassName}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                   <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-8 lg:p-10">
-                    <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-red-600 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-white">
+                    <span className="ha-hero-in mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-red-600 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-white">
                       {slide.eyebrow}
                     </span>
-                    <SlideHeading className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase leading-[1.05] tracking-tight text-white">
+                    <SlideHeading style={{ "--d": "90ms" } as React.CSSProperties} className="ha-hero-in text-4xl sm:text-5xl lg:text-6xl font-black uppercase leading-[1.05] tracking-tight text-white">
                       {slideIndex === 0 && (
                         <span className="sr-only">
                           Hasnain Auto Decoration &amp; Accessories Saddar Rawalpindi — Car Top Covers, Copper LED Headlights, Airpress &amp; Floor Mats:{" "}
@@ -322,16 +322,16 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                       )}
                       {slide.title}
                     </SlideHeading>
-                    <p className="mt-3 max-w-lg text-sm sm:text-base font-medium leading-relaxed text-gray-200">
+                    <p style={{ "--d": "180ms" } as React.CSSProperties} className="ha-hero-in mt-3 max-w-lg text-sm sm:text-base font-medium leading-relaxed text-gray-200">
                       {slide.subtitle}
                     </p>
-                    <div className="mt-5">
+                    <div style={{ "--d": "270ms" } as React.CSSProperties} className="ha-hero-in mt-5">
                       <Link
                         href={slide.ctaLink}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3.5 text-sm font-black uppercase tracking-wide text-white shadow-lg shadow-red-600/25 transition-all hover:bg-red-700"
+                        className="group/cta inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3.5 text-sm font-black uppercase tracking-wide text-white shadow-lg shadow-red-600/25 transition-all hover:bg-red-700 hover:shadow-red-600/40 active:scale-[0.97]"
                       >
                         {slide.ctaText}
-                        <ChevronRight className="w-4 h-4" />
+                        <ChevronRight className="w-4 h-4 transition-transform group-hover/cta:translate-x-1" />
                       </Link>
                     </div>
                   </div>
@@ -351,7 +351,7 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
       {/* Clean Compact Trust Bar */}
       <div className="bg-gray-50 dark:bg-gray-900 border-y border-gray-200 dark:border-gray-800 py-3.5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">
+          <div data-reveal-stagger className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">
             {trustPillars.map((p) => (
               <div key={p.label} className="flex items-center justify-center sm:justify-start gap-2.5 px-2">
                 <div className="w-7 h-7 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 flex items-center justify-center shrink-0">
