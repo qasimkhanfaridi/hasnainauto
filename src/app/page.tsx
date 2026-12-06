@@ -100,7 +100,7 @@ const HOMEPAGE_FAQ_JSONLD = {
 
 export default function HomePage() {
   return (
-    <div className="w-full bg-white dark:bg-[#070b12] text-gray-900 dark:text-gray-100">
+    <div className="ns-page w-full">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SITE_NAME_JSONLD) }}

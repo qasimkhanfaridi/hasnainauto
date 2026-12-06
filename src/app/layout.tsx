@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./showroom.css";
+import { barlow, barlowCondensed } from "./fonts";
 import { Providers } from "@/components/Providers";
 import { BUSINESS_CONFIG } from "@/config/business";
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#0B0D11",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -195,7 +197,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -204,7 +206,7 @@ export default function RootLayout({
         {/* Vercel Web Analytics (free on Hobby): page views + referrers, no cookies */}
         <script defer src="/_vercel/insights/script.js" />
       </head>
-      <body className="min-h-screen bg-surface-200 text-carbon-900 font-sans antialiased">
+      <body className="min-h-screen font-sans antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

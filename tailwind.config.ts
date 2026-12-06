@@ -18,21 +18,39 @@ const config: Config = {
           300: "#e5e7eb",
           400: "#d1d5db",
         },
-        // ─── Carbon blacks (for text & dark elements) ───
+        // ─── Night Showroom design system (2026-12-06) ───
+        // The same tokens as src/app/showroom.css. The first groups are fixed;
+        // well / card / plate / line / price / cod / ink are CSS variables
+        // that the theme toggle (html.dark, "Lights off") swaps, so use them
+        // inside wells instead of dark: variants. Variable colours take no
+        // opacity modifier (bg-card/50 does not work).
         carbon: {
-          950: "#0c0f17",
-          900: "#111827",
-          850: "#1f2937",
-          800: "#374151",
-          750: "#4b5563",
-          700: "#6b7280",
+          950: "#060709", // deepest black: announcement line, hero base, footer
+          900: "#0B0D11", // page background, header, drawers
+          850: "#11141A", // raised dark surface
+          800: "#181C24", // hover on dark rows
+          750: "#1B2029", // end stop of dark gradients
+          700: "#232833", // pressed / selected on dark
+          600: "#2A303B",
         },
-        // ─── Brand red ───
+        chrome: { 50: "#F5F7FA", 200: "#D5DAE1", 400: "#A3ABB8", 500: "#8A93A1" }, // text on dark
+        race: { DEFAULT: "#E10600", 700: "#B80500", 500: "#FF2E20", 400: "#FF4A3D", 300: "#FF6A5E" },
+        led: { DEFAULT: "#EAF4FF", blue: "#9CCBFF" },
+        well: "var(--ns-well)",
+        card: "var(--ns-card)",
+        plate: "var(--ns-plate)",
+        line: "var(--ns-line)",
+        price: "var(--ns-price)",
+        cod: "var(--ns-cod)",
+        ink: { DEFAULT: "var(--ns-ink)", 2: "var(--ns-ink2)", 3: "var(--ns-ink3)" },
+        // ─── Brand red (older utility names, now the racing red) ───
         red: {
-          brand:  "#dc2626",
-          dark:   "#b91c1c",
+          600: "#E10600",
+          700: "#B80500",
+          brand:  "#E10600",
+          dark:   "#B80500",
           deep:   "#991b1b",
-          accent: "#ef4444",
+          accent: "#FF4A3D",
           light:  "#fee2e2",
           soft:   "#fecaca",
         },
@@ -47,6 +65,7 @@ const config: Config = {
         // ─── WhatsApp green ───
         whatsapp: {
           DEFAULT: "#25D366",
+          ink:     "#052E13", // text / icon on WhatsApp green (white fails contrast)
           dark:    "#128C7E",
           hover:   "#20bd5a",
           light:   "#dcf8c6",
@@ -72,6 +91,12 @@ const config: Config = {
           400: "#94a3b8",
         },
       },
+      fontFamily: {
+        // set on <html> by next/font (src/app/fonts.ts)
+        sans: ["var(--font-barlow)", "Roboto", '"Segoe UI"', "system-ui", "-apple-system", "sans-serif"],
+        display: ["var(--font-barlow-condensed)", '"Roboto Condensed"', '"Arial Narrow"', "system-ui", "sans-serif"],
+      },
+      maxWidth: { wrap: "1304px" },
       backgroundImage: {
         "hero-red":      "linear-gradient(135deg, #b91c1c 0%, #dc2626 50%, #ef4444 100%)",
         "hero-dark-red": "linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%)",
