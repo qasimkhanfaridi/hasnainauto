@@ -92,16 +92,32 @@ export interface SeatCoverQuality {
   id: string;
   label: string;
   description: string;
-  basePrice: number;
+  /** The poshish product (slug) this grade belongs to. */
+  productSlug: string;
+  /** The shop's two prices per set (owner's price list, 2026-12-01): Alto / hatchback and sedan. */
+  hatchbackPrice: number;
+  sedanPrice: number;
 }
 
+// Two real prices per grade, nothing else: the earlier per-model size
+// multipliers were guesses and quoted wrong prices (owner decision 2026-12-08:
+// show both prices, same as CarInterior.pk). Bigger cars are quoted on WhatsApp.
 export const SEAT_COVER_QUALITIES: SeatCoverQuality[] = [
-  { id: "PP", label: "PP", description: "Plain Premium Leatherite", basePrice: 10000 },
-  { id: "LR9", label: "LR9", description: "Leatherite 9-Panel", basePrice: 14500 },
-  { id: "ST8", label: "ST8", description: "Diamond Stitch 8-Panel", basePrice: 18500 },
-  { id: "ST27", label: "ST27", description: "Diamond Stitch 27-Panel", basePrice: 21500 },
-  { id: "NS3", label: "NS3", description: "Nappa Style 3 Premium", basePrice: 25000 },
+  { id: "PP", label: "PP", description: "Plain Premium Leatherite", productSlug: "poshish-plain-premium-pp", hatchbackPrice: 9000, sedanPrice: 10000 },
+  { id: "LR9", label: "LR9", description: "Leatherite 9-Panel", productSlug: "poshish-leatherite-9-panel-lr9", hatchbackPrice: 10500, sedanPrice: 14500 },
+  { id: "ST8", label: "ST8", description: "Diamond Stitch 8-Panel", productSlug: "poshish-diamond-stitch-8-st8", hatchbackPrice: 13000, sedanPrice: 18500 },
+  { id: "ST27", label: "ST27", description: "Diamond Stitch 27-Panel", productSlug: "poshish-diamond-stitch-27-st27", hatchbackPrice: 14500, sedanPrice: 21500 },
+  { id: "NS3", label: "NS3", description: "Nappa Style 3 Premium", productSlug: "poshish-nappa-style-3-ns3", hatchbackPrice: 16500, sedanPrice: 25000 },
 ];
+
+export type PoshishCarSize = "hatchback" | "sedan";
+export const POSHISH_CAR_SIZES: { id: PoshishCarSize; label: string; examples: string }[] = [
+  { id: "hatchback", label: "Hatchback", examples: "Alto, Cultus, WagonR, Swift, Vitz" },
+  { id: "sedan", label: "Sedan", examples: "Corolla, Civic, City, Yaris" },
+];
+export const poshishPrice = (q: SeatCoverQuality, size: PoshishCarSize) =>
+  size === "hatchback" ? q.hatchbackPrice : q.sedanPrice;
+export const poshishGradeFor = (productSlug: string) => SEAT_COVER_QUALITIES.find((q) => q.productSlug === productSlug);
 
 export interface CoverColor {
   color: string;
@@ -1631,8 +1647,8 @@ Highlights:
     subcategory: "Plain Premium",
     isSeatCover: true,
     isFeatured: true,
-    basePrice: 10000,
-    price: 10000,
+    basePrice: 9000,
+    price: 9000,
     inStock: true,
     rating: 0,
     reviewCount: 0,
@@ -1666,8 +1682,8 @@ Highlights:
     category: "seat-covers",
     subcategory: "Leatherite 9-Panel",
     isSeatCover: true,
-    basePrice: 14500,
-    price: 14500,
+    basePrice: 10500,
+    price: 10500,
     inStock: true,
     rating: 0,
     reviewCount: 0,
@@ -1702,8 +1718,8 @@ Highlights:
     subcategory: "Diamond Stitch",
     isSeatCover: true,
     isFeatured: true,
-    basePrice: 18500,
-    price: 18500,
+    basePrice: 13000,
+    price: 13000,
     inStock: true,
     rating: 0,
     reviewCount: 0,
@@ -1738,8 +1754,8 @@ Highlights:
     subcategory: "Diamond Stitch",
     isSeatCover: true,
     bestSeller: true,
-    basePrice: 21500,
-    price: 21500,
+    basePrice: 14500,
+    price: 14500,
     inStock: true,
     rating: 0,
     reviewCount: 0,
@@ -1773,8 +1789,8 @@ Highlights:
     category: "seat-covers",
     subcategory: "Nappa Style",
     isSeatCover: true,
-    basePrice: 25000,
-    price: 25000,
+    basePrice: 16500,
+    price: 16500,
     badge: "Premium",
     inStock: true,
     rating: 0,

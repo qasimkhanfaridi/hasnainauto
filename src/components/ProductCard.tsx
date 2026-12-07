@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Eye, ShoppingCart, Star } from "lucide-react";
-import { Product } from "@/data/products";
+import { Product, SEAT_COVER_QUALITIES } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
@@ -40,6 +40,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
   const currentPrice = product.salePrice || product.price;
   const oldPrice = product.originalPrice && product.originalPrice > currentPrice ? product.originalPrice : 0;
   const discountPercent = oldPrice ? Math.round(((oldPrice - currentPrice) / oldPrice) * 100) : 0;
+  // Poshish has two prices (hatchback / sedan); the size is chosen on the product page.
+  const poshish = product.isSeatCover ? SEAT_COVER_QUALITIES.find((q) => q.productSlug === product.slug) : undefined;
 
   const handleDirectOrder = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -124,24 +126,42 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
           </p>
         )}
 
-        <p className="ns-price">
-          <span className="ns-price__rs">Rs</span>
-          <span className="ns-price__now">{fmt(currentPrice)}</span>
-          {oldPrice > 0 && <s className="ns-price__was">Rs {fmt(oldPrice)}</s>}
-        </p>
+        {poshish ? (
+          <p className="ns-price ns-price--sizes">
+            <span>
+              <span className="ns-price__rs">Rs</span>
+              <span className="ns-price__now">{fmt(poshish.hatchbackPrice)}</span> <small>hatchback</small>
+            </span>
+            <span>
+              Rs {fmt(poshish.sedanPrice)} <small>sedan</small>
+            </span>
+          </p>
+        ) : (
+          <p className="ns-price">
+            <span className="ns-price__rs">Rs</span>
+            <span className="ns-price__now">{fmt(currentPrice)}</span>
+            {oldPrice > 0 && <s className="ns-price__was">Rs {fmt(oldPrice)}</s>}
+          </p>
+        )}
         <p className="ns-cod">COD Free Delivery</p>
 
         <div className="ns-actions">
-          <button
-            className="ns-btn ns-btn--primary ns-btn--sm"
-            type="button"
-            onClick={handleDirectOrder}
-            aria-label={`Order ${product.name}`}
-            title="Add to cart & checkout"
-          >
-            <ShoppingCart className="ns-i" aria-hidden="true" />
-            Order
-          </button>
+          {poshish ? (
+            <Link className="ns-btn ns-btn--primary ns-btn--sm" href={href} aria-label={`Choose car size for ${product.name}`}>
+              Choose size
+            </Link>
+          ) : (
+            <button
+              className="ns-btn ns-btn--primary ns-btn--sm"
+              type="button"
+              onClick={handleDirectOrder}
+              aria-label={`Order ${product.name}`}
+              title="Add to cart & checkout"
+            >
+              <ShoppingCart className="ns-i" aria-hidden="true" />
+              Order
+            </button>
+          )}
           <a
             className="ns-btn ns-btn--wa ns-btn--sm ns-btn--sq"
             href={whatsappUrl}

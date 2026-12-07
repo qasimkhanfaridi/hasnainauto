@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { X, Star, ShoppingBag, ChevronRight, ChevronLeft, ArrowRight } from "lucide-react";
-import { Product } from "@/data/products";
+import { Product, poshishGradeFor } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
@@ -56,6 +56,8 @@ const QuickView: React.FC<{ product: Product; onClose: () => void }> = ({ produc
   const oldPrice = product.originalPrice && product.originalPrice > currentPrice ? product.originalPrice : 0;
   const discountPercent = oldPrice ? Math.round(((oldPrice - currentPrice) / oldPrice) * 100) : 0;
   const whatsappUrl = createSingleProductWhatsAppUrl(product, 1, selectedVariant, selectedVehicle);
+  // Poshish: two prices (hatchback / sedan); the size is chosen on the product page.
+  const poshish = product.isSeatCover ? poshishGradeFor(product.slug) : undefined;
 
   const handleAddToCart = () => {
     addToCart(product, 1, selectedVariant, currentPrice);
@@ -152,11 +154,23 @@ const QuickView: React.FC<{ product: Product; onClose: () => void }> = ({ produc
               </div>
 
               <div className="ns-pdp__price">
-                <p className="ns-price">
-                  <span className="ns-price__rs">Rs</span>
-                  <span className="ns-price__now">{fmt(currentPrice)}</span>
-                  {oldPrice > 0 && <s className="ns-price__was">Rs {fmt(oldPrice)}</s>}
-                </p>
+                {poshish ? (
+                  <p className="ns-price ns-price--sizes">
+                    <span>
+                      <span className="ns-price__rs">Rs</span>
+                      <span className="ns-price__now">{fmt(poshish.hatchbackPrice)}</span> <small>hatchback</small>
+                    </span>
+                    <span>
+                      Rs {fmt(poshish.sedanPrice)} <small>sedan</small>
+                    </span>
+                  </p>
+                ) : (
+                  <p className="ns-price">
+                    <span className="ns-price__rs">Rs</span>
+                    <span className="ns-price__now">{fmt(currentPrice)}</span>
+                    {oldPrice > 0 && <s className="ns-price__was">Rs {fmt(oldPrice)}</s>}
+                  </p>
+                )}
                 <p className="ns-cod">COD Free Delivery</p>
               </div>
 
@@ -183,10 +197,16 @@ const QuickView: React.FC<{ product: Product; onClose: () => void }> = ({ produc
               )}
 
               <div className="ns-actions">
-                <button type="button" className="ns-btn ns-btn--primary" onClick={handleAddToCart}>
-                  <ShoppingBag className="ns-i" aria-hidden="true" />
-                  Add to cart
-                </button>
+                {poshish ? (
+                  <Link className="ns-btn ns-btn--primary" href={`/product/${product.slug}`} onClick={onClose}>
+                    Choose car size
+                  </Link>
+                ) : (
+                  <button type="button" className="ns-btn ns-btn--primary" onClick={handleAddToCart}>
+                    <ShoppingBag className="ns-i" aria-hidden="true" />
+                    Add to cart
+                  </button>
+                )}
                 <a
                   className="ns-btn ns-btn--wa ns-btn--sq"
                   href={whatsappUrl}

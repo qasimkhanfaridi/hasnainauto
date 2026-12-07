@@ -27,6 +27,9 @@ import {
   COLLECTION_PRODUCT_SLUGS,
   SeatCoverQuality,
   CoverColor,
+  POSHISH_CAR_SIZES,
+  PoshishCarSize,
+  poshishPrice,
 } from "@/data/products";
 import { getModelMultiplier } from "@/data/vehicles";
 import { BUSINESS_CONFIG } from "@/config/business";
@@ -225,16 +228,25 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     `Assalam-o-Alaikum ${BUSINESS_CONFIG.name},\n\nI want to write a review for *${product.name}*:\n\n*Rating:* ${"★".repeat(reviewRating)}${"☆".repeat(5 - reviewRating)}\n*Name:* ${reviewName || "Customer"}\n*Review:* ${reviewText}`
   )}`;
 
-  // Seat cover configurator
+  // Seat cover configurator: opens on this page's own grade.
   const [selectedQuality, setSelectedQuality] = useState<SeatCoverQuality>(
-    SEAT_COVER_QUALITIES.find((q) => q.id === "ST8") || SEAT_COVER_QUALITIES[0]
+    SEAT_COVER_QUALITIES.find((q) => q.productSlug === product.slug) ||
+      SEAT_COVER_QUALITIES.find((q) => q.id === "ST8") ||
+      SEAT_COVER_QUALITIES[0]
   );
   const [selectedColor, setSelectedColor] = useState<CoverColor>(COVER_COLORS[0]);
 
-  // Price: seat covers scale with the saved vehicle's size.
-  const vehicleMultiplier = product.isSeatCover ? getModelMultiplier(selectedVehicle?.make, selectedVehicle?.model) : 1;
+  // Price: the shop's two prices per grade, hatchback or sedan (owner, 2026-12-08). The saved
+  // car only picks the starting size (smaller-than-sedan models start on hatchback); the
+  // customer can always switch. Bigger cars (SUV, 4x4) are quoted on WhatsApp.
+  const savedSizeHint = getModelMultiplier(selectedVehicle?.make, selectedVehicle?.model);
+  const [carSize, setCarSize] = useState<PoshishCarSize>(savedSizeHint < 1 ? "hatchback" : "sedan");
+  useEffect(() => {
+    setCarSize(savedSizeHint < 1 ? "hatchback" : "sedan");
+  }, [savedSizeHint]);
+  const carSizeLabel = POSHISH_CAR_SIZES.find((s) => s.id === carSize)?.label || "Sedan";
   const baseUnitPrice = product.isSeatCover
-    ? Math.round(selectedQuality.basePrice * vehicleMultiplier) + selectedColor.surcharge
+    ? poshishPrice(selectedQuality, carSize) + selectedColor.surcharge
     : product.salePrice || product.price;
 
   // Struck price + discount only with a real old price (never on the configured poshish price).
@@ -244,12 +256,14 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
   const isLed = product.category === "led-lights";
   const isPoshish = !!product.isSeatCover || product.category === "seat-covers";
-  const variantLabel = product.isSeatCover ? `${selectedQuality.label} | ${selectedColor.color}` : selectedVariant;
+  const variantLabel = product.isSeatCover
+    ? `${selectedQuality.label} | ${carSizeLabel} | ${selectedColor.color}`
+    : selectedVariant;
 
   const whatsappUrl = createSingleProductWhatsAppUrl(
     product,
     quantity,
-    product.isSeatCover ? `${selectedQuality.label} Grade | ${selectedColor.color} Color` : selectedVariant,
+    product.isSeatCover ? `${selectedQuality.label} Grade | ${carSizeLabel} | ${selectedColor.color} Color` : selectedVariant,
     selectedVehicle,
     baseUnitPrice,
     product.isSeatCover
@@ -257,7 +271,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           quality: `${selectedQuality.label} (${selectedQuality.description})`,
           color: selectedColor.color,
           colorSurcharge: selectedColor.surcharge,
-          multiplier: vehicleMultiplier,
+          carSize: carSizeLabel,
         }
       : undefined,
     fitment
@@ -646,7 +660,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   <p className="ns-cod">COD Free Delivery</p>
                   {product.isSeatCover && (
                     <p className="ns-pdp__note">
-                      Price for {selectedVehicle ? `${selectedVehicle.make} ${selectedVehicle.model}` : "a standard car"}, per set.
+                      Per set, for a {carSizeLabel.toLowerCase()}. Rs {fmt(selectedQuality.hatchbackPrice)} hatchback · Rs{" "}
+                      {fmt(selectedQuality.sedanPrice)} sedan. SUV or 4x4: price on WhatsApp.
                     </p>
                   )}
                 </div>
@@ -670,7 +685,27 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                           >
                             <b>{grade.label}</b>
                             <small>{grade.description}</small>
-                            <span>Rs {fmt(grade.basePrice)}</span>
+                            <span>Rs {fmt(poshishPrice(grade, carSize))}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="ns-pdp__opt">
+                      <span className="ns-label" id="size-lbl">
+                        Car size <b>{carSizeLabel}</b>
+                      </span>
+                      <div className="ns-pdp__chips" role="radiogroup" aria-labelledby="size-lbl">
+                        {POSHISH_CAR_SIZES.map((s) => (
+                          <button
+                            key={s.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={carSize === s.id}
+                            className="ns-opt"
+                            title={s.examples}
+                            onClick={() => setCarSize(s.id)}
+                          >
+                            {s.label} · Rs {fmt(poshishPrice(selectedQuality, s.id))}
                           </button>
                         ))}
                       </div>
@@ -698,15 +733,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     </div>
                     <div className="ns-breakdown">
                       <div>
-                        <span>Grade {selectedQuality.label}</span>
-                        <b>Rs {fmt(selectedQuality.basePrice)}</b>
+                        <span>
+                          Grade {selectedQuality.label}, {carSizeLabel.toLowerCase()}
+                        </span>
+                        <b>Rs {fmt(poshishPrice(selectedQuality, carSize))}</b>
                       </div>
-                      {vehicleMultiplier !== 1 && (
-                        <div>
-                          <span>Vehicle size ({selectedVehicle?.model})</span>
-                          <b>×{vehicleMultiplier}</b>
-                        </div>
-                      )}
                       {selectedColor.surcharge > 0 && (
                         <div>
                           <span>Colour ({selectedColor.color})</span>

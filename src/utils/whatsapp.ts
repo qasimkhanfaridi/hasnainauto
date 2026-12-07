@@ -1,11 +1,12 @@
 import { BUSINESS_CONFIG } from "@/config/business";
-import { Product } from "@/data/products";
+import { Product, SEAT_COVER_QUALITIES } from "@/data/products";
 import { SelectedVehicle } from "@/data/vehicles";
 
 export interface CustomBreakdown {
   quality?: string;
   color?: string;
-  multiplier?: number;
+  /** Poshish car size the price is for ("Hatchback" / "Sedan"). */
+  carSize?: string;
   qualityPrice?: number;
   colorSurcharge?: number;
 }
@@ -65,9 +66,15 @@ export function createSingleProductWhatsAppUrl(
   if (customBreakdown?.color) {
     breakdownStr += `\n*Selected Color:* ${customBreakdown.color}${customBreakdown.colorSurcharge ? ` (+Rs. ${customBreakdown.colorSurcharge})` : ""}`;
   }
-  if (customBreakdown?.multiplier && customBreakdown.multiplier !== 1) {
-    breakdownStr += `\n*Vehicle Size Multiplier:* ${customBreakdown.multiplier}x (${vehicleStr})`;
+  if (customBreakdown?.carSize) {
+    breakdownStr += `\n*Car Size:* ${customBreakdown.carSize}`;
   }
+  // Poshish ordered from a card (no size chosen yet): quote both prices instead of one total.
+  const poshish =
+    product.isSeatCover && customPrice === undefined ? SEAT_COVER_QUALITIES.find((q) => q.productSlug === product.slug) : undefined;
+  const priceLine = poshish
+    ? `*Price:* ${BUSINESS_CONFIG.currency.symbol} ${poshish.hatchbackPrice.toLocaleString()} hatchback / ${BUSINESS_CONFIG.currency.symbol} ${poshish.sedanPrice.toLocaleString()} sedan (per set)`
+    : `*Total Calculated Price:* ${BUSINESS_CONFIG.currency.symbol} ${finalPrice.toLocaleString()}`;
 
   const fitmentStr =
     (fitment?.beam ? `\n*Beam Position:* ${fitment.beam}` : "") +
@@ -79,7 +86,7 @@ I want to order:
 *Product:* ${product.name}${variantStr}${breakdownStr}
 *Vehicle:* ${vehicleStr}${fitmentStr}
 *Quantity:* ${quantity}
-*Total Calculated Price:* ${BUSINESS_CONFIG.currency.symbol} ${finalPrice.toLocaleString()}
+${priceLine}
 
 Please confirm availability and booking.
 

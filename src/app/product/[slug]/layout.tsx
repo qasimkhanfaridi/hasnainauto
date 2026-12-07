@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PRODUCTS_DATA } from "@/data/products";
+import { PRODUCTS_DATA, SEAT_COVER_QUALITIES } from "@/data/products";
 import { pageMeta } from "@/config/seo";
 
 type ProductLayoutProps = {
@@ -19,7 +19,13 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     return { title: "Product Not Found" };
   }
 
-  const price = product.price ? `Rs. ${product.price.toLocaleString("en-PK")}` : "";
+  // Poshish has two prices per set (hatchback / sedan); show both, as on the page.
+  const posh = product.isSeatCover ? SEAT_COVER_QUALITIES.find((q) => q.productSlug === product.slug) : undefined;
+  const price = posh
+    ? `Rs. ${posh.hatchbackPrice.toLocaleString("en-PK")} hatchback, Rs. ${posh.sedanPrice.toLocaleString("en-PK")} sedan`
+    : product.price
+      ? `Rs. ${product.price.toLocaleString("en-PK")}`
+      : "";
   const short = (product.shortDescription || product.description).replace(/\s+/g, " ").trim();
   const description = [
     short.length > 90 ? `${short.slice(0, 87).trimEnd()}...` : short,

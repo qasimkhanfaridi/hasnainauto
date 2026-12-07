@@ -1204,3 +1204,10 @@ html.ns-lock-all body{overflow:hidden}
 /* shop + product page (2): links inside a light sheet / modal body */
 .ns-sheet__body .ns-more{color:var(--ns-ink)}
 .ns-sheet__body .ns-more .ns-i{color:var(--ns-price)}
+
+/* poshish two prices (hatchback / sedan), 2026-12-08 */
+.ns-price--sizes{flex-direction:column;align-items:flex-start;gap:3px}
+.ns-price--sizes>span{display:inline-flex;align-items:baseline;gap:6px}
+.ns-price--sizes>span+span{font:600 13.5px/1.2 var(--ns-fb);color:var(--ns-ink2)}
+.ns-price--sizes small{font:600 12px/1 var(--ns-fb);color:var(--ns-ink3)}
+
