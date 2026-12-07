@@ -4,6 +4,8 @@ import { HeroSection } from "@/components/HeroSection";
 import { VehicleSocketFinderHero } from "@/components/VehicleSocketFinderHero";
 import { CategoryShowcase } from "@/components/CategoryShowcase";
 import { HomeProductsShowcase } from "@/components/HomeProductsShowcase";
+import { PoshishBand } from "@/components/PoshishBand";
+import { BrandsStrip } from "@/components/BrandsStrip";
 import { ContactSection } from "@/components/ContactSection";
 import { pageMeta } from "@/config/seo";
 import { BUSINESS_CONFIG } from "@/config/business";
@@ -109,16 +111,23 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(HOMEPAGE_FAQ_JSONLD) }}
       />
+      {/* Hero carousel + hot deals / trust console */}
       <HeroSection />
 
       {/* SELECT YOUR VEHICLE fitment finder */}
       <VehicleSocketFinderHero />
 
-      {/* TOP COLLECTIONS */}
+      {/* TOP COLLECTIONS (well) */}
       <CategoryShowcase />
 
-      {/* BEST SELLERS */}
+      {/* CUSTOM POSHISH feature band */}
+      <PoshishBand />
+
+      {/* BEST SELLERS (well) */}
       <HomeProductsShowcase />
+
+      {/* Brands we stock */}
+      <BrandsStrip />
 
       {/* Walk in Today */}
       <ContactSection />

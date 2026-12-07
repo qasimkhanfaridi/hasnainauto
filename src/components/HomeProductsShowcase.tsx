@@ -8,12 +8,11 @@ import { ProductCard } from "./ProductCard";
 import { ProductQuickViewModal } from "./ProductQuickViewModal";
 
 /**
- * BEST SELLERS — 5 hand-picked flagship LEDs from the new 26 products
- * (2026-11-16, sumair: new products, not old). Explicit slug list: the
+ * BEST SELLERS (Night Showroom well, 2026-12-07): hand-picked flagship
+ * products as a card rail (scroll-snap; prev/next in the section header from
+ * 1024px, where exactly 4 / 5 whole cards fit). Explicit slug list: the
  * products have no verified reviews yet, so ranking by review count would
- * hide the section. Carousel slider (scroll-snap + arrows + swipe): all
- * cards share one height in a single line, and the red "Limited — On Sale"
- * pill sits INSIDE the product image instead of sticking out above the card.
+ * hide the section. Quick view opens ProductQuickViewModal.
  */
 const BEST_SELLER_SLUGS: readonly string[] = [
   "y6-h4-mini-projector-lens",
@@ -42,88 +41,57 @@ export const HomeProductsShowcase: React.FC = () => {
 
   useEffect(() => {
     updateArrows();
+    window.addEventListener("resize", updateArrows);
+    return () => window.removeEventListener("resize", updateArrows);
   }, []);
 
   const scrollByCard = (dir: 1 | -1) => {
     const el = scrollRef.current;
     if (!el) return;
-    const card = el.querySelector<HTMLElement>(":scope > div");
-    const step = (card?.offsetWidth ?? 300) + 24;
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
+    const card = el.firstElementChild as HTMLElement | null;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 16;
+    const step = (card?.offsetWidth ?? 250) + gap;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: dir * step, behavior: smooth ? "smooth" : "auto" });
   };
 
-  // No products on the site right now (all removed 2026-11-16) — hide the
-  // section. (After all hooks: an early return before them breaks the build.)
+  // No products: hide the section (after all hooks).
   if (BEST_SELLERS.length === 0) return null;
 
   return (
-    <section id="led-catalog" className="py-12 sm:py-16 bg-white dark:bg-carbon-900 text-carbon-900 dark:text-white border-b border-gray-200 dark:border-white/10 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <section className="ns-well" id="best" aria-labelledby="bestTitle">
+      <div className="ns-wrap">
+        <header className="ns-sec-hd">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-carbon-900 dark:text-white tracking-tight">
-              Best Sellers
-            </h2>
-            <span aria-hidden="true" className="ha-accent mt-2 block h-1 w-12 rounded-full bg-red-600" />
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 max-w-xl">
-              Hand-picked flagship LEDs — our most-loved upgrades. Every one is on sale while stock lasts.
+            <p className="ns-eyebrow">
+              <i className="ns-slashes" aria-hidden="true" />
+              Order with Cash on Delivery
             </p>
+            <h2 className="ns-h2" id="bestTitle">
+              Best <em>Sellers</em>
+            </h2>
+            <i className="ns-drl" aria-hidden="true" />
           </div>
+          <div className="ns-sec-hd__nav">
+            <button type="button" aria-label="Scroll best sellers left" onClick={() => scrollByCard(-1)} disabled={atStart} className="disabled:opacity-40">
+              <ChevronLeft className="ns-i" aria-hidden="true" />
+            </button>
+            <button type="button" aria-label="Scroll best sellers right" onClick={() => scrollByCard(1)} disabled={atEnd} className="disabled:opacity-40">
+              <ChevronRight className="ns-i" aria-hidden="true" />
+            </button>
+          </div>
+        </header>
 
-          <Link
-            href="/shop"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-red-brand hover:text-red-dark group shrink-0"
-          >
-            <span>View All Products</span>
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Link>
+        <div className="ns-cards" ref={scrollRef} onScroll={updateArrows}>
+          {BEST_SELLERS.map((product) => (
+            <ProductCard key={product.id} product={product} onQuickView={(p) => setQuickViewProduct(p)} />
+          ))}
         </div>
 
-        <div className="relative">
-          <div
-            ref={scrollRef}
-            onScroll={updateArrows}
-            data-reveal-stagger
-            className="flex items-stretch gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {BEST_SELLERS.map((product) => (
-              <div key={product.id} className="snap-start shrink-0 w-[270px] sm:w-[300px] lg:w-[320px]">
-                <ProductCard
-                  product={product}
-                  onQuickView={(p) => setQuickViewProduct(p)}
-                  variant={product.category === "led-lights" ? "novsight" : "default"}
-                />
-              </div>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            aria-label="Previous best sellers"
-            onClick={() => scrollByCard(-1)}
-            disabled={atStart}
-            className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full bg-white text-gray-900 shadow-xl border border-gray-200 transition-all hover:bg-red-600 hover:text-white disabled:opacity-40 disabled:pointer-events-none"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next best sellers"
-            onClick={() => scrollByCard(1)}
-            disabled={atEnd}
-            className="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full bg-white text-gray-900 shadow-xl border border-gray-200 transition-all hover:bg-red-600 hover:text-white disabled:opacity-40 disabled:pointer-events-none"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-        </div>
-
-        <div data-reveal className="mt-10 text-center">
-          <Link
-            href="/shop"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-carbon-900 hover:bg-black dark:bg-white dark:text-carbon-900 text-white font-semibold text-sm transition-all min-h-[48px] active:scale-[0.97]"
-          >
-            <span>View All Products</span>
-            <ArrowRight className="w-4 h-4" />
+        <div className="ns-well__foot">
+          <Link className="ns-btn ns-btn--ink" href="/shop">
+            View all products
+            <ArrowRight className="ns-i" aria-hidden="true" />
           </Link>
         </div>
       </div>

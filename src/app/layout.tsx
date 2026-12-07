@@ -207,6 +207,10 @@ export default function RootLayout({
         <script defer src="/_vercel/insights/script.js" />
       </head>
       <body className="min-h-screen font-sans antialiased">
+        {/* First focusable element: jumps past the header to <main id="main"> (in Providers). */}
+        <a className="ns-skip" href="#main">
+          Skip to content
+        </a>
         <Providers>{children}</Providers>
       </body>
     </html>

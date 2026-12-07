@@ -1,330 +1,673 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { 
-  Search, 
-  ShoppingBag, 
-  Menu, 
-  X, 
-  Phone, 
-  Car, 
-  Home,
-  Sun,
-  Moon,
-  Zap
-} from "lucide-react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { ArrowRight, Car, ChevronDown, LayoutGrid, Menu, Moon, Search, ShoppingCart, X } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { NAV_GROUPS, findNavCategory, type NavGroup } from "@/config/navigation";
+import { ACTIVE_PRODUCTS_DATA, COLLECTION_PRODUCT_SLUGS } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { useTheme } from "@/context/ThemeContext";
-import { Oswald } from "next/font/google";
+import { BeamIcon, Slashes, WhatsAppIcon } from "@/components/ui/icons";
 
-// Wordmark font (2026-11-18, sumair): the plain system-sans "HASNAIN AUTO"
-// looked basic — Oswald is a tall condensed display face, the automotive
-// poster look. Loaded weights 600/700 only; use font-semibold/font-bold.
-const oswald = Oswald({ subsets: ["latin"], weight: ["600", "700"] });
-
-// Real WhatsApp logo (same glyph as the floating WhatsApp button) — 2026-11-17 (sumair): the generic MessageCircle bubble is NOT the WhatsApp logo.
-const WHATSAPP_PATH =
-  "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
+/*
+ * Site header, Night Showroom (2026-12-07). Spec: docs/design-system.md
+ * section 5; markup follows docs/mockup-night-showroom/index.ns.html.
+ *
+ * Renders, in order: announcement line, sticky header (main row + desktop
+ * nav row + mega menu), phone category rail, phone menu drawer.
+ * Categories come only from src/config/navigation.ts; contact facts only
+ * from src/config/business.ts.
+ */
 
 interface HeaderProps {
   onOpenSearch?: () => void;
   onOpenQuickOrder?: () => void;
 }
 
+// ---- facts, all derived from business.ts / the catalogue ----
+const WA_URL = `https://wa.me/${BUSINESS_CONFIG.whatsappRaw}`;
+/** "+923125127096" -> "0312-5127096" */
+const PHONE_LOCAL = `0${BUSINESS_CONFIG.phoneRaw.slice(3, 6)}-${BUSINESS_CONFIG.phoneRaw.slice(6)}`;
+/** "Monday – Saturday: 10:30 AM – 10:00 PM" -> "10:30 AM – 10:00 PM" */
+const hoursOnly = (s: string) => s.slice(s.indexOf(":") + 1).trim();
+const HOURS_SHORT = `Mon–Sat ${hoursOnly(BUSINESS_CONFIG.openingHours.weekdays)} · Sun ${hoursOnly(
+  BUSINESS_CONFIG.openingHours.sunday
+)}`;
+const ANN_FACTS = [
+  "Cash on Delivery all over Pakistan",
+  "1-Year Replacement Warranty on LED lights",
+  `Free fitting at the ${BUSINESS_CONFIG.address.area} workshop`,
+];
+const ANN_PHONE = `WhatsApp / Call ${PHONE_LOCAL}`;
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const catCount = (n: number) => `${n} ${n === 1 ? "category" : "categories"}`;
+const groupLabel = (g: NavGroup) => (g.id === "lighting" ? "Lighting" : g.name);
+
+// Custom Poshish feature card (mega menu): only shown while the category has products.
+const POSHISH = findNavCategory("seat-covers");
+const POSHISH_FROM = (() => {
+  const slugs = COLLECTION_PRODUCT_SLUGS["seat-covers"] ?? [];
+  const prices = ACTIVE_PRODUCTS_DATA.filter((p) => slugs.includes(p.slug)).map((p) => p.price);
+  return prices.length ? Math.min(...prices) : 0;
+})();
+
+const MEGA_ID = "ns-mega";
+const DRAWER_ID = "ns-drawer";
+const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
+
+/** Reads ?category= without forcing the whole header to client-render (Suspense boundary below). */
+const CategoryWatcher: React.FC<{ onChange: (id: string | null) => void }> = ({ onChange }) => {
+  const params = useSearchParams();
+  const category = params?.get("category") ?? null;
+  useEffect(() => onChange(category), [category, onChange]);
+  return null;
+};
+
+/** Brand lockup: badge + chrome wordmark. */
+const Brand: React.FC<{ label: string; priority?: boolean; onClick?: () => void }> = ({ label, priority, onClick }) => (
+  <Link className="ns-brand" href="/" aria-label={label} onClick={onClick}>
+    <Image
+      className="ns-brand__badge"
+      src="/images/hasnain-auto-logo-lockup.jpg"
+      alt=""
+      width={44}
+      height={44}
+      sizes="44px"
+      priority={priority}
+    />
+    <span className="ns-brand__text">
+      <span className="ns-brand__name ns-chrome">
+        HASNAIN <b>AUTO</b>
+      </span>
+      <span className="ns-brand__sub">Decoration Accessories</span>
+    </span>
+  </Link>
+);
+
 export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = (usePathname() || "/").replace(/(.)\/$/, "$1"); // trailingSlash is on
   const { cartCount, openCart } = useCart();
   const { selectedVehicle } = useVehicle();
   const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+
+  const [category, setCategory] = useState<string | null>(null);
+  const onCategory = useCallback((id: string | null) => setCategory(id), []);
+  const currentCategory = pathname === "/shop" ? category : null;
+
+  // ---------------- phone category rail: hide on scroll down, return on scroll up ----------------
+  const [railHidden, setRailHidden] = useState(false);
+  const railScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      if (y <= 360) setRailHidden(false);
+      else if (y > lastY + 4) setRailHidden(true);
+      else if (y < lastY - 4) setRailHidden(false);
+      if (Math.abs(y - lastY) > 4 || y <= 360) lastY = y;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Scroll the current category chip into view inside the rail (horizontally only).
+  useEffect(() => {
+    const scroller = railScrollRef.current;
+    if (!scroller || !currentCategory) return;
+    const chip = scroller.querySelector<HTMLElement>(`[data-cat="${currentCategory}"]`);
+    if (!chip) return;
+    scroller.scrollLeft = chip.offsetLeft - (scroller.clientWidth - chip.offsetWidth) / 2;
+  }, [currentCategory]);
+
+  // ---------------- phone drawer ----------------
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const drawerRef = useRef<HTMLElement>(null);
+  const scrimRef = useRef<HTMLDivElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const drawerCloseRef = useRef<HTMLButtonElement>(null);
+  const restoreFocusRef = useRef(false);
+
+  const closeDrawer = useCallback((restoreFocus: boolean) => {
+    restoreFocusRef.current = restoreFocus;
+    setDrawerOpen(false);
   }, []);
 
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
+    if (!drawerOpen) return;
+    const drawer = drawerRef.current;
+    const burger = burgerRef.current;
+    const root = document.documentElement;
+    root.classList.add("ns-lock");
 
-  // Rebuild (2026-11-13): only LED Lights stayed in the nav — Shop by Car,
-  // Seat Covers, Floor Mats and Combo Deals were removed by the client.
-  // 2026-11-16 (sumair): LED Lights tab removed too — it duplicated All LEDs
-  // (same /shop?category=led-lights destination) and served no purpose.
-  // 2026-11-17 (sumair): Low Beam / High Beam / Parking Lights added — the
-  // three biggest collections, linking to their filtered /shop pages. (Note:
-  // these links use the standard style; the red active highlight stays on
-  // All Products while browsing a category, since it is still the shop page.)
-  const navCategories: { name: string; href: string; ledNav?: boolean }[] = [
-    { name: "Low Beam", href: "/shop?category=low-beam" },
-    { name: "High Beam", href: "/shop?category=high-beam" },
-    { name: "Parking Lights", href: "/shop?category=parking-lights" },
-  ];
+    // inert everything outside the drawer (and its scrim, which must stay clickable)
+    const inerted: Element[] = [];
+    let node: Element | null = drawer;
+    while (node && node !== document.body) {
+      const parent: Element | null = node.parentElement;
+      if (!parent) break;
+      for (const sibling of Array.from(parent.children)) {
+        if (sibling === node || sibling === scrimRef.current) continue;
+        if (sibling.hasAttribute("inert")) continue;
+        sibling.setAttribute("inert", "");
+        inerted.push(sibling);
+      }
+      node = parent;
+    }
+
+    drawerCloseRef.current?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeDrawer(true);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+
+    // the drawer does not exist on desktop: close it if the window grows past 1024px
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onMq = () => mq.matches && closeDrawer(false);
+    mq.addEventListener("change", onMq);
+
+    return () => {
+      root.classList.remove("ns-lock");
+      inerted.forEach((el) => el.removeAttribute("inert"));
+      document.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+      if (restoreFocusRef.current) burger?.focus();
+      restoreFocusRef.current = false;
+    };
+  }, [drawerOpen, closeDrawer]);
+
+  const trapFocus = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.key !== "Tab" || !drawerRef.current) return;
+    const items = Array.from(drawerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  // ---------------- desktop mega menu ----------------
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [megaPinned, setMegaPinned] = useState(false);
+  const megaZoneRef = useRef<HTMLDivElement>(null);
+  const megaRef = useRef<HTMLDivElement>(null);
+  const allBtnRef = useRef<HTMLButtonElement>(null);
+  const afterTriggersRef = useRef<HTMLAnchorElement>(null);
+  const closeTimer = useRef<number | null>(null);
+  const suppressFocusOpen = useRef(false);
+
+  const clearCloseTimer = () => {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+  const closeMega = useCallback(() => {
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+    setMegaOpen(false);
+    setMegaPinned(false);
+  }, []);
+  const openMega = () => {
+    clearCloseTimer();
+    setMegaOpen(true);
+  };
+
+  useEffect(() => () => clearCloseTimer(), []);
+
+  useEffect(() => {
+    if (!megaOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (megaZoneRef.current && !megaZoneRef.current.contains(e.target as Node)) closeMega();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      closeMega();
+      suppressFocusOpen.current = true;
+      allBtnRef.current?.focus();
+      suppressFocusOpen.current = false;
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [megaOpen, closeMega]);
+
+  const isMegaPart = (el: EventTarget | null) =>
+    el instanceof Node && (!!megaRef.current?.contains(el) || (el instanceof HTMLElement && el.hasAttribute("data-mega")));
+
+  const triggerProps = {
+    "data-mega": "",
+    "aria-expanded": megaOpen,
+    "aria-controls": MEGA_ID,
+    onMouseEnter: openMega,
+    onFocus: () => {
+      if (!suppressFocusOpen.current) openMega();
+    },
+    onClick: () => {
+      if (megaPinned) closeMega();
+      else {
+        openMega();
+        setMegaPinned(true);
+      }
+    },
+    onKeyDown: (e: React.KeyboardEvent) => {
+      // Tab order: trigger -> panel links -> rest of the nav row
+      if (e.key === "Tab" && !e.shiftKey && megaOpen) {
+        const first = megaRef.current?.querySelector<HTMLElement>(FOCUSABLE);
+        if (first) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    },
+    onBlur: (e: React.FocusEvent) => {
+      if (e.relatedTarget && !isMegaPart(e.relatedTarget)) closeMega();
+    },
+  } as const;
+
+  const onMegaKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "Tab" || !megaRef.current) return;
+    const items = Array.from(megaRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+    if (!e.shiftKey && document.activeElement === items[items.length - 1] && afterTriggersRef.current) {
+      e.preventDefault();
+      afterTriggersRef.current.focus();
+    } else if (e.shiftKey && document.activeElement === items[0]) {
+      e.preventDefault();
+      suppressFocusOpen.current = true;
+      allBtnRef.current?.focus();
+      suppressFocusOpen.current = false;
+    }
+  };
+
+  // ---------------- route changes, ?menu=open, ?mega=open ----------------
+  // (links inside the drawer and the mega menu also close them on click, which
+  // covers query-only navigation such as one category to another)
+  useEffect(() => {
+    closeDrawer(false);
+    closeMega();
+  }, [pathname, closeDrawer, closeMega]);
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("menu") === "open" && !window.matchMedia("(min-width: 1024px)").matches) setDrawerOpen(true);
+    if (q.get("mega") === "open") {
+      setMegaOpen(true);
+      setMegaPinned(true);
+    }
+  }, []);
+
+  const openSearchFromDrawer = () => {
+    closeDrawer(false);
+    onOpenSearch?.();
+  };
+
+  const cartLabel = `Cart, ${plural(cartCount, "item")}`;
+  const groupIsCurrent = (g: NavGroup) => !!currentCategory && g.categories.some((c) => c.id === currentCategory);
 
   return (
     <>
-      {/* ─── Top Info Bar (Novsight & Auxleds High-Converting Style) ─── */}
-      <div className="bg-carbon-900 text-white py-1.5 px-3 sm:px-4 text-[11px] sm:text-xs leading-none">
-        <div className="max-w-7xl mx-auto flex flex-row flex-nowrap items-center justify-center md:justify-between gap-1 sm:gap-4 whitespace-nowrap">
-          <div className="flex items-center gap-1.5 sm:gap-6 text-white/90 min-w-0">
-            <span className="flex items-center gap-1 sm:gap-1.5 text-white font-bold whitespace-nowrap">
-              <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-amber-400 text-amber-400 shrink-0" />
-              <span className="sm:hidden">1-Year Warranty</span>
-              <span className="hidden sm:inline">1-Year Replacement Warranty</span>
-            </span>
-            <span className="hidden sm:inline text-white/70">•</span>
-            <span className="hidden sm:inline">🚚 COD — Poora Pakistan</span>
-            <span className="hidden lg:inline text-white/70">•</span>
-            <span className="hidden lg:inline">📍 Azhar Shaheed Market, Saddar Rawalpindi</span>
+      <Suspense fallback={null}>
+        <CategoryWatcher onChange={onCategory} />
+      </Suspense>
+
+      {/* ============ announcement line ============ */}
+      <div className="ns-ann" role="region" aria-label="Store promises">
+        <div className="ns-ann__marq">
+          {[0, 1].map((copy) => (
+            <div className="ns-ann__track" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+              {ANN_FACTS.map((fact) => (
+                <span key={fact}>{fact}</span>
+              ))}
+              <span>{ANN_PHONE}</span>
+            </div>
+          ))}
+        </div>
+        <div className="ns-ann__static ns-wrap">
+          <div className="ns-ann__facts">
+            {ANN_FACTS.map((fact) => (
+              <span key={fact}>{fact}</span>
+            ))}
           </div>
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            <a
-              href={`https://wa.me/${BUSINESS_CONFIG.whatsappRaw}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 text-white hover:text-white transition-colors font-bold whitespace-nowrap"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
-              <span>0312-5127096</span>
-            </a>
-            <span className="hidden sm:inline text-white/50">|</span>
-            <a
-              href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
-              className="flex items-center gap-1 text-white hover:text-white transition-colors font-medium whitespace-nowrap"
-            >
-              <Phone className="w-3 h-3 text-white shrink-0" />
-              <span className="hidden min-[400px]:inline">Call</span>
+          <div className="ns-ann__contact">
+            {HOURS_SHORT}
+            <a href={WA_URL} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon className="ns-i ns-i--f" />
+              {ANN_PHONE}
             </a>
           </div>
         </div>
       </div>
 
-      {/* ─── Main Header ─── */}
-      <header
-        className={`sticky top-0 z-50 bg-white dark:bg-carbon-900 transition-all duration-200 ${
-          isScrolled ? "shadow-header" : "border-b border-gray-200 dark:border-white/10"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14 sm:h-16 gap-3">
-            {/* ─── Hamburger (Mobile) ─── */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-carbon-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-carbon-800 transition-colors"
-              aria-label="Open menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+      {/* ============ header ============ */}
+      <header className="ns-hdr">
+        <div className="ns-hdr__row ns-wrap">
+          <button
+            ref={burgerRef}
+            className="ns-icon-btn ns-hdr__burger"
+            type="button"
+            aria-label="Open menu"
+            aria-controls={DRAWER_ID}
+            aria-expanded={drawerOpen}
+            onClick={() => setDrawerOpen(true)}
+          >
+            <Menu className="ns-i" aria-hidden="true" />
+          </button>
 
-            {/* ─── Logo ─── */}
-            {/* 2026-11-18 (sumair): COMPLETE new logo — the marked circular lockup (ring + HASNAIN + car), cropped from the sides of the wide image, as a round badge like the old Ferrari badge. Oswald wordmark + tagline kept. */}
-            <Link href="/" className="flex items-center gap-2 shrink-0">
-              <Image
-                src="/images/hasnain-auto-logo-lockup.jpg"
-                alt="Hasnain Auto — Decoration Accessories"
-                width={1260}
-                height={1260}
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full shrink-0"
-                priority
-              />
-              <div className="flex flex-col leading-tight">
-                <span className={`${oswald.className} text-xl sm:text-2xl font-bold text-carbon-900 dark:text-white uppercase tracking-wide`}>
-                  HASNAIN{" "}
-                  <span className="text-red-brand">AUTO</span>
-                </span>
-                <span className="text-[8px] sm:text-[9px] text-amber-brand dark:text-amber-glow uppercase tracking-[0.12em] font-bold -mt-0.5">
-                  Decoration Accessories
-                </span>
-              </div>
-            </Link>
+          <Brand label="Hasnain Auto Decoration Accessories, home" priority />
 
-            {/* ─── Desktop Search Bar ─── */}
-            <div className="hidden md:flex flex-1 max-w-xl mx-4">
-              <button
-                type="button"
-                onClick={onOpenSearch}
-                className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-carbon-800 hover:bg-gray-200 dark:hover:bg-carbon-700 border border-gray-200 dark:border-white/10 hover:border-red-brand/30 text-gray-400 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-all text-sm text-left"
-              >
-                <Search className="w-4 h-4 text-red-brand shrink-0" />
-                <span>Search LED — H4, H11, 9005, Rego, Mother…</span>
-              </button>
-            </div>
+          {/* desktop: the search field is a button that opens the search modal */}
+          <button className="ns-search" type="button" onClick={onOpenSearch} aria-label="Search products">
+            <span className="ns-search__ph">Search LED, H4, 9005, REGO, Mother…</span>
+            <span className="ns-search__go" aria-hidden="true">
+              <Search className="ns-i" />
+            </span>
+          </button>
 
-            {/* ─── Right Actions ─── */}
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              {/* Mobile Search */}
-              <button
-                type="button"
-                onClick={onOpenSearch}
-                className="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:text-red-brand hover:bg-red-light dark:hover:bg-carbon-800 transition-colors"
-                aria-label="Search"
-              >
-                <Search className="w-5 h-5" />
-              </button>
+          <button className="ns-icon-btn js-search" type="button" aria-label="Search products" onClick={onOpenSearch}>
+            <Search className="ns-i" aria-hidden="true" />
+          </button>
 
-              {/* Theme Toggle Button (Light / Dark) */}
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label="Toggle Light and Dark Theme"
-                className="p-2 rounded-xl bg-gray-100 dark:bg-carbon-800 hover:bg-gray-200 dark:hover:bg-carbon-700 text-carbon-900 dark:text-amber-brand border border-gray-200 dark:border-white/10 transition-colors"
-                title={theme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme"}
-              >
-                {theme === "dark" ? (
-                  <Sun className="w-5 h-5 text-amber-brand animate-spin-slow" />
-                ) : (
-                  <Moon className="w-5 h-5 text-gray-700" />
-                )}
-              </button>
+          <button
+            className="ns-icon-btn js-theme"
+            type="button"
+            aria-label="Lights off"
+            aria-pressed={isDark}
+            title="Lights off"
+            onClick={toggleTheme}
+          >
+            <Moon className="ns-i" aria-hidden="true" />
+          </button>
 
-              {/* Vehicle Indicator (no link — Shop by Car nav was removed) */}
-              {selectedVehicle && (
-                <span className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-light dark:bg-red-950/40 border border-red-soft dark:border-red-900/40 text-red-brand text-[11px] font-semibold">
-                  <Car className="w-3.5 h-3.5" />
-                  <span>{selectedVehicle.make} {selectedVehicle.model}</span>
-                </span>
-              )}
+          {selectedVehicle && (
+            <span className="ns-hdr__car">
+              <Car className="ns-i" aria-hidden="true" />
+              {selectedVehicle.make} {selectedVehicle.model}
+            </span>
+          )}
 
-              {/* Cart */}
-              <button
-                type="button"
-                onClick={openCart}
-                aria-label="Shopping Cart"
-                className="relative p-2 rounded-xl bg-red-brand hover:bg-red-dark text-white transition-all shadow-red-glow-sm"
-              >
-                <ShoppingBag className="w-5 h-5" />
-                {cartCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-amber-brand text-carbon-900 font-black text-[11px]">
-                    {cartCount}
-                  </span>
-                )}
-              </button>
-            </div>
-          </div>
+          <a className="ns-hdr__wa" href={WA_URL} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon className="ns-i ns-i--f" />
+            {PHONE_LOCAL}
+          </a>
+
+          <button className="ns-icon-btn ns-cart" type="button" aria-label={cartLabel} onClick={openCart}>
+            <ShoppingCart className="ns-i" aria-hidden="true" />
+            <span className="ns-cart__label" aria-hidden="true">
+              Cart
+            </span>
+            {cartCount > 0 && (
+              <span className="ns-cart__n" aria-hidden="true">
+                {cartCount}
+              </span>
+            )}
+          </button>
         </div>
 
-        {/* ─── Desktop Category Navigation Bar ─── */}
-        <nav className="hidden lg:block bg-white dark:bg-carbon-900 border-t border-gray-200 dark:border-carbon-800">
-          <div className="max-w-7xl mx-auto px-8">
-            <div className="flex items-center gap-0">
-              {/* Home */}
+        {/* desktop nav row + mega menu */}
+        <div
+          ref={megaZoneRef}
+          onMouseEnter={clearCloseTimer}
+          onMouseLeave={() => {
+            if (megaPinned || !megaOpen) return;
+            clearCloseTimer();
+            closeTimer.current = window.setTimeout(closeMega, 180);
+          }}
+        >
+          <nav className="ns-nav" aria-label="Main">
+            <div className="ns-wrap ns-nav__in">
+              <button ref={allBtnRef} className="ns-nav__all" type="button" {...triggerProps}>
+                <LayoutGrid className="ns-i" aria-hidden="true" />
+                All Categories
+                <ChevronDown className="ns-i" aria-hidden="true" />
+              </button>
+              {NAV_GROUPS.map((group) => (
+                <button
+                  key={group.id}
+                  className="ns-nav__link"
+                  type="button"
+                  aria-current={groupIsCurrent(group) ? "true" : undefined}
+                  {...triggerProps}
+                >
+                  {groupLabel(group)} <sup>{group.categories.length}</sup>
+                </button>
+              ))}
+              {POSHISH && (
+                <Link
+                  ref={afterTriggersRef}
+                  className="ns-nav__link"
+                  href={POSHISH.href}
+                  aria-current={currentCategory === POSHISH.id ? "page" : undefined}
+                >
+                  {POSHISH.name}
+                </Link>
+              )}
               <Link
-                href="/"
-                className={`flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 ${
-                  pathname === "/"
-                    ? "text-gray-900 dark:text-white border-red-brand bg-red-brand/10"
-                    : "text-gray-600 dark:text-gray-300 border-transparent hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5"
-                }`}
-              >
-                <Home className="w-3.5 h-3.5" />
-                <span>Home</span>
-              </Link>
-
-              {/* All Products — 2026-11-17 (sumair): renamed from "All LEDs"; /shop is now the All Products page (Novsight-style rebuild). */}
-              <Link
+                ref={POSHISH ? undefined : afterTriggersRef}
+                className="ns-nav__link"
                 href="/shop"
-                className={`flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 ${
-                  pathname === "/shop"
-                    ? "text-gray-900 dark:text-white border-red-brand bg-red-brand/10"
-                    : "text-gray-600 dark:text-gray-300 border-transparent hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5"
-                }`}
+                aria-current={pathname === "/shop" && !currentCategory ? "page" : undefined}
               >
                 All Products
               </Link>
-
-              {navCategories.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors border-b-2 whitespace-nowrap ${
-                    "ledNav" in item && item.ledNav
-                      ? "text-amber-600 dark:text-amber-brand border-amber-brand bg-amber-brand/15 hover:bg-amber-brand/25 shadow-[inset_0_-2px_0_#f59e0b]"
-                      : pathname === item.href
-                        ? "text-gray-900 dark:text-white border-red-brand bg-red-brand/10"
-                        : "text-gray-600 dark:text-gray-300 border-transparent hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5"
-                  }`}
-                >
-                  {item.name}
-                </Link>
-              ))}
-
-              {/* About Us — 2026-11-17 (sumair): renamed from "About Hasnain Auto". */}
               <Link
+                className="ns-nav__link"
                 href="/contact"
-                className="ml-auto px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-brand hover:text-amber-500 dark:hover:text-amber-glow border-b-2 border-transparent hover:border-amber-brand transition-colors whitespace-nowrap"
+                aria-current={pathname === "/contact" ? "page" : undefined}
               >
                 About Us
               </Link>
+              <Link className="ns-nav__link ns-nav__finder" href="/#finder">
+                <BeamIcon />
+                Find LEDs for my car
+              </Link>
             </div>
-          </div>
-        </nav>
+          </nav>
 
-        {/* ─── Mobile Slide-Down Menu ─── */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-white dark:bg-carbon-900 border-t border-gray-200 dark:border-white/10 shadow-lg animate-slide-up">
-            {selectedVehicle && (
-              <div className="px-4 py-3 bg-red-light dark:bg-red-950/40 border-b border-red-soft dark:border-red-900/30">
-                <div className="flex items-center text-xs">
-                  <div className="flex items-center gap-2 text-red-brand font-semibold">
-                    <Car className="w-4 h-4" />
-                    <span>My Car: {selectedVehicle.make} {selectedVehicle.model} {selectedVehicle.year || ""}</span>
+          <div
+            ref={megaRef}
+            className={`ns-mega${megaOpen ? " is-open" : ""}`}
+            id={MEGA_ID}
+            role="region"
+            aria-label="All categories"
+            onKeyDown={onMegaKeyDown}
+            onBlur={(e) => {
+              if (e.relatedTarget && !isMegaPart(e.relatedTarget)) closeMega();
+            }}
+          >
+            <div className="ns-wrap ns-mega__in">
+              {NAV_GROUPS.map((group) => (
+                <div key={group.id}>
+                  <p className="ns-mega__hd">
+                    <Slashes />
+                    {groupLabel(group)}
+                    <small>{catCount(group.categories.length)}</small>
+                  </p>
+                  <div className="ns-mega__list">
+                    {group.categories.map((cat) => (
+                      <Link
+                        key={cat.id}
+                        className="ns-mega__item"
+                        href={cat.href}
+                        aria-current={currentCategory === cat.id ? "page" : undefined}
+                        onClick={closeMega}
+                      >
+                        <Image src={cat.image} alt="" width={48} height={48} sizes="48px" />
+                        <span>
+                          <b>{cat.name}</b>
+                          <small>{plural(cat.count, "product")}</small>
+                        </span>
+                      </Link>
+                    ))}
                   </div>
                 </div>
-              </div>
-            )}
-
-            <div className="px-4 py-4 space-y-1">
-              {[
-                { name: "Home", href: "/" },
-                { name: "Low Beam", href: "/shop?category=low-beam" },
-                { name: "High Beam", href: "/shop?category=high-beam" },
-                { name: "Parking Lights", href: "/shop?category=parking-lights" },
-                { name: "About Us", href: "/contact" },
-              ].map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`block px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                    pathname === link.href
-                      ? "bg-red-brand text-white"
-                      : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-carbon-800 hover:text-red-brand"
-                  }`}
-                >
-                  {link.name}
-                </Link>
               ))}
-            </div>
-
-            {/* Quick Action Buttons */}
-            <div className="px-4 pb-4 grid grid-cols-2 gap-2 border-t border-gray-100 dark:border-white/10 pt-3">
-              <a
-                href={`https://wa.me/${BUSINESS_CONFIG.whatsappRaw}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-3 rounded-xl bg-whatsapp text-white font-bold text-sm shadow-whatsapp-glow"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
-                <span>WhatsApp</span>
-              </a>
-              <a
-                href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
-                className="flex items-center justify-center gap-2 py-3 rounded-xl bg-red-brand text-white font-bold text-sm"
-              >
-                <Phone className="w-4 h-4" />
-                <span>Call Now</span>
-              </a>
+              {POSHISH && (
+                <Link className="ns-mega__feat" href={POSHISH.href} onClick={closeMega}>
+                  <Image src={POSHISH.image} alt="" width={600} height={450} sizes="300px" />
+                  <b>{POSHISH.name}</b>
+                  <span>
+                    Hand-stitched and custom-fitted for any car. {POSHISH.count} tiers
+                    {POSHISH_FROM > 0 ? ` from Rs ${POSHISH_FROM.toLocaleString("en-US")}` : ""}.
+                  </span>
+                  <span className="ns-more">
+                    See the {POSHISH.count} tiers <ArrowRight className="ns-i" aria-hidden="true" />
+                  </span>
+                </Link>
+              )}
             </div>
           </div>
-        )}
+        </div>
       </header>
+
+      {/* ============ phone + tablet quick category rail ============ */}
+      <nav className={`ns-rail${railHidden ? " is-hidden" : ""}`} aria-label="Quick categories">
+        <div className="ns-rail__scroll" ref={railScrollRef}>
+          {NAV_GROUPS.map((group) => (
+            <React.Fragment key={group.id}>
+              <span className="ns-rail__tag">{groupLabel(group)}</span>
+              {group.categories.map((cat) => (
+                <Link
+                  key={cat.id}
+                  className="ns-chip"
+                  href={cat.href}
+                  data-cat={cat.id}
+                  aria-current={currentCategory === cat.id ? "page" : undefined}
+                >
+                  <span>{cat.name}</span>
+                </Link>
+              ))}
+            </React.Fragment>
+          ))}
+        </div>
+      </nav>
+
+      {/* ============ phone menu drawer ============ */}
+      <div
+        ref={scrimRef}
+        className={`ns-scrim${drawerOpen ? " is-open" : ""}`}
+        aria-hidden="true"
+        onClick={() => closeDrawer(true)}
+      />
+      <aside
+        ref={drawerRef}
+        className={`ns-drawer${drawerOpen ? " is-open" : ""}`}
+        id={DRAWER_ID}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        aria-hidden={drawerOpen ? undefined : true}
+        onKeyDown={trapFocus}
+      >
+        <div className="ns-drawer__hd">
+          <Brand label="Hasnain Auto, home" onClick={() => closeDrawer(false)} />
+          <button
+            ref={drawerCloseRef}
+            className="ns-icon-btn"
+            type="button"
+            aria-label="Close menu"
+            onClick={() => closeDrawer(true)}
+          >
+            <X className="ns-i" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="ns-drawer__scroll">
+          {selectedVehicle && (
+            <p className="ns-drawer__car">
+              <Car className="ns-i" aria-hidden="true" />
+              My car: {selectedVehicle.make} {selectedVehicle.model} {selectedVehicle.year || ""}
+            </p>
+          )}
+          <button className="ns-drawer__search" type="button" onClick={openSearchFromDrawer}>
+            <Search className="ns-i" aria-hidden="true" />
+            Search LED, H4, 9005, REGO…
+          </button>
+
+          {NAV_GROUPS.map((group) => (
+            <React.Fragment key={group.id}>
+              <p className="ns-drawer__grp">
+                <Slashes />
+                {groupLabel(group)}
+                <small>{catCount(group.categories.length)}</small>
+              </p>
+              <div className="ns-drawer__cats">
+                {group.categories.map((cat) => (
+                  <Link
+                    key={cat.id}
+                    href={cat.href}
+                    aria-label={`${cat.name}, ${plural(cat.count, "product")}`}
+                    aria-current={currentCategory === cat.id ? "page" : undefined}
+                    onClick={() => closeDrawer(false)}
+                  >
+                    <Image src={cat.image} alt="" width={36} height={36} sizes="36px" />
+                    <span>
+                      {cat.name}
+                      <i>{cat.count}</i>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </React.Fragment>
+          ))}
+
+          <div className="ns-drawer__links">
+            <Link
+              href="/shop"
+              aria-current={pathname === "/shop" && !currentCategory ? "page" : undefined}
+              onClick={() => closeDrawer(false)}
+            >
+              All Products
+            </Link>
+            <Link
+              href="/contact"
+              aria-current={pathname === "/contact" ? "page" : undefined}
+              onClick={() => closeDrawer(false)}
+            >
+              About Us
+            </Link>
+            <Link href="/#visit" onClick={() => closeDrawer(false)}>
+              Showroom
+            </Link>
+          </div>
+        </div>
+
+        <div className="ns-drawer__ft">
+          <button className="ns-btn ns-btn--chrome js-theme" type="button" aria-pressed={isDark} onClick={toggleTheme}>
+            <Moon className="ns-i" aria-hidden="true" />
+            Lights off
+          </button>
+          <a className="ns-btn ns-btn--wa" href={WA_URL} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon className="ns-i ns-i--f" />
+            WhatsApp
+          </a>
+        </div>
+      </aside>
     </>
   );
 };
