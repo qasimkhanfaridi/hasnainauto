@@ -1,18 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
-import { 
-  X, 
-  CheckCircle2, 
-  Truck, 
-  Car, 
-  ShieldCheck, 
-  Loader2, 
-  MapPin, 
-  Phone, 
-  User
+import React, { useEffect, useRef, useState } from "react";
+import {
+  X,
+  CheckCircle2,
+  Car,
+  ArrowRight,
+  AlertCircle,
+  Store,
+  Truck,
+  Banknote
 } from "lucide-react";
 import { useVehicle } from "@/context/VehicleContext";
+import { formatRs, inertOutside, lockScroll, trapTab } from "@/utils/dialog";
 
 export interface CodOrderItem {
   id: string;
@@ -33,6 +33,21 @@ interface QuickCodModalProps {
   onOrderSuccess?: (orderId: string) => void;
 }
 
+const CITIES: { value: string; label: string }[] = [
+  { value: "Rawalpindi", label: "Rawalpindi" },
+  { value: "Islamabad", label: "Islamabad" },
+  { value: "Lahore", label: "Lahore" },
+  { value: "Karachi", label: "Karachi" },
+  { value: "Peshawar", label: "Peshawar" },
+  { value: "Faisalabad", label: "Faisalabad" },
+  { value: "Other", label: "Other City" },
+];
+
+/**
+ * QUICK CASH ON DELIVERY modal (Night Showroom shell, 2026-12-07): dark frame,
+ * bright well body. Order logic is unchanged: same validation, same payload,
+ * same POST to the order Worker.
+ */
 export const QuickCodModal: React.FC<QuickCodModalProps> = ({
   isOpen,
   onClose,
@@ -51,6 +66,36 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [completedOrderId, setCompletedOrderId] = useState<string | null>(null);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  // Dialog behaviour: scroll lock, rest of the page inert, focus in, Escape closes.
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const releaseScroll = lockScroll();
+    const releaseInert = inertOutside(rootRef.current);
+    closeBtnRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setCompletedOrderId(null);
+        setErrorMsg("");
+        onCloseRef.current();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      releaseScroll();
+      releaseInert();
+      if (opener && opener !== document.body && document.contains(opener)) opener.focus();
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -122,237 +167,208 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
     onClose();
   };
 
+  // Which field the current error belongs to (display only: outlines that field).
+  const phoneError = errorMsg.startsWith("Please enter a valid mobile number");
+  const addressError = errorMsg === "Please provide your delivery address.";
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-carbon-950/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg rounded-3xl bg-white dark:bg-carbon-900 border border-gray-200 dark:border-white/10 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-        {/* Header */}
-        <div className="p-5 border-b border-gray-200 dark:border-white/10 flex items-center justify-between bg-gray-50/50 dark:bg-carbon-850">
-          <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-red-600/10 text-red-600 font-bold text-xs uppercase tracking-wider">
-              Fast COD
-            </span>
-            <h3 className="text-base font-black text-gray-900 dark:text-white uppercase tracking-tight">
-              {completedOrderId ? "Order Confirmed!" : "Quick Cash on Delivery"}
-            </h3>
-          </div>
+    <div ref={rootRef} className="ns-mwrap">
+      <div className="ns-mwrap__scrim ns-backdrop" aria-hidden="true" />
+      <div
+        ref={dialogRef}
+        className="ns-modal ns-mdialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ns-cod-title"
+        onKeyDown={(e) => trapTab(e, dialogRef.current)}
+      >
+        <div className="ns-sheet__hd">
+          <h2 id="ns-cod-title">{completedOrderId ? "Order confirmed" : "Cash on Delivery"}</h2>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={resetAndClose}
-            className="p-1.5 rounded-full text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-colors"
+            className="ns-icon-btn ns-sheet__x"
+            aria-label="Close"
           >
-            <X className="w-5 h-5" />
+            <X className="ns-i" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Content */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <div className="ns-sheet__body ns-mdialog__body">
           {completedOrderId ? (
             /* Success State */
-            <div className="text-center py-6 space-y-4">
-              <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center mx-auto border border-emerald-500/40">
-                <CheckCircle2 className="w-9 h-9" />
-              </div>
+            <div className="ns-done" role="status">
+              <span className="ns-halo ns-halo--ok" aria-hidden="true">
+                <CheckCircle2 className="ns-i" />
+              </span>
+              <p className="ns-label">Order placed</p>
+              <b className="ns-done__id">Order #{completedOrderId}</b>
+              <p className="ns-done__txt">
+                Your order has been directly submitted to our Saddar showroom. Our representative will contact your
+                phone number to verify and dispatch your items.
+              </p>
 
-              <div>
-                <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                  Order Successfully Placed!
+              <dl className="ns-kv ns-card">
+                <div>
+                  <dt>Total payable on delivery</dt>
+                  <dd className="ns-num">Rs {formatRs(totalPrice)}</dd>
                 </div>
-                <h4 className="text-2xl font-black text-gray-900 dark:text-white mt-1">
-                  Order #{completedOrderId}
-                </h4>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 max-w-sm mx-auto">
-                  Your order has been directly submitted to our Saddar showroom. Our representative will contact your phone number to verify and dispatch your items.
-                </p>
-              </div>
+                <div>
+                  <dt>Contact number</dt>
+                  <dd>{customerPhone}</dd>
+                </div>
+              </dl>
 
-              <div className="p-4 rounded-2xl bg-gray-50 dark:bg-carbon-800 border border-gray-200 dark:border-white/10 text-left space-y-1 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Total Payable on Delivery:</span>
-                  <span className="font-bold text-gray-900 dark:text-white">Rs. {totalPrice.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Contact Number:</span>
-                  <span className="font-bold text-gray-900 dark:text-white">{customerPhone}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Estimated Delivery:</span>
-                  <span className="font-bold text-emerald-600">24 – 48 Hours</span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={resetAndClose}
-                className="w-full py-3.5 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity"
-              >
-                Done / Continue Shopping
+              <button type="button" onClick={resetAndClose} className="ns-btn ns-btn--ink ns-btn--block">
+                Done, continue shopping
               </button>
             </div>
           ) : (
             /* Order Form State */
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="ns-form">
               {/* Order Items Preview */}
-              <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-carbon-800 border border-gray-200 dark:border-white/10 space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                  <span>Items in Order ({items.length})</span>
-                  <span className="text-red-600 dark:text-red-400 font-black">
-                    Rs. {totalPrice.toLocaleString()}
-                  </span>
+              <div className="ns-card ns-mini">
+                <div className="ns-mini__hd">
+                  <span className="ns-label">Items in order ({items.length})</span>
+                  <span className="ns-num ns-mini__total">Rs {formatRs(totalPrice)}</span>
                 </div>
-                <div className="divide-y divide-gray-200 dark:divide-white/10 max-h-32 overflow-y-auto">
+                <ul className="ns-mini__list">
                   {items.map((it, idx) => (
-                    <div key={idx} className="py-1.5 flex items-center justify-between text-xs">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="font-bold text-gray-900 dark:text-white truncate">{it.name}</span>
-                        {it.variant && <span className="text-[11px] text-gray-400">({it.variant})</span>}
-                      </div>
-                      <span className="text-gray-500 shrink-0">Qty: {it.quantity}</span>
-                    </div>
+                    <li key={idx}>
+                      <span className="ns-mini__name">
+                        {it.name}
+                        {it.variant && <small> ({it.variant})</small>}
+                      </span>
+                      <span className="ns-mini__qty">Qty {it.quantity}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
                 {selectedVehicle && (
-                  <div className="pt-2 border-t border-gray-200 dark:border-white/10 flex items-center gap-1.5 text-[11px] text-gray-600 dark:text-gray-300">
-                    <Car className="w-3.5 h-3.5 text-red-600" />
-                    <span>Fitment: <strong>{selectedVehicle.make} {selectedVehicle.model} {selectedVehicle.year || ""}</strong></span>
-                  </div>
+                  <p className="ns-mini__car">
+                    <Car className="ns-i" aria-hidden="true" />
+                    <span>
+                      Fitment: <strong>{selectedVehicle.make} {selectedVehicle.model} {selectedVehicle.year || ""}</strong>
+                    </span>
+                  </p>
                 )}
               </div>
 
               {/* Delivery Choice */}
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMethod("delivery")}
-                  className={`p-2.5 rounded-xl border text-center transition-all font-bold ${
-                    deliveryMethod === "delivery"
-                      ? "bg-red-50 dark:bg-red-950/30 border-red-600 text-red-600"
-                      : "bg-white dark:bg-carbon-850 border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400"
-                  }`}
-                >
-                  🚚 Home Delivery (COD)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMethod("pickup")}
-                  className={`p-2.5 rounded-xl border text-center transition-all font-bold ${
-                    deliveryMethod === "pickup"
-                      ? "bg-red-50 dark:bg-red-950/30 border-red-600 text-red-600"
-                      : "bg-white dark:bg-carbon-850 border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-400"
-                  }`}
-                >
-                  🏬 Store Pickup (Free Fitting)
-                </button>
+              <fieldset className="ns-choice">
+                <legend className="ns-label">Delivery</legend>
+                <label className={`ns-radio${deliveryMethod === "delivery" ? " is-on" : ""}`}>
+                  <input
+                    type="radio"
+                    name="ns-cod-method"
+                    checked={deliveryMethod === "delivery"}
+                    onChange={() => setDeliveryMethod("delivery")}
+                  />
+                  <Truck className="ns-i" aria-hidden="true" />
+                  <span>Home Delivery (COD)</span>
+                </label>
+                <label className={`ns-radio${deliveryMethod === "pickup" ? " is-on" : ""}`}>
+                  <input
+                    type="radio"
+                    name="ns-cod-method"
+                    checked={deliveryMethod === "pickup"}
+                    onChange={() => setDeliveryMethod("pickup")}
+                  />
+                  <Store className="ns-i" aria-hidden="true" />
+                  <span>Store Pickup (Free Fitting)</span>
+                </label>
+              </fieldset>
+
+              {/* Phone */}
+              <div className="ns-field">
+                <label htmlFor="ns-cod-phone">
+                  Phone / Mobile Number <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="ns-cod-phone"
+                  type="tel"
+                  required
+                  autoComplete="tel"
+                  placeholder="0312-5127096"
+                  value={customerPhone}
+                  onChange={(e) => setCustomerPhone(e.target.value)}
+                  className={`ns-input${phoneError ? " is-error" : ""}`}
+                  aria-invalid={phoneError || undefined}
+                  aria-describedby={phoneError ? "ns-cod-err" : undefined}
+                />
               </div>
 
-              {/* Input Fields */}
-              <div className="space-y-3">
-                {/* Phone */}
-                <div>
-                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                    Phone / Mobile Number <span className="text-red-500">*</span>
-                  </label>
-                  <div className="relative">
-                    <Phone className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
-                    <input
-                      type="tel"
-                      required
-                      placeholder="0312-5127096"
-                      value={customerPhone}
-                      onChange={(e) => setCustomerPhone(e.target.value)}
-                      className="w-full h-10 pl-9 pr-3 bg-white dark:bg-carbon-850 border border-gray-300 dark:border-white/15 rounded-xl text-xs text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-red-600"
-                    />
-                  </div>
-                </div>
+              {/* Name */}
+              <div className="ns-field">
+                <label htmlFor="ns-cod-name">Your Name</label>
+                <input
+                  id="ns-cod-name"
+                  type="text"
+                  autoComplete="name"
+                  placeholder="e.g. Usman Ali"
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  className="ns-input"
+                />
+              </div>
 
-                {/* Name */}
-                <div>
-                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                    Your Name
-                  </label>
-                  <div className="relative">
-                    <User className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+              {/* Address & City (if delivery) */}
+              {deliveryMethod === "delivery" && (
+                <div className="ns-form__two ns-form__two--city">
+                  <div className="ns-field">
+                    <label htmlFor="ns-cod-city">City</label>
+                    <select
+                      id="ns-cod-city"
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      className="ns-select"
+                    >
+                      {CITIES.map((c) => (
+                        <option key={c.value} value={c.value}>{c.label}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="ns-field">
+                    <label htmlFor="ns-cod-address">
+                      Delivery Address <span aria-hidden="true">*</span>
+                    </label>
                     <input
+                      id="ns-cod-address"
                       type="text"
-                      placeholder="e.g. Usman Ali"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      className="w-full h-10 pl-9 pr-3 bg-white dark:bg-carbon-850 border border-gray-300 dark:border-white/15 rounded-xl text-xs text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-red-600"
+                      required
+                      autoComplete="street-address"
+                      placeholder="House / Street / Sector"
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
+                      className={`ns-input${addressError ? " is-error" : ""}`}
+                      aria-invalid={addressError || undefined}
+                      aria-describedby={addressError ? "ns-cod-err" : undefined}
                     />
                   </div>
                 </div>
-
-                {/* Address & City (if delivery) */}
-                {deliveryMethod === "delivery" && (
-                  <div className="space-y-2">
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="col-span-1">
-                        <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                          City
-                        </label>
-                        <select
-                          value={city}
-                          onChange={(e) => setCity(e.target.value)}
-                          className="w-full h-10 px-2.5 bg-white dark:bg-carbon-850 border border-gray-300 dark:border-white/15 rounded-xl text-xs text-gray-900 dark:text-white focus:outline-none focus:border-red-600"
-                        >
-                          <option value="Rawalpindi">Rawalpindi</option>
-                          <option value="Islamabad">Islamabad</option>
-                          <option value="Lahore">Lahore</option>
-                          <option value="Karachi">Karachi</option>
-                          <option value="Peshawar">Peshawar</option>
-                          <option value="Faisalabad">Faisalabad</option>
-                          <option value="Other">Other City</option>
-                        </select>
-                      </div>
-                      <div className="col-span-2">
-                        <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                          Delivery Address <span className="text-red-500">*</span>
-                        </label>
-                        <div className="relative">
-                          <MapPin className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
-                          <input
-                            type="text"
-                            required
-                            placeholder="House / Street / Sector"
-                            value={address}
-                            onChange={(e) => setAddress(e.target.value)}
-                            className="w-full h-10 pl-9 pr-3 bg-white dark:bg-carbon-850 border border-gray-300 dark:border-white/15 rounded-xl text-xs text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-red-600"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
+              )}
 
               {errorMsg && (
-                <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 text-xs">
-                  {errorMsg}
-                </div>
+                <p className="ns-error ns-error--box" id="ns-cod-err" role="alert">
+                  <AlertCircle className="ns-i" aria-hidden="true" />
+                  <span>{errorMsg}</span>
+                </p>
               )}
 
               {/* Submit CTA */}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-red-glow transition-all disabled:opacity-50"
+                className="ns-btn ns-btn--primary ns-btn--tail ns-btn--block ns-btn--lg"
               >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Processing Order...</span>
-                  </>
-                ) : (
-                  <>
-                    <Truck className="w-4 h-4" />
-                    <span>CONFIRM & PLACE ORDER (COD)</span>
-                  </>
-                )}
+                {isSubmitting ? "Please wait" : "Confirm & place order (COD)"}
+                <ArrowRight className="ns-i" aria-hidden="true" />
               </button>
 
-              <div className="text-center text-[11px] text-gray-400 flex items-center justify-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Pay cash when package arrives • 100% Guaranteed Fitment</span>
-              </div>
+              <p className="ns-form__note">
+                <Banknote className="ns-i" aria-hidden="true" />
+                <span>Pay cash when the parcel arrives</span>
+              </p>
             </form>
           )}
         </div>

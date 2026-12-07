@@ -4,12 +4,12 @@ import React, { useEffect, useState, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { 
-  CheckCircle2, 
-  Phone, 
-  MapPin, 
-  Car, 
-  ShoppingBag, 
+import {
+  CheckCircle2,
+  Phone,
+  MapPin,
+  Car,
+  ShoppingCart,
   ArrowRight,
   Banknote,
   CreditCard,
@@ -19,10 +19,26 @@ import { Order } from "@/types/order";
 import { getOrderById } from "@/utils/orderStorage";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { createOrderConfirmationWhatsAppUrl } from "@/utils/whatsapp";
+import { WhatsAppIcon } from "@/components/ui/icons";
+import { formatRs } from "@/utils/dialog";
 
-// Real WhatsApp logo (same glyph as the floating WhatsApp button) — 2026-11-17 (sumair): the generic MessageCircle bubble is NOT the WhatsApp logo.
-const WHATSAPP_PATH =
-  "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
+/** Dark title bar (spec section 6). */
+const SuccessTitle: React.FC<{ title: React.ReactNode; meta?: React.ReactNode }> = ({ title, meta }) => (
+  <header className="ns-pagehd">
+    <div className="ns-wrap">
+      <nav aria-label="Breadcrumb">
+        <ol className="ns-crumbs">
+          <li><Link href="/">Home</Link></li>
+          <li aria-hidden="true">/</li>
+          <li><span aria-current="page">Order</span></li>
+        </ol>
+      </nav>
+      <h1 className="ns-h1">{title}</h1>
+      <i className="ns-drl" aria-hidden="true" />
+      {meta && <p className="ns-pagehd__meta">{meta}</p>}
+    </div>
+  </header>
+);
 
 function OrderSuccessContent() {
   const searchParams = useSearchParams();
@@ -40,28 +56,38 @@ function OrderSuccessContent() {
 
   if (!loaded) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center text-silver-400">
-        Loading order details...
+      <div className="ns-page">
+        <SuccessTitle title="Your order" />
+        <section className="ns-well ns-co-well">
+          <div className="ns-wrap">
+            <p className="ns-empty" role="status">Loading order details...</p>
+          </div>
+        </section>
       </div>
     );
   }
 
   if (!order) {
     return (
-      <div className="max-w-xl mx-auto text-center py-20 px-4 space-y-4">
-        <div className="w-16 h-16 rounded-full bg-carbon-800 text-silver-400 flex items-center justify-center mx-auto">
-          <ShoppingBag className="w-8 h-8" />
-        </div>
-        <h1 className="text-2xl font-black text-white">Order Details Not Found</h1>
-        <p className="text-xs text-silver-400">
-          We couldn&apos;t find this specific order on your device. It may have already been dispatched or placed on another device.
-        </p>
-        <Link
-          href="/shop"
-          className="inline-block px-6 py-3 rounded-xl bg-red-600 text-white font-bold text-xs uppercase"
-        >
-          Return to Store
-        </Link>
+      <div className="ns-page">
+        <SuccessTitle title="Your order" />
+        <section className="ns-well ns-co-well">
+          <div className="ns-wrap">
+            <div className="ns-empty">
+              <span className="ns-halo" aria-hidden="true">
+                <ShoppingCart className="ns-i" />
+              </span>
+              <b>Order details not found</b>
+              <p>
+                We couldn&apos;t find this specific order on your device. It may have already been dispatched or placed on
+                another device.
+              </p>
+              <Link href="/shop" className="ns-btn ns-btn--primary">
+                Return to Store
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
     );
   }
@@ -69,187 +95,154 @@ function OrderSuccessContent() {
   const whatsappUrl = createOrderConfirmationWhatsAppUrl(order);
 
   return (
-    <div className="w-full bg-carbon-950 min-h-screen py-10 sm:py-16 text-slate-100">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        {/* Top Success Banner */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-carbon-900 to-carbon-900/80 border border-emerald-500/30 text-center space-y-4 shadow-2xl">
-          <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/40 shadow-[0_0_25px_rgba(16,185,129,0.3)] animate-in zoom-in">
-            <CheckCircle2 className="w-8 h-8" />
-          </div>
+    <div className="ns-page">
+      <SuccessTitle
+        title={<>Thank you for your <em>order</em></>}
+        meta={
+          <>
+            Your order <strong className="ns-os__id">#{order.orderId}</strong> has been registered. Our Saddar showroom
+            team is preparing your package.
+          </>
+        }
+      />
 
-          <div>
-            <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">
-              Order Confirmed & Received!
+      <section className="ns-well ns-co-well">
+        <div className="ns-wrap ns-os">
+          {/* Confirmation + the two actions: send to WhatsApp, call */}
+          <div className="ns-done ns-os__top">
+            <span className="ns-halo ns-halo--ok" aria-hidden="true">
+              <CheckCircle2 className="ns-i" />
+            </span>
+            <p className="ns-label">Order confirmed &amp; received</p>
+            <b className="ns-done__id">Order #{order.orderId}</b>
+            <div className="ns-os__acts">
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="ns-btn ns-btn--wa">
+                <WhatsAppIcon className="ns-i ns-i--f" />
+                Send order copy to WhatsApp
+              </a>
+              <a href={`tel:${BUSINESS_CONFIG.phoneRaw}`} className="ns-btn ns-btn--ghost">
+                <Phone className="ns-i" aria-hidden="true" />
+                Call showroom: {BUSINESS_CONFIG.phone}
+              </a>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
-              THANK YOU FOR YOUR ORDER
-            </h1>
-            <p className="text-xs sm:text-sm text-silver-300 mt-2 max-w-lg mx-auto">
-              Your order <strong className="text-white font-mono">#{order.orderId}</strong> has been registered. Our Saddar showroom team is preparing your package.
-            </p>
           </div>
 
-          {/* Dual Action CTAs: Send to WhatsApp & Call */}
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-whatsapp hover:bg-whatsapp-hover text-carbon-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-whatsapp-glow transition-all"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
-              <span>Send Order Copy to WhatsApp</span>
-            </a>
-
-            <a
-              href={`tel:${BUSINESS_CONFIG.phoneRaw}`}
-              className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-carbon-800 hover:bg-carbon-750 text-white font-bold text-xs uppercase tracking-wider border border-white/10 flex items-center justify-center gap-2 transition-colors"
-            >
-              <Phone className="w-4 h-4 text-red-brand" />
-              <span>Call Showroom: {BUSINESS_CONFIG.phone}</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Order Details Card */}
-        <div className="mt-8 space-y-6">
           {/* Payment & Delivery Summary */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Payment Details */}
-            <div className="p-5 rounded-2xl bg-carbon-900 border border-white/10 space-y-2">
-              <div className="text-[11px] font-bold text-silver-400 uppercase tracking-wider flex items-center gap-1.5">
-                {order.payment.method === "cod" && <Banknote className="w-4 h-4 text-red-brand" />}
-                {order.payment.method === "bank" && <CreditCard className="w-4 h-4 text-red-brand" />}
-                {order.payment.method === "jazzcash" && <Smartphone className="w-4 h-4 text-red-brand" />}
-                <span>Payment Method</span>
-              </div>
-              <div className="text-sm font-black text-white">{order.payment.methodTitle}</div>
+          <div className="ns-os__two">
+            <div className="ns-card ns-os__box">
+              <p className="ns-label ns-os__boxhd">
+                {order.payment.method === "cod" && <Banknote className="ns-i" aria-hidden="true" />}
+                {order.payment.method === "bank" && <CreditCard className="ns-i" aria-hidden="true" />}
+                {order.payment.method === "jazzcash" && <Smartphone className="ns-i" aria-hidden="true" />}
+                Payment method
+              </p>
+              <p className="ns-os__val">{order.payment.methodTitle}</p>
               {order.payment.transactionId && (
-                <div className="text-xs text-silver-300 font-mono bg-carbon-950 p-2 rounded-lg border border-white/5">
-                  TID / Reference: <strong className="text-emerald-400">{order.payment.transactionId}</strong>
-                </div>
+                <p className="ns-os__tid">
+                  TID / Reference: <strong>{order.payment.transactionId}</strong>
+                </p>
               )}
-              <div className="text-[11px] text-silver-400 pt-1">
+              <p className="ns-os__small">
                 {order.payment.method === "cod"
                   ? "Pay cash directly to the courier agent upon arrival."
                   : "Payment verified by our Saddar accounts team before dispatch."}
-              </div>
+              </p>
             </div>
 
-            {/* Delivery Info */}
-            <div className="p-5 rounded-2xl bg-carbon-900 border border-white/10 space-y-2">
-              <div className="text-[11px] font-bold text-silver-400 uppercase tracking-wider flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-red-brand" />
-                <span>Delivery Option</span>
-              </div>
-              <div className="text-sm font-black text-white">
+            <div className="ns-card ns-os__box">
+              <p className="ns-label ns-os__boxhd">
+                <MapPin className="ns-i" aria-hidden="true" />
+                Delivery option
+              </p>
+              <p className="ns-os__val">
                 {order.customer.deliveryType === "pickup" ? "Saddar Store Pickup (FREE)" : `Courier Delivery to ${order.customer.city}`}
-              </div>
-              <div className="text-xs text-silver-300 leading-relaxed">
-                {order.customer.address}
-              </div>
-              <div className="text-[11px] text-silver-400">
+              </p>
+              <p className="ns-os__txt">{order.customer.address}</p>
+              <p className="ns-os__small">
                 Contact: {order.customer.fullName} ({order.customer.phone})
-              </div>
+              </p>
             </div>
           </div>
 
           {/* Attached Car Model */}
           {order.vehicle && (
-            <div className="p-4 rounded-2xl bg-carbon-900 border border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-red-600/20 text-red-brand">
-                  <Car className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-[11px] font-bold text-silver-400 uppercase tracking-wider">
-                    Vehicle Model Fitment
-                  </div>
-                  <div className="text-sm font-black text-white">
-                    {order.vehicle.make} {order.vehicle.model} {order.vehicle.year || ""}
-                  </div>
-                </div>
+            <div className="ns-card ns-os__box ns-os__car">
+              <Car className="ns-i" aria-hidden="true" />
+              <div>
+                <p className="ns-label">Vehicle</p>
+                <p className="ns-os__val">
+                  {order.vehicle.make} {order.vehicle.model} {order.vehicle.year || ""}
+                </p>
               </div>
-              <span className="text-xs text-emerald-400 font-bold">100% Tailored Fit</span>
             </div>
           )}
 
           {/* Items Breakdown */}
-          <div className="p-6 rounded-3xl bg-carbon-900 border border-white/10 space-y-4">
-            <h3 className="text-sm font-black text-white uppercase tracking-wider pb-3 border-b border-white/10">
-              Purchased Items ({order.items.length})
-            </h3>
+          <div className="ns-card ns-os__items">
+            <h2 className="ns-grp-hd">Purchased items ({order.items.length})</h2>
 
-            <div className="space-y-3">
+            <ul className="ns-os__lines">
               {order.items.map((item, idx) => (
-                <div key={idx} className="flex items-center justify-between gap-4 py-2 border-b border-white/5 last:border-0 text-xs">
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <div className="relative w-12 h-12 rounded-lg bg-carbon-950 border border-white/5 overflow-hidden shrink-0">
-                      <Image src={item.image} alt={item.name} fill className="object-cover" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-bold text-white truncate">{item.name}</div>
-                      {item.variant && <div className="text-[11px] text-amber-brand">{item.variant}</div>}
-                      <div className="text-silver-400 text-[11px]">
-                        Qty: {item.quantity} × Rs. {item.unitPrice.toLocaleString()}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="font-black text-white shrink-0">
-                    Rs. {item.totalPrice.toLocaleString()}
-                  </div>
-                </div>
+                <li key={idx}>
+                  <span className="ns-plate ns-co__plate">
+                    <Image src={item.image} alt="" fill sizes="56px" />
+                  </span>
+                  <span className="ns-os__lname">
+                    {item.name}
+                    {item.variant && <small className="ns-cat">{item.variant}</small>}
+                    <small>
+                      Qty {item.quantity} × Rs {formatRs(item.unitPrice)}
+                    </small>
+                  </span>
+                  <span className="ns-os__lprice">Rs {formatRs(item.totalPrice)}</span>
+                </li>
               ))}
-            </div>
+            </ul>
 
             {/* Price Calculations */}
-            <div className="pt-4 border-t border-white/10 space-y-2 text-xs">
-              <div className="flex justify-between text-silver-400">
-                <span>Subtotal</span>
-                <span className="font-semibold text-white">Rs. {order.pricing.subtotal.toLocaleString()}</span>
+            <dl className="ns-os__totals">
+              <div>
+                <dt>Subtotal</dt>
+                <dd>Rs {formatRs(order.pricing.subtotal)}</dd>
               </div>
-              <div className="flex justify-between text-silver-400">
-                <span>Delivery Charges</span>
-                <span className="font-semibold text-white">
-                  {order.pricing.deliveryFee === 0 ? "FREE" : `Rs. ${order.pricing.deliveryFee.toLocaleString()}`}
-                </span>
+              <div>
+                <dt>Delivery charges</dt>
+                <dd>{order.pricing.deliveryFee === 0 ? "Free" : `Rs ${formatRs(order.pricing.deliveryFee)}`}</dd>
               </div>
-              <div className="pt-2 border-t border-white/10 flex justify-between items-baseline text-sm">
-                <span className="font-black text-white uppercase">Total Amount</span>
-                <span className="text-xl font-black text-red-accent">
-                  Rs. {order.pricing.grandTotal.toLocaleString()}
-                </span>
+              <div className="ns-os__grand">
+                <dt>Total amount</dt>
+                <dd>Rs {formatRs(order.pricing.grandTotal)}</dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          {/* Bottom Showroom Info Box */}
-          <div className="p-5 rounded-2xl bg-carbon-900/60 border border-white/5 text-center space-y-3">
-            <div className="text-xs text-silver-400">
-              Need immediate changes or same-day installation in Saddar Rawalpindi?
-            </div>
-            <div className="flex flex-wrap justify-center gap-4 text-xs font-semibold">
-              <span className="text-white">📍 1st Floor, Azhar Shaheed Auto Market, Kashmir Rd, Saddar</span>
-            </div>
-            <div className="pt-2">
-              <Link
-                href="/shop"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-red-accent hover:text-red-400 transition-colors"
-              >
-                <span>Continue Shopping for More Accessories</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+          {/* Showroom info */}
+          <div className="ns-os__foot">
+            <p>Need changes, or fitting at the Saddar workshop?</p>
+            <p className="ns-os__addr">
+              <MapPin className="ns-i" aria-hidden="true" />
+              <span>{BUSINESS_CONFIG.address.full}</span>
+            </p>
+            <Link href="/shop" className="ns-more">
+              Continue shopping
+              <ArrowRight className="ns-i" aria-hidden="true" />
+            </Link>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
 
 export default function OrderSuccessPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-carbon-950 text-center py-20 text-silver-400">Loading order...</div>}>
+    <Suspense
+      fallback={
+        <div className="ns-page">
+          <SuccessTitle title="Your order" />
+        </div>
+      }
+    >
       <OrderSuccessContent />
     </Suspense>
   );

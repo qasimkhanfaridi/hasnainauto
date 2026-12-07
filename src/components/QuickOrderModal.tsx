@@ -1,19 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
-import { X, Sparkles, Car } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { X, Car } from "lucide-react";
 import { createQuickOrderWhatsAppUrl } from "@/utils/whatsapp";
 import { useVehicle } from "@/context/VehicleContext";
-
-// Real WhatsApp logo (same glyph as the floating WhatsApp button) — 2026-11-17 (sumair): the generic MessageCircle bubble is NOT the WhatsApp logo.
-const WHATSAPP_PATH =
-  "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
+import { WhatsAppIcon } from "@/components/ui/icons";
+import { inertOutside, lockScroll, trapTab } from "@/utils/dialog";
 
 interface QuickOrderModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+/**
+ * QUICK WHATSAPP INQUIRY modal (Night Showroom shell, 2026-12-07): dark frame,
+ * bright well body. Same fields and the same WhatsApp message as before.
+ */
 export const QuickOrderModal: React.FC<QuickOrderModalProps> = ({ isOpen, onClose }) => {
   const { selectedVehicle } = useVehicle();
 
@@ -22,6 +24,34 @@ export const QuickOrderModal: React.FC<QuickOrderModalProps> = ({ isOpen, onClos
   const [carYear, setCarYear] = useState(selectedVehicle?.year ? String(selectedVehicle.year) : "");
   const [requirement, setRequirement] = useState("");
   const [message, setMessage] = useState("");
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  // Dialog behaviour: scroll lock, rest of the page inert, focus in, Escape closes.
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const releaseScroll = lockScroll();
+    const releaseInert = inertOutside(rootRef.current);
+    closeBtnRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onCloseRef.current();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      releaseScroll();
+      releaseInert();
+      if (opener && opener !== document.body && document.contains(opener)) opener.focus();
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -44,98 +74,103 @@ export const QuickOrderModal: React.FC<QuickOrderModalProps> = ({ isOpen, onClos
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-carbon-950/85 backdrop-blur-xl animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg rounded-3xl bg-carbon-900 border border-white/10 shadow-2xl p-6 sm:p-8 text-silver-100">
-        {/* Close Button */}
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full bg-carbon-800 text-silver-300 hover:text-white transition-colors"
-          aria-label="Close"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        <div className="space-y-2 mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Instant 1-Click WhatsApp Inquiries</span>
-          </div>
-          <h2 className="text-2xl font-black text-white uppercase tracking-tight">
-            QUICK WHATSAPP INQUIRY
-          </h2>
-          <p className="text-xs text-silver-400">
-            Select what you need for your vehicle. Tap below to chat instantly with our Saddar showroom team on WhatsApp.
-          </p>
+    <div ref={rootRef} className="ns-mwrap">
+      <div className="ns-mwrap__scrim ns-backdrop" aria-hidden="true" />
+      <div
+        ref={dialogRef}
+        className="ns-modal ns-mdialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ns-qo-title"
+        onKeyDown={(e) => trapTab(e, dialogRef.current)}
+      >
+        <div className="ns-sheet__hd">
+          <h2 id="ns-qo-title">WhatsApp inquiry</h2>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            onClick={onClose}
+            className="ns-icon-btn ns-sheet__x"
+            aria-label="Close"
+          >
+            <X className="ns-i" aria-hidden="true" />
+          </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-[11px] font-bold text-silver-300 uppercase tracking-wider mb-1">
-              What accessory or part do you need? *
-            </label>
-            <input
-              type="text"
-              required
-              placeholder="e.g. LED Headlights, Car Top Cover, TXR Airpress, Floor Mats"
-              value={requirement}
-              onChange={(e) => setRequirement(e.target.value)}
-              className="w-full h-11 px-3.5 bg-carbon-950 border border-white/10 rounded-xl text-xs text-white placeholder-silver-500 focus:outline-none focus:border-emerald-500"
-            />
-          </div>
+        <div className="ns-sheet__body ns-mdialog__body">
+          <p className="ns-mdialog__lead">
+            Tell us what you need for your vehicle. The button opens a chat with our Saddar showroom team on WhatsApp.
+          </p>
 
-          {/* Car details */}
-          <div className="p-3.5 rounded-xl bg-carbon-950 border border-white/5 space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-silver-300 uppercase tracking-wider">
-              <Car className="w-4 h-4 text-emerald-400" />
-              <span>Your Vehicle (Optional)</span>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
+          <form onSubmit={handleSubmit} className="ns-form">
+            <div className="ns-field">
+              <label htmlFor="ns-qo-req">
+                What accessory or part do you need? <span aria-hidden="true">*</span>
+              </label>
               <input
+                id="ns-qo-req"
                 type="text"
-                placeholder="Make (e.g. Toyota)"
-                value={carMake}
-                onChange={(e) => setCarMake(e.target.value)}
-                className="h-9 px-2.5 bg-carbon-900 border border-white/10 rounded-lg text-xs text-white placeholder-silver-500 focus:outline-none focus:border-emerald-500"
-              />
-              <input
-                type="text"
-                placeholder="Model (e.g. Corolla)"
-                value={carModel}
-                onChange={(e) => setCarModel(e.target.value)}
-                className="h-9 px-2.5 bg-carbon-900 border border-white/10 rounded-lg text-xs text-white placeholder-silver-500 focus:outline-none focus:border-emerald-500"
-              />
-              <input
-                type="text"
-                placeholder="Year (e.g. 2021)"
-                value={carYear}
-                onChange={(e) => setCarYear(e.target.value)}
-                className="h-9 px-2.5 bg-carbon-900 border border-white/10 rounded-lg text-xs text-white placeholder-silver-500 focus:outline-none focus:border-emerald-500"
+                required
+                placeholder="e.g. LED Headlights, Car Top Cover, TXR Airpress, Floor Mats"
+                value={requirement}
+                onChange={(e) => setRequirement(e.target.value)}
+                className="ns-input"
               />
             </div>
-          </div>
 
-          <div>
-            <label className="block text-[11px] font-bold text-silver-300 uppercase tracking-wider mb-1">
-              Additional Details / Questions (Optional)
-            </label>
-            <textarea
-              rows={2}
-              placeholder="e.g. Need fitting at your Saddar store, or shipping to Lahore..."
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className="w-full p-3 bg-carbon-950 border border-white/10 rounded-xl text-xs text-white placeholder-silver-500 focus:outline-none focus:border-emerald-500 resize-none"
-            />
-          </div>
+            {/* Car details */}
+            <fieldset className="ns-card ns-mini">
+              <legend className="ns-mini__legend">
+                <Car className="ns-i" aria-hidden="true" />
+                Your vehicle (optional)
+              </legend>
+              <div className="ns-form__three">
+                <input
+                  type="text"
+                  aria-label="Make"
+                  placeholder="Make (e.g. Toyota)"
+                  value={carMake}
+                  onChange={(e) => setCarMake(e.target.value)}
+                  className="ns-input"
+                />
+                <input
+                  type="text"
+                  aria-label="Model"
+                  placeholder="Model (e.g. Corolla)"
+                  value={carModel}
+                  onChange={(e) => setCarModel(e.target.value)}
+                  className="ns-input"
+                />
+                <input
+                  type="text"
+                  aria-label="Year"
+                  inputMode="numeric"
+                  placeholder="Year (e.g. 2021)"
+                  value={carYear}
+                  onChange={(e) => setCarYear(e.target.value)}
+                  className="ns-input"
+                />
+              </div>
+            </fieldset>
 
-          <button
-            type="submit"
-            className="w-full py-4 px-4 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-whatsapp-glow transition-all hover:scale-[1.01]"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 shrink-0" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
-            <span>CHAT ON WHATSAPP</span>
-          </button>
-        </form>
+            <div className="ns-field">
+              <label htmlFor="ns-qo-msg">Additional details / questions (optional)</label>
+              <textarea
+                id="ns-qo-msg"
+                rows={2}
+                placeholder="e.g. Need fitting at your Saddar store, or shipping to Lahore..."
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className="ns-textarea ns-textarea--sm"
+              />
+            </div>
+
+            <button type="submit" className="ns-btn ns-btn--wa ns-btn--block ns-btn--lg">
+              <WhatsAppIcon className="ns-i ns-i--f" />
+              Chat on WhatsApp
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

@@ -1,25 +1,25 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { X, Trash2, Plus, Minus, ShoppingBag, Flame, Timer, Truck } from "lucide-react";
+import Link from "next/link";
+import { X, Plus, Minus, ShoppingCart, ArrowRight, Car, Store, Truck } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
-import { BUSINESS_CONFIG } from "@/config/business";
-import { HOT_DEAL_SLUGS } from "@/data/products";
 import { createCartWhatsAppUrl } from "@/utils/whatsapp";
 import { QuickCodModal } from "@/components/QuickCodModal";
+import { WhatsAppIcon } from "@/components/ui/icons";
+import { formatRs, inertOutside, lockScroll, trapTab } from "@/utils/dialog";
 
-// Real WhatsApp logo (same glyph as the floating WhatsApp button) — 2026-11-17 (sumair): the generic MessageCircle bubble is NOT the WhatsApp logo.
-const WHATSAPP_PATH =
-  "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
-
-// Hot Deal sale window (2026-11-18, sumair): a Hot Deal added to the cart stays
-// "on sale" for 24 hours from the moment it was added — the countdown banner
-// below shows the remaining time. When it hits zero the banner hides; no
-// price is ever changed by this feature.
-const DEAL_WINDOW_MS = 24 * 60 * 60 * 1000;
-
+/**
+ * CART DRAWER (Night Showroom, 2026-12-07; spec section 6 "Cart drawer").
+ * Right-side dark shell, the line list on a well surface, dark footer with the
+ * subtotal. Behaviour is unchanged from the 2026-11-18 drawer: same cart
+ * operations, same WhatsApp message (with the pickup / delivery choice), and
+ * the Checkout button opens the same Quick COD modal that posts the order.
+ * The Hot Deal 24-hour countdown banner was removed (spec section 9: no
+ * countdowns); CartItem.addedAt is still stored by CartContext.
+ */
 export const CartDrawer: React.FC = () => {
   const { items, updateQuantity, removeFromCart, cartSubtotal, isCartOpen, closeCart } = useCart();
   const { selectedVehicle } = useVehicle();
@@ -27,22 +27,14 @@ export const CartDrawer: React.FC = () => {
 
   const [deliveryMethod, setDeliveryMethod] = useState<"pickup" | "delivery">("pickup");
 
-  // 2026-11-17 (sumair): close the cart with the Escape key. Guard AFTER all hooks (never before).
-  useEffect(() => {
-    if (!isCartOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeCart();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isCartOpen, closeCart]);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
 
-  // Slide in/out (2026-11-18, sumair — AuxLEDs-style rebuild): the drawer stays
-  // mounted while it slides, so it animates BOTH ways. `visible` keeps it in
-  // the DOM for the 300ms close slide, then unmounts it; `slidIn` flips 30ms
-  // after mount — a real time window, so the browser paints the off-screen
-  // state first and the transform actually transitions. (A double rAF did
-  // NOT produce that paint in headless Chrome — the open slide never ran.)
+  // Slide in/out (2026-11-18): the drawer stays mounted while it slides, so it
+  // animates BOTH ways. `visible` keeps it in the DOM for the 300ms close
+  // slide, then unmounts it; `slidIn` flips 30ms after mount so the browser
+  // paints the off-screen state first and the transform actually transitions.
   const [visible, setVisible] = useState(false);
   const [slidIn, setSlidIn] = useState(false);
   useEffect(() => {
@@ -56,52 +48,30 @@ export const CartDrawer: React.FC = () => {
     return () => clearTimeout(t);
   }, [isCartOpen]);
 
-  // ── Hot Deal sale countdown (2026-11-18, sumair) ──────────────────────────
-  // Banner shows only while the cart holds at least one Hot Deals product.
-  // All hooks live here, BEFORE the `if (!visible) return null` below —
-  // never an early return before hooks (that breaks the Vercel build).
-  const [now, setNow] = useState(() => Date.now());
-  const [dealBannerDismissed, setDealBannerDismissed] = useState(false);
-
-  // Hot Deals items in the cart, each with its add time. Items saved before
-  // `addedAt` existed fall back to "just now" — the memo only recomputes
-  // when the cart itself changes, so the fallback never re-stamps on a tick.
-  const hotDealItems = useMemo(
-    () =>
-      items
-        .filter((i) => HOT_DEAL_SLUGS.includes(i.product.slug))
-        .map((i) => ({ item: i, addedAt: i.addedAt ?? Date.now() })),
-    [items]
-  );
-
-  // The deal ending soonest is the one shown; the rest get the "and N more" line.
-  const soonestDeal =
-    hotDealItems.length > 0
-      ? hotDealItems.reduce((a, b) => (a.addedAt <= b.addedAt ? a : b))
-      : null;
-  const moreDealCount = Math.max(0, hotDealItems.length - 1);
-  const dealRemainingMs = soonestDeal ? soonestDeal.addedAt + DEAL_WINDOW_MS - now : 0;
-  const showDealBanner =
-    soonestDeal !== null && dealRemainingMs > 0 && !dealBannerDismissed;
-  const dealHours = Math.max(0, Math.floor(dealRemainingMs / 3600000));
-  const dealMinutes = Math.max(0, Math.floor((dealRemainingMs % 3600000) / 60000));
-  const dealSeconds = Math.max(0, Math.floor((dealRemainingMs % 60000) / 1000));
-  const dealCountdownText = `${dealHours}h ${String(dealMinutes).padStart(2, "0")}m ${String(
-    dealSeconds
-  ).padStart(2, "0")}s remaining`;
-  const dealFraction = Math.max(0, Math.min(1, dealRemainingMs / DEAL_WINDOW_MS));
-
-  // Live tick, 1s — only while the drawer is open with a Hot Deals item.
+  // Dialog behaviour while open: page scroll locked, the rest of the page
+  // inert, focus to the close button, and back to the opener on close.
   useEffect(() => {
-    if (!isCartOpen || hotDealItems.length === 0) return;
-    const id = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(id);
-  }, [isCartOpen, hotDealItems.length]);
+    if (!isCartOpen || !visible) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const releaseScroll = lockScroll();
+    const releaseInert = inertOutside(rootRef.current);
+    closeBtnRef.current?.focus();
+    return () => {
+      releaseScroll();
+      releaseInert();
+      if (opener && opener !== document.body && document.contains(opener)) opener.focus();
+    };
+  }, [isCartOpen, visible]);
 
-  // Dismiss resets every time the drawer reopens, so the reminder comes back.
+  // Escape closes the cart (the COD modal, when it is on top, handles its own Escape).
   useEffect(() => {
-    if (isCartOpen) setDealBannerDismissed(false);
-  }, [isCartOpen]);
+    if (!isCartOpen || codOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeCart();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isCartOpen, closeCart, codOpen]);
 
   if (!visible) return null;
 
@@ -117,300 +87,196 @@ export const CartDrawer: React.FC = () => {
     window.open(url, "_blank");
   };
 
+  const lineCount = items.length;
+
   return (
-    <div
-      className={`fixed inset-0 z-50 overflow-hidden ${isCartOpen ? "" : "pointer-events-none"}`}
-    >
-      {/* Backdrop — fades in/out with the drawer slide */}
+    <div ref={rootRef} className={isCartOpen ? undefined : "pointer-events-none"}>
       <div
+        className={`ns-cartscrim ns-backdrop${slidIn ? " is-open" : ""}`}
+        aria-hidden="true"
         onClick={closeCart}
-        className={`absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 ${
-          slidIn ? "opacity-100" : "opacity-0"
-        }`}
       />
 
-      {/* Drawer — slides in from the right (AuxLEDs-style) */}
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div
-          className={`w-[calc(100vw-2.5rem)] max-w-md min-w-0 bg-white border-l border-gray-200 shadow-2xl flex flex-col justify-between transform transition-transform duration-300 ease-out ${
-            slidIn ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          {/* Header — AuxLEDs-style: plain bold "SHOPPING CART (N)" + close X */}
-          <div className="p-4 sm:p-5 border-b border-gray-200 flex items-center justify-between bg-white">
-            <h2 className="text-base sm:text-lg font-black text-carbon-900 uppercase tracking-tight">
-              Shopping Cart ({items.length})
-            </h2>
-            <button
-              type="button"
-              onClick={closeCart}
-              className="p-1.5 rounded-lg text-gray-500 hover:text-carbon-900 hover:bg-gray-100 transition-colors"
-              aria-label="Close cart"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
+      <aside
+        ref={sheetRef}
+        className={`ns-cartsheet ns-sheet${slidIn ? " is-open" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ns-cart-title"
+        onKeyDown={(e) => trapTab(e, sheetRef.current)}
+      >
+        <div className="ns-sheet__hd">
+          <h2 id="ns-cart-title">Your cart</h2>
+          <span className="ns-sheet__count">
+            {lineCount}
+            <span className="sr-only"> {lineCount === 1 ? "item" : "items"}</span>
+          </span>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            onClick={closeCart}
+            className="ns-icon-btn ns-sheet__x"
+            aria-label="Close cart"
+          >
+            <X className="ns-i" aria-hidden="true" />
+          </button>
+        </div>
 
-          {/* Items */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-surface-200">
-            {items.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-full min-h-96 text-center px-6 py-10 space-y-5">
-                {/* Thin line-art bag, AuxLEDs-style — no circle behind it */}
-                <ShoppingBag className="w-20 h-20 text-gray-300" strokeWidth={1} />
-                <div>
-                  <h3 className="text-base font-black text-carbon-900 uppercase tracking-tight">
-                    Your cart is currently empty!
-                  </h3>
-                  <p className="text-xs text-gray-500 mt-2 max-w-xs mx-auto leading-relaxed">
-                    You may check out all the available products and buy some in the shop.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={closeCart}
-                  className="px-8 py-3 rounded-xl bg-red-brand text-white font-black text-xs uppercase tracking-wider hover:bg-red-dark transition-all shadow-red-glow"
-                >
-                  Continue Shopping
-                </button>
-              </div>
-            ) : (
-              <>
-                {/* Hot Deal sale countdown — 2026-11-18 (sumair): shows only
-                    while a Hot Deals product is in the cart; the deal ends
-                    24h after it was added. Dismissible; comes back on reopen.
-                    When the countdown hits zero this banner hides itself. */}
-                {showDealBanner && soonestDeal && (
-                  <div
-                    data-testid="hot-deal-countdown"
-                    className="relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-red-50 via-white to-amber-50 border border-red-200 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setDealBannerDismissed(true)}
-                      aria-label="Dismiss Hot Deal reminder"
-                      className="absolute top-2 right-2 p-1 rounded-md text-gray-400 hover:text-red-brand hover:bg-red-100/60 transition-colors"
+        <div className="ns-sheet__body ns-cartsheet__body">
+          {items.length === 0 ? (
+            <div className="ns-empty">
+              <span className="ns-halo" aria-hidden="true">
+                <ShoppingCart className="ns-i" />
+              </span>
+              <b>Your cart is empty</b>
+              <p>Browse the shop and add the parts you need.</p>
+              <Link href="/shop?category=low-beam" className="ns-btn ns-btn--primary" onClick={closeCart}>
+                Shop LED Lights
+              </Link>
+            </div>
+          ) : (
+            <>
+              <ul className="ns-clines">
+                {items.map((item, idx) => {
+                  const itemUnitPrice = item.unitPrice ?? (item.product.salePrice || item.product.price);
+                  const price = itemUnitPrice * item.quantity;
+                  const option = [item.selectedVariant, item.beam, item.socket].filter(Boolean).join(" · ");
+                  return (
+                    <li
+                      key={`${item.product.id}-${item.selectedVariant || ""}-${idx}`}
+                      className="ns-cline ns-card"
                     >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                    <div className="flex items-start gap-2.5">
-                      <span className="shrink-0 w-9 h-9 rounded-xl bg-red-brand text-white flex items-center justify-center shadow-red-glow">
-                        <Flame className="w-5 h-5" />
+                      <span className="ns-plate ns-cline__plate">
+                        <Image src={item.product.images[0]} alt="" fill sizes="72px" />
                       </span>
-                      <div className="flex-1 min-w-0 pr-5">
-                        <div className="text-[11px] font-black uppercase tracking-wider text-red-brand">
-                          Hot Deal Ending Soon
-                        </div>
-                        <p className="text-xs font-bold text-carbon-900 truncate">
-                          {soonestDeal.item.product.name}
+
+                      <div className="ns-cline__body">
+                        <p className="ns-cline__name">{item.product.name}</p>
+                        {option && <p className="ns-cat">{option}</p>}
+                        <p className="ns-price ns-cline__price">
+                          <span className="ns-price__rs">Rs</span>
+                          <span className="ns-price__now">{formatRs(price)}</span>
                         </p>
-                        <div className="flex items-center gap-1.5 mt-1 text-xs font-black text-carbon-900 tabular-nums">
-                          <Timer className="w-3.5 h-3.5 text-red-brand shrink-0" />
-                          <span>{dealCountdownText}</span>
-                        </div>
-                        {moreDealCount > 0 && (
-                          <p className="text-[11px] text-gray-500 mt-0.5">
-                            and {moreDealCount} more Hot Deal{moreDealCount > 1 ? "s" : ""} in
-                            your cart
-                          </p>
-                        )}
-                        <div className="h-1.5 mt-2 rounded-full bg-red-100 overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-gradient-to-r from-red-500 to-amber-400 transition-[width] duration-1000 ease-linear"
-                            style={{ width: `${dealFraction * 100}%` }}
-                          />
-                        </div>
-                        <p className="text-[11px] text-gray-400 mt-1.5">
-                          Sale ends 24 hours after you added it to the cart.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                )}
 
-                <div className="space-y-3">
-                  {items.map((item, idx) => {
-                    const itemUnitPrice = item.unitPrice ?? (item.product.salePrice || item.product.price);
-                    const price = itemUnitPrice * item.quantity;
-                    return (
-                      <div
-                        key={`${item.product.id}-${item.selectedVariant || ""}-${idx}`}
-                        className="p-3 rounded-xl bg-white border border-gray-200 flex gap-3 items-start shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
-                      >
-                        {/* Thumbnail */}
-                        <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-gray-200">
-                          <Image
-                            src={item.product.images[0]}
-                            alt={item.product.name}
-                            fill
-                            className="object-cover"
-                          />
-                        </div>
-
-                        {/* Details */}
-                        <div className="flex-1 min-w-0 space-y-1">
-                          <h4 className="text-xs font-bold text-carbon-900 truncate">
-                            {item.product.name}
-                          </h4>
-                          {item.selectedVariant && (
-                            <p className="text-[11px] text-amber-vibrant font-medium">
-                              Variant: {item.selectedVariant}
-                            </p>
-                          )}
-                          {(item.beam || item.socket) && (
-                            <p className="text-[11px] text-gray-500 font-medium">
-                              {[item.beam, item.socket].filter(Boolean).join(" · ")}
-                            </p>
-                          )}
-                          <div className="text-xs font-black text-red-brand">
-                            {BUSINESS_CONFIG.currency.symbol} {price.toLocaleString()}
-                          </div>
-
-                          {/* Stepper & Delete */}
-                          <div className="flex items-center justify-between pt-1">
-                            <div className="flex items-center rounded-lg bg-gray-100 border border-gray-200 p-0.5">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  updateQuantity(
-                                    item.product.id,
-                                    item.quantity - 1,
-                                    item.selectedVariant,
-                                    item.beam,
-                                    item.socket
-                                  )
-                                }
-                                className="w-6 h-6 flex items-center justify-center text-gray-600 hover:text-red-brand rounded transition-colors"
-                              >
-                                <Minus className="w-3 h-3" />
-                              </button>
-                              <span className="w-7 text-center text-xs font-bold text-carbon-900">
-                                {item.quantity}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  updateQuantity(
-                                    item.product.id,
-                                    item.quantity + 1,
-                                    item.selectedVariant,
-                                    item.beam,
-                                    item.socket
-                                  )
-                                }
-                                className="w-6 h-6 flex items-center justify-center text-gray-600 hover:text-red-brand rounded transition-colors"
-                              >
-                                <Plus className="w-3 h-3" />
-                              </button>
-                            </div>
-
+                        <div className="ns-cline__row">
+                          <div className="ns-stepper ns-stepper--sm ns-stepper--tap" role="group" aria-label="Quantity">
                             <button
                               type="button"
+                              aria-label={`One less: ${item.product.name}`}
                               onClick={() =>
-                                removeFromCart(item.product.id, item.selectedVariant, item.beam, item.socket)
+                                updateQuantity(
+                                  item.product.id,
+                                  item.quantity - 1,
+                                  item.selectedVariant,
+                                  item.beam,
+                                  item.socket
+                                )
                               }
-                              className="text-gray-400 hover:text-red-brand p-1 transition-colors"
-                              title="Remove item"
                             >
-                              <Trash2 className="w-4 h-4" />
+                              <Minus className="ns-i" aria-hidden="true" />
+                            </button>
+                            <output aria-live="polite">{item.quantity}</output>
+                            <button
+                              type="button"
+                              aria-label={`One more: ${item.product.name}`}
+                              onClick={() =>
+                                updateQuantity(
+                                  item.product.id,
+                                  item.quantity + 1,
+                                  item.selectedVariant,
+                                  item.beam,
+                                  item.socket
+                                )
+                              }
+                            >
+                              <Plus className="ns-i" aria-hidden="true" />
                             </button>
                           </div>
+
+                          <button
+                            type="button"
+                            className="ns-textlink"
+                            onClick={() =>
+                              removeFromCart(item.product.id, item.selectedVariant, item.beam, item.socket)
+                            }
+                            aria-label={`Remove ${item.product.name}`}
+                          >
+                            Remove
+                          </button>
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
+                    </li>
+                  );
+                })}
+              </ul>
 
-                {/* Delivery Choice & Vehicle Attachment */}
-                <div className="pt-3 border-t border-gray-200 space-y-2.5">
-                  <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">
-                    Fulfillment Preference:
-                  </div>
+              {/* Pickup / delivery choice: it goes into the WhatsApp order message */}
+              <fieldset className="ns-cartsheet__pref">
+                <legend className="ns-label">How do you want it?</legend>
+                <label className={`ns-radio${deliveryMethod === "pickup" ? " is-on" : ""}`}>
+                  <input
+                    type="radio"
+                    name="ns-cart-fulfil"
+                    checked={deliveryMethod === "pickup"}
+                    onChange={() => setDeliveryMethod("pickup")}
+                  />
+                  <Store className="ns-i" aria-hidden="true" />
+                  <span>Saddar Showroom (Free Fitting)</span>
+                </label>
+                <label className={`ns-radio${deliveryMethod === "delivery" ? " is-on" : ""}`}>
+                  <input
+                    type="radio"
+                    name="ns-cart-fulfil"
+                    checked={deliveryMethod === "delivery"}
+                    onChange={() => setDeliveryMethod("delivery")}
+                  />
+                  <Truck className="ns-i" aria-hidden="true" />
+                  <span>Nationwide COD Delivery</span>
+                </label>
+              </fieldset>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    <button
-                      type="button"
-                      onClick={() => setDeliveryMethod("pickup")}
-                      className={`p-2 rounded-xl border text-center transition-all font-semibold ${
-                        deliveryMethod === "pickup"
-                          ? "bg-red-light border-red-brand text-red-brand"
-                          : "bg-white border-gray-200 text-gray-500 hover:border-gray-300"
-                      }`}
-                    >
-                      🏬 Saddar Showroom (Free Fitting)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDeliveryMethod("delivery")}
-                      className={`p-2 rounded-xl border text-center transition-all font-semibold ${
-                        deliveryMethod === "delivery"
-                          ? "bg-red-light border-red-brand text-red-brand"
-                          : "bg-white border-gray-200 text-gray-500 hover:border-gray-300"
-                      }`}
-                    >
-                      🚚 Nationwide COD Delivery
-                    </button>
-                  </div>
+              {selectedVehicle && (
+                <p className="ns-cartsheet__car">
+                  <Car className="ns-i" aria-hidden="true" />
+                  <span>
+                    {selectedVehicle.make} {selectedVehicle.model} {selectedVehicle.year || ""}
+                  </span>
+                  <span className="ns-tag">Attached</span>
+                </p>
+              )}
+            </>
+          )}
+        </div>
 
-                  {selectedVehicle && (
-                    <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-700 font-medium flex items-center justify-between">
-                      <span className="truncate">🚗 {selectedVehicle.make} {selectedVehicle.model} {selectedVehicle.year || ""}</span>
-                      <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Attached</span>
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
-          </div>
+        {items.length > 0 && (
+          <div className="ns-sheet__ft">
+            <div className="ns-sheet__sum">
+              <span>Subtotal</span>
+              <span className="ns-total">Rs {formatRs(cartSubtotal)}</span>
+            </div>
+            <p className="ns-cod">Cash on Delivery all over Pakistan</p>
 
-          {/* Footer — 1-Click WhatsApp Instant Order */}
-          {items.length > 0 && (
-            <div className="p-4 sm:p-5 border-t border-gray-200 bg-white space-y-3">
-              {/* Total Summary */}
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block">Estimated Total:</span>
-                  <span className="text-[11px] text-emerald-600 font-semibold">✓ Free Showroom Fitting</span>
-                </div>
-                <span className="text-2xl font-black text-red-brand">
-                  {BUSINESS_CONFIG.currency.symbol} {cartSubtotal.toLocaleString()}
-                </span>
-              </div>
-
-              {/* Option 1: Fast Cash on Delivery (Zero WhatsApp Redirect) */}
+            <div className="ns-sheet__acts">
+              {/* Checkout opens the same Quick COD modal as before (it posts the order) */}
               <button
                 type="button"
                 onClick={() => setCodOpen(true)}
-                className="w-full py-3.5 px-4 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-red-glow transition-all hover:scale-[1.01]"
+                className="ns-btn ns-btn--primary ns-btn--tail ns-btn--block ns-btn--lg"
               >
-                <Truck className="w-5 h-5 shrink-0" />
-                <span>CASH ON DELIVERY (FAST ORDER)</span>
+                Checkout
+                <ArrowRight className="ns-i" aria-hidden="true" />
               </button>
-
-              {/* Option 2: Order on WhatsApp (Direct Chat) */}
-              <button
-                type="button"
-                onClick={handleWhatsAppCheckout}
-                className="w-full py-3 px-4 rounded-xl bg-whatsapp/10 border border-whatsapp/30 hover:bg-whatsapp/20 text-emerald-600 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 shrink-0" aria-hidden="true"><path d={WHATSAPP_PATH} /></svg>
-                <span>Or Order via WhatsApp Chat</span>
+              <button type="button" onClick={handleWhatsAppCheckout} className="ns-btn ns-btn--wa ns-btn--block">
+                <WhatsAppIcon className="ns-i ns-i--f" />
+                Order on WhatsApp
               </button>
-
-              <div className="text-center text-[11px] text-gray-400">
-                ⚡ Instant Dispatch • Pay Cash on Delivery • 1-Year Warranty
-              </div>
-
-              <button
-                type="button"
-                onClick={closeCart}
-                className="w-full py-1 text-center text-xs font-bold text-gray-400 hover:text-gray-700 uppercase tracking-wider transition-colors"
-              >
-                Continue Shopping
+              <button type="button" onClick={closeCart} className="ns-more ns-sheet__cont">
+                Continue shopping
               </button>
             </div>
-          )}
-        </div>
-      </div>
+          </div>
+        )}
+      </aside>
 
       {/* Quick COD Modal for Cart items */}
       <QuickCodModal
