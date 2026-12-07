@@ -10,10 +10,14 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 /**
  * CUSTOM POSHISH band (Night Showroom feature band, 2026-12-07). The tier
  * count and the "from" price are read from the live seat-covers collection,
- * never typed in. No warranty wording here (design-system section 9).
+ * never typed in. The warranty line shows only when every tier carries the
+ * same warranty in the product data (owner approved the 5-year poshish
+ * warranty, 2026-12-07).
  */
 const POSHISH = collectionProducts("seat-covers");
 const TIERS = POSHISH.length;
+const WARRANTY =
+  TIERS && POSHISH.every((p) => p.warranty && p.warranty === POSHISH[0].warranty) ? POSHISH[0].warranty : null;
 const FROM = TIERS ? Math.min(...POSHISH.map((p) => p.salePrice || p.price)) : 0;
 
 export const PoshishBand: React.FC = () => {
@@ -56,7 +60,7 @@ export const PoshishBand: React.FC = () => {
           <i className="ns-drl" aria-hidden="true" />
           <p className="ns-posh__text">
             Custom poshish from our own workshop: hand-stitched and custom-fitted for any car. Choose from {tiers},
-            starting from {from}.
+            starting from {from}.{WARRANTY ? ` Every tier carries a ${WARRANTY.toLowerCase()}.` : ""}
           </p>
           <ul className="ns-specs">
             <li>

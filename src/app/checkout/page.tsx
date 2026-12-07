@@ -264,10 +264,13 @@ export default function CheckoutPage() {
                   <dt>Subtotal ({lineCount} {lineCount === 1 ? "item" : "items"})</dt>
                   <dd>Rs {formatRs(cartSubtotal)}</dd>
                 </div>
-                <div>
-                  <dt>Fitting at Saddar Showroom</dt>
-                  <dd>Free</dd>
-                </div>
+                {/* Free fitting is only for showroom pickup (owner, 2026-12-07) */}
+                {deliveryMethod === "pickup" && (
+                  <div>
+                    <dt>Fitting at Saddar Showroom</dt>
+                    <dd>Free</dd>
+                  </div>
+                )}
                 <div className="ns-co__grand">
                   <dt>Total payable</dt>
                   <dd>Rs {formatRs(cartSubtotal)}</dd>

@@ -127,12 +127,7 @@ export const Footer: React.FC = () => {
           parking lights, cabin and ambient lights, floor mats, car top covers, door visors, sunshades and car
           perfumes. LED lights carry a 1-Year Replacement Warranty, are Canbus error-free and plug &amp; play, and
           are fitted free with beam calibration at our {address.area} workshop. Order online with Cash on Delivery
-          all over {address.country}, or pay by Meezan Bank or JazzCash. Order online nationwide with Cash on
-          Delivery through our digital storefront{" "}
-          <a href="https://carinterior.pk" target="_blank" rel="noopener" className="underline font-semibold">
-            CarInterior.pk
-          </a>
-          .
+          all over {address.country}, or pay by Meezan Bank or JazzCash.
         </p>
         <div className="ns-ftr__copy">
           <span>

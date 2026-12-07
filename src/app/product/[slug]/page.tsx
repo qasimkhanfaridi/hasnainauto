@@ -41,7 +41,8 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 const fmt = (n: number) => n.toLocaleString("en-PK");
 
 // The 14-point warranty policy (sumair's decision, 2026-11-20). Not shown on
-// poshish products: the design system allows no warranty wording there.
+// poshish products: these points are about sealed LED packaging. Poshish shows
+// its own 5-year warranty in the assurance list instead.
 const WARRANTY_POINTS = [
   "All products are in original packaging and the warranty seal is intact.",
   "No alteration or work has been performed on the product for the purpose of fitment.",
@@ -812,8 +813,15 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   </a>
                 </div>
 
-                {/* Assurance: the approved LED facts; poshish gets no warranty line */}
+                {/* Assurance: the approved LED facts; poshish shows its own warranty
+                    from the product data (owner approved the 5-year poshish warranty, 2026-12-07) */}
                 <ul className="ns-assure">
+                  {isPoshish && product.warranty && (
+                    <li>
+                      <ShieldCheck className="ns-i" aria-hidden="true" />
+                      {product.warranty}
+                    </li>
+                  )}
                   {isLed ? (
                     <>
                       {product.warranty && (

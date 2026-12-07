@@ -18,7 +18,7 @@ Adopted 2026-12-06. The source of truth for the look is **`src/app/showroom.css`
 ## Where the build differs from the spec
 
 - **Scroll reveals stay.** The spec says not to hide content behind scroll-triggered reveals (that rule was for the static mockup). The site keeps its small reveal system (`src/components/ScrollReveal.tsx`, `data-reveal`): content is server-rendered visible, anything on screen is never hidden, and it is off for reduced motion.
-- **Ratings.** The spec says no stars. The site shows a small monochrome rating row only on products whose data has reviews (`reviewCount > 0`); it never invents one.
+- **Ratings.** The spec says no stars. The site shows a small monochrome rating row only on products whose data has reviews (`reviewCount > 0`); it never invents one. The owner confirmed on 2026-12-07 that the review counts in the product data are real (they can be cross-checked against the shop's Google Maps reviews).
 - **Header search** is a button that opens the search modal, styled as the search field.
 - **Carousels** (hero, hot deals) stack their slides in one grid cell and cross-fade (`.ns-hero__slide`, `.ns-deal__slide`).
 - **Extra shared pieces** for the inner pages are at the bottom of `showroom.css`: `.ns-pagehd`, `.ns-crumbs`, `.ns-h1`, `.ns-panel`, `.ns-card`, `.ns-input` / `.ns-textarea`, `.ns-opt`, `.ns-fchip`, `.ns-stepper`, `.ns-table`, `.ns-assure`, `.ns-buybar`, `.ns-steps`, `.ns-radio`, `.ns-empty`, `.ns-sheet`, `.ns-modal`, `.ns-grid`, `.ns-pcard--compact`.
@@ -344,7 +344,7 @@ Focus style everywhere: `outline:2px solid #fff;outline-offset:2px;box-shadow:0 
 - **Title block**: `.cat` label, H1 product title, price block at 40px with the discount badge beside it when an old price exists, `.cod` line.
 - **Options**: label in small-label style; socket / variant chips (well variant, 44px); quantity stepper `44px - 48px - 44px`, radius 8, `1px var(--line)`.
 - **Buy buttons**: "Order now" `.btn--primary.btn--tail` full width 52px; "Add to cart" `.btn--ink` and "Order on WhatsApp" `.btn--wa` side by side under it. Phones also get a sticky buy bar above the bottom nav: carbon-950, top hairline, 60px, price (white 24px) left, Order (primary small) and WhatsApp square right; it appears once the main buttons scroll out of view.
-- **Assurance list** (LED products only for the first two): three rows with 20px `var(--price)` icons, Barlow 500 14px: 1-Year Replacement Warranty on LED lights · Canbus error-free, plug & play · Free fitting and beam calibration at the Saddar workshop. Poshish products show no warranty line.
+- **Assurance list** (LED products only for the first two): three rows with 20px `var(--price)` icons, Barlow 500 14px: 1-Year Replacement Warranty on LED lights · Canbus error-free, plug & play · Free fitting and beam calibration at the Saddar workshop. Poshish products show their own `warranty` value instead (owner approved 2026-12-07).
 - **Fitment box**: a dark console panel (4.11) set inside the well: round beam icon, "FITS YOUR CAR?" (H3 panel), the saved vehicle and its socket in chrome-200, a `.btn--chrome` "Change vehicle", socket chips (dark variant).
 - **Description**: H3 group heading "DESCRIPTION" with the hairline rule; Barlow 400 15/16px in `var(--ink2)`, max-width 68ch, lists with red slash bullets.
 - **Specs table**: card (radius 14, `1px var(--line)`), rows min-height 44px with `border-top:1px solid var(--line)`; left cell 40%, small-label style in `var(--ink3)`; right cell Barlow 500 15px in `var(--ink)`. No zebra stripes.
@@ -437,6 +437,6 @@ Contrast pairs checked (WCAG 2.1 ratio):
 - Do not use white text on WhatsApp green, or `#E10600` text on black.
 - Do not animate shadows, filters, width/height or background-position; no `backdrop-filter` or blur.
 - Do not add amber/gold, gradients on wells, or more glows: LED light appears once per section (the DRL bar) plus the hero flares.
-- Do not add stars, review counts, countdowns, "limited time", stock warnings, customer numbers or any claim beyond the approved trust facts. No warranty wording on poshish.
+- Do not add stars, review counts, countdowns, "limited time", stock warnings, customer numbers or any claim beyond the approved trust facts. Poshish may show its warranty only as written in the product data (`warranty`, currently "5-Year Warranty on Stitching & Fitting"; owner approved 2026-12-07).
 - Do not show a discount badge or struck price unless the product has a real old price.
 - Do not hide content behind scroll-triggered reveals.
