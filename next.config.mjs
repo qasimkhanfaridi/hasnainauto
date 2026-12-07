@@ -15,6 +15,10 @@ const nextConfig = {
   images: {
     // GitHub Pages has no image optimizer, so serve images as-is there.
     unoptimized: isStaticExport,
+    // Pre-resized WebP copies instead of Vercel's optimizer, whose Hobby quota returns
+    // 402 for new sizes and breaks images (see src/image-loader.ts).
+    loader: 'custom',
+    loaderFile: './src/image-loader.ts',
     remotePatterns: [
       {
         protocol: 'https',
