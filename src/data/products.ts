@@ -110,12 +110,16 @@ export const SEAT_COVER_QUALITIES: SeatCoverQuality[] = [
   { id: "NS3", label: "NS3", description: "Nappa Style 3 Premium", productSlug: "poshish-nappa-style-3-ns3", hatchbackPrice: 16500, sedanPrice: 25000 },
 ];
 
-export type PoshishCarSize = "hatchback" | "sedan";
+// "suv" has no shop price: SUV and 4x4 sets are quoted on WhatsApp (owner decision 2026-12-08).
+export type PoshishCarSize = "hatchback" | "sedan" | "suv";
+/** The sizes that have a price. poshishPrice only takes these, so "suv" can never get a made-up number. */
+export type PoshishPricedSize = Exclude<PoshishCarSize, "suv">;
 export const POSHISH_CAR_SIZES: { id: PoshishCarSize; label: string; examples: string }[] = [
   { id: "hatchback", label: "Hatchback", examples: "Alto, Cultus, WagonR, Swift, Vitz" },
   { id: "sedan", label: "Sedan", examples: "Corolla, Civic, City, Yaris" },
+  { id: "suv", label: "SUV / 4x4", examples: "Fortuner, Hilux, Prado, Sportage, Tucson, H6" },
 ];
-export const poshishPrice = (q: SeatCoverQuality, size: PoshishCarSize) =>
+export const poshishPrice = (q: SeatCoverQuality, size: PoshishPricedSize) =>
   size === "hatchback" ? q.hatchbackPrice : q.sedanPrice;
 export const poshishGradeFor = (productSlug: string) => SEAT_COVER_QUALITIES.find((q) => q.productSlug === productSlug);
 /** Hatchbacks in the vehicle list (src/data/vehicles.ts model names). Every other saved car starts on Sedan. */
@@ -123,8 +127,19 @@ export const POSHISH_HATCHBACK_MODELS = [
   "Alto", "New Alto 660cc", "Cultus", "New Cultus", "Old Cultus", "Swift", "Wagon R", "Mehran", "Khyber",
   "Vitz", "Passo", "Aqua", "Picanto",
 ];
-export const poshishSizeForModel = (model?: string): PoshishCarSize =>
-  model && POSHISH_HATCHBACK_MODELS.some((m) => m.toLowerCase() === model.trim().toLowerCase()) ? "hatchback" : "sedan";
+/** SUVs, 4x4s and pickups in the vehicle list (src/data/vehicles.ts model names). These start on SUV / 4x4. */
+export const POSHISH_SUV_MODELS = [
+  "Fortuner", "Hilux", "Hilux Revo", "Hilux Vigo", "Prado", "Land Cruiser V8", "BR-V", "Vezel / HR-V",
+  "Sportage", "Stonic", "Sorento", "Tucson", "Santa Fe", "Oshan X7", "H6", "Jolion", "T9", "S07", "HS",
+  "ZS / ZS EV", "X70",
+];
+export const poshishSizeForModel = (model?: string): PoshishCarSize => {
+  const m = model?.trim().toLowerCase();
+  if (!m) return "sedan";
+  if (POSHISH_HATCHBACK_MODELS.some((x) => x.toLowerCase() === m)) return "hatchback";
+  if (POSHISH_SUV_MODELS.some((x) => x.toLowerCase() === m)) return "suv";
+  return "sedan";
+};
 
 export interface CoverColor {
   color: string;

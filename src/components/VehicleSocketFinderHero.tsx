@@ -14,11 +14,12 @@ export interface VehicleSpec {
   years: string;
   headlight: string;
   fog: string;
-  reason: string;
 }
 
 /* Fitment data only — the old recommended-product fields were removed
-   2026-11-16 when all products were taken off the site.
+   2026-11-16 when all products were taken off the site. The per-car
+   "reason" marketing lines were removed 2026-12-08: they were claims beyond
+   the approved trust facts (design-system.md section 9).
    The repo src/data/vehicles.ts only carries Make / Model / Year lists,
    so the socket/fitment data stays here as before. */
 export const FITMENT_DATABASE: VehicleSpec[] = [
@@ -28,40 +29,35 @@ export const FITMENT_DATABASE: VehicleSpec[] = [
     model: "Alto (660cc)",
     years: "2019 – Present",
     headlight: "H4 (Dual Beam)",
-    fog: "N/A (Standard Bumper)",
-    reason: "Gives a razor-sharp projector beam cutoff without opening the headlight seal. 0% glare to oncoming traffic!"
+    fog: "N/A (Standard Bumper)"
   },
   {
     make: "Suzuki",
     model: "Cultus (New Shape)",
     years: "2017 – Present",
     headlight: "H4 (Dual Beam)",
-    fog: "H11 / H8",
-    reason: "Heavy-duty 6 copper liquid pipes with 12,000 RPM turbo fan for maximum highway penetration."
+    fog: "H11 / H8"
   },
   {
     make: "Suzuki",
     model: "Wagon R (PKDM)",
     years: "2014 – Present",
     headlight: "H4 (Dual Beam)",
-    fog: "H11",
-    reason: "German thermal dissipation with external Canbus driver and pure 6500K diamond white light."
+    fog: "H11"
   },
   {
     make: "Suzuki",
     model: "Swift (Old Shape)",
     years: "2010 – 2021",
     headlight: "H4 (Dual Beam)",
-    fog: "H11",
-    reason: "Instant optical upgrade. Replaces dim stock reflectors with luxury laser-focused projector light."
+    fog: "H11"
   },
   {
     make: "Suzuki",
     model: "Mehran / Bolan / Ravi",
     years: "All Years",
     headlight: "H4 (Dual Beam)",
-    fog: "N/A",
-    reason: "High efficiency, low electrical load, highly reliable for daily commute."
+    fog: "N/A"
   },
 
   // Toyota
@@ -70,32 +66,28 @@ export const FITMENT_DATABASE: VehicleSpec[] = [
     model: "Corolla GLi / XLi / Altis 1.6",
     years: "2014 – 2020",
     headlight: "Low: 9006 / H11 · High: 9005 (HB3)",
-    fog: "H11",
-    reason: "8 vacuum copper liquid tubes. Engineered for Motorway & GT Road long-distance night travel."
+    fog: "H11"
   },
   {
     make: "Toyota",
     model: "Corolla Grande",
     years: "2014 – 2020",
     headlight: "High Beam: 9005 (HB3)",
-    fog: "H11",
-    reason: "Instant instant-flash response on high-beam pass button with 35,000 LM golden-grade diodes."
+    fog: "H11"
   },
   {
     make: "Toyota",
     model: "Yaris (Base / ATIV)",
     years: "2020 – Present",
     headlight: "H4 (Dual Beam)",
-    fog: "H11",
-    reason: "Optimal 6000K color temperature matches modern vehicle electronics with full Canbus safety."
+    fog: "H11"
   },
   {
     make: "Toyota",
     model: "Hilux Revo / Fortuner",
     years: "2016 – Present",
     headlight: "Low: H11 · High: 9005 (HB3)",
-    fog: "H11",
-    reason: "Executive Zinc-Alloy build with external ATD driver and heat-resistant braided wire harness."
+    fog: "H11"
   },
 
   // Honda
@@ -104,32 +96,28 @@ export const FITMENT_DATABASE: VehicleSpec[] = [
     model: "Civic X (10th Gen Oriel)",
     years: "2016 – 2021",
     headlight: "Low: H11 · High: 9005 (HB3)",
-    fog: "H11",
-    reason: "Unrivalled light throw with zero dashboard bulb warnings or radio interference."
+    fog: "H11"
   },
   {
     make: "Honda",
     model: "Civic Rebirth (9th Gen)",
     years: "2012 – 2016",
     headlight: "Low: 9006 · High: 9005",
-    fog: "H11",
-    reason: "Immediate night vision upgrade with 12,000 RPM turbo cooling."
+    fog: "H11"
   },
   {
     make: "Honda",
     model: "City (i-DSI / i-VTEC 2009–2021)",
     years: "2009 – 2021",
     headlight: "H4 (Dual Beam)",
-    fog: "H11",
-    reason: "Perfect horizontal beam cutoff. Replaces old City halogen light with luxury projector output."
+    fog: "H11"
   },
   {
     make: "Honda",
     model: "City (New Shape 6th Gen)",
     years: "2021 – Present",
     headlight: "H4 (Dual Beam)",
-    fog: "H11",
-    reason: "Preserves warranty with 100% plug & play fitment. No wire splicing required."
+    fog: "H11"
   },
 
   // Kia & Hyundai
@@ -138,16 +126,14 @@ export const FITMENT_DATABASE: VehicleSpec[] = [
     model: "Kia Sportage Alpha",
     years: "2019 – Present",
     headlight: "Low/High: 9005 (HB3)",
-    fog: "H11",
-    reason: "Replaces yellow halogen projection with blazing 35,000 LM pure diamond white light."
+    fog: "H11"
   },
   {
     make: "Kia & Hyundai",
     model: "Hyundai Tucson GL",
     years: "2020 – Present",
     headlight: "Low/High: 9005 (HB3)",
-    fog: "N/A",
-    reason: "Ultra long throw beam designed for crossover SUV ride height."
+    fog: "N/A"
   }
 ];
 
@@ -362,7 +348,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
                   <ul className="ns-finder__notes">
                     <li>
                       <ShieldCheck className="ns-i" aria-hidden="true" />
-                      <span>{match.reason}</span>
+                      <span>Headlight and fog sockets for this model. We confirm the fit on WhatsApp before dispatch.</span>
                     </li>
                     <li>
                       <Wrench className="ns-i" aria-hidden="true" />

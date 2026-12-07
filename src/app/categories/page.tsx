@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { CategoryShowcase } from "@/components/CategoryShowcase";
-import { ACTIVE_CATEGORIES_DATA } from "@/data/products";
+import { ACTIVE_CATEGORIES_DATA, collectionProducts } from "@/data/products";
 import { NAV_CATEGORIES } from "@/config/navigation";
 import { ChevronRight } from "lucide-react";
 
@@ -24,6 +24,19 @@ const COLLECTION_SCHEMA = {
   "isPartOf": { "@id": `${BUSINESS_CONFIG.meta.siteUrl}/#website` },
   "about": { "@id": `${BUSINESS_CONFIG.meta.siteUrl}/#entity` },
 };
+
+/**
+ * "All product lines" (2026-12-08): a department (CATEGORIES_DATA) is not a
+ * /shop filter, only a collection is (?category=led-lights opened the
+ * unfiltered shop). So each department gets the live collections from
+ * src/config/navigation.ts that hold its products, and every link goes to one
+ * of them. A department with no live products (or none in a collection) is
+ * left out, so it is never shown or counted.
+ */
+const DEPARTMENTS = ACTIVE_CATEGORIES_DATA.map((dept) => ({
+  ...dept,
+  collections: NAV_CATEGORIES.filter((c) => collectionProducts(c.id).some((p) => p.category === dept.id)),
+})).filter((dept) => dept.collections.length > 0);
 
 export default function CategoriesPage() {
   return (
@@ -55,14 +68,14 @@ export default function CategoriesPage() {
       <CategoryShowcase />
 
       {/* All product lines */}
-      {ACTIVE_CATEGORIES_DATA.length > 0 && (
+      {DEPARTMENTS.length > 0 && (
         <section className="ns-well" aria-labelledby="linesTitle">
           <div className="ns-wrap">
             <header className="ns-sec-hd">
               <div>
                 <p className="ns-eyebrow">
                   <i className="ns-slashes" aria-hidden="true" />
-                  {ACTIVE_CATEGORIES_DATA.length} departments
+                  {DEPARTMENTS.length} {DEPARTMENTS.length === 1 ? "department" : "departments"}
                 </p>
                 <h2 className="ns-h2" id="linesTitle">
                   All product <em>lines</em>
@@ -71,21 +84,40 @@ export default function CategoriesPage() {
               </div>
             </header>
             <ul className="ns-lines">
-              {ACTIVE_CATEGORIES_DATA.map((cat) => (
-                <li key={cat.id} className="ns-card">
-                  <Link href={`/shop?category=${cat.slug}`} className="ns-lines__hd">
-                    <span>{cat.name}</span>
-                    <ChevronRight className="ns-i" aria-hidden="true" />
-                  </Link>
-                  <div className="ns-lines__subs">
-                    {cat.subcategories.map((sub, idx) => (
-                      <Link key={idx} href={`/shop?category=${cat.slug}`}>
-                        <span className="ns-fchip">{sub}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </li>
-              ))}
+              {DEPARTMENTS.map((dept) => {
+                // One collection (Custom Poshish, Floor & TP Mats): the name and
+                // its descriptive chips all open that collection. Several (LED
+                // lights, exterior): no single filter fits the name, so it is a
+                // plain heading and the chips are the collections themselves.
+                const only = dept.collections.length === 1 ? dept.collections[0] : null;
+                return (
+                  <li key={dept.id} className="ns-card">
+                    <h3>
+                      {only ? (
+                        <Link href={only.href} className="ns-lines__hd">
+                          <span>{dept.name}</span>
+                          <ChevronRight className="ns-i" aria-hidden="true" />
+                        </Link>
+                      ) : (
+                        <span className="ns-lines__hd">{dept.name}</span>
+                      )}
+                    </h3>
+                    <div className="ns-lines__subs">
+                      {only
+                        ? dept.subcategories.map((sub) => (
+                            <Link key={sub} href={only.href}>
+                              <span className="ns-fchip">{sub}</span>
+                            </Link>
+                          ))
+                        : dept.collections.map((c) => (
+                            <Link key={c.id} href={c.href}>
+                              <span className="ns-fchip">{c.name}</span>
+                            </Link>
+                          ))}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>

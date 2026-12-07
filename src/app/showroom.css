@@ -768,6 +768,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="button"]:focus
 .ns-shopbar .ns-select{width:auto;max-width:220px;height:44px;font-size:15px}
 .ns-shopbar__sentinel{height:1px;margin-bottom:-1px}
 @media (min-width:768px){.ns-shopbar{margin-inline:-20px;padding-inline:20px}}
+/* Below 1024 the category rail (46px chips + 1px border = 47px, z-index 39) is also stuck at 56px:
+   sit under it while it shows (56+47), back to 56 once Header sets html.ns-rail-hidden. No transition
+   (motion is transform/opacity only). The sentinel moves up the same 47px so is-stuck (the shop page
+   observes the 56px line) turns on exactly when the bar sticks. */
+@media (max-width:1023.98px){
+  .ns-shopbar{top:103px}
+  html.ns-rail-hidden .ns-shopbar{top:56px}
+  html:not(.ns-rail-hidden) .ns-shopbar__sentinel{position:relative;top:-47px}
+}
 @media (min-width:1024px){.ns-shopbar{top:116px;margin-inline:-24px;padding-inline:24px}}
 /* active filter chips + Clear all */
 .ns-fchips{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-bottom:6px}

@@ -68,6 +68,12 @@ const HOT_DEALS: Product[] = HOT_DEAL_SLUGS.map((slug) => PRODUCTS_DATA.find((p)
 
 const formatNumber = (value: number) => value.toLocaleString("en-PK");
 
+/* A deal whose Socket spec lists more than one socket (KTM Ai: "H4 / H11 / 9005 / 9006")
+   must not be ordered from here: the cart and the COD order would carry no socket. Its
+   button opens the product page, where the customer picks one. */
+const needsSocketChoice = (deal: Product) =>
+  (deal.specifications?.Socket || "").split("/").filter((s) => s.trim()).length > 1;
+
 /** true when the visitor asked for reduced motion (carousels then never auto-advance). */
 function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(true);
@@ -195,16 +201,30 @@ function HotDeals() {
                 </p>
                 <p className="ns-cod">COD Free Delivery</p>
                 <div className="ns-actions">
-                  <button
-                    className="ns-btn ns-btn--primary ns-btn--sm"
-                    type="button"
-                    onClick={() => order(deal)}
-                    tabIndex={on ? undefined : -1}
-                    aria-label={`Order ${deal.name}`}
-                  >
-                    <ShoppingCart className="ns-i" aria-hidden="true" />
-                    Order now
-                  </button>
+                  {needsSocketChoice(deal) ? (
+                    <Link
+                      className="ns-btn ns-btn--primary ns-btn--sm"
+                      href={`/product/${deal.slug}/`}
+                      tabIndex={on ? undefined : -1}
+                      aria-label={`Choose socket for ${deal.name}`}
+                    >
+                      {/* No icon on purpose: with one, "Choose socket" is wider than this
+                          button at 360px and 1024px and .ns-btn clips it (same as "Choose size"
+                          in ProductCard). */}
+                      Choose socket
+                    </Link>
+                  ) : (
+                    <button
+                      className="ns-btn ns-btn--primary ns-btn--sm"
+                      type="button"
+                      onClick={() => order(deal)}
+                      tabIndex={on ? undefined : -1}
+                      aria-label={`Order ${deal.name}`}
+                    >
+                      <ShoppingCart className="ns-i" aria-hidden="true" />
+                      Order now
+                    </button>
+                  )}
                   <a
                     className="ns-btn ns-btn--wa ns-btn--sm ns-btn--sq"
                     href={createSingleProductWhatsAppUrl(deal, 1, deal.variants?.[0]?.options?.[0], selectedVehicle)}

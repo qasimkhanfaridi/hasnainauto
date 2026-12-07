@@ -9,6 +9,7 @@ import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons";
+import { inertOutside, lockScroll, trapTab } from "@/utils/dialog";
 
 interface ProductQuickViewModalProps {
   product: Product | null;
@@ -35,22 +36,34 @@ const QuickView: React.FC<{ product: Product; onClose: () => void }> = ({ produc
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [selectedVariant, setSelectedVariant] = useState<string>(product.variants?.[0]?.options?.[0] || "");
   const closeRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  // Parents pass onClose as a new inline arrow on every render; reading it from
+  // a ref keeps the effect below to one run per open (no refocus on re-render).
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
+  // Dialog behaviour: scroll lock (all widths), rest of the page inert, focus
+  // to the close button, Escape closes, focus back to the opener on close.
   useEffect(() => {
-    const prev = document.activeElement as HTMLElement | null;
+    const opener = document.activeElement as HTMLElement | null;
+    const releaseScroll = lockScroll();
+    const releaseInert = inertOutside(rootRef.current);
     closeRef.current?.focus();
-    const root = document.documentElement;
-    root.classList.add("ns-lock");
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onCloseRef.current();
+      }
     };
-    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      root.classList.remove("ns-lock");
-      prev?.focus?.();
+      document.removeEventListener("keydown", handleKeyDown);
+      releaseScroll();
+      releaseInert();
+      if (opener && opener !== document.body && document.contains(opener)) opener.focus();
     };
-  }, [onClose]);
+  }, []);
 
   const currentPrice = product.salePrice || product.price;
   const oldPrice = product.originalPrice && product.originalPrice > currentPrice ? product.originalPrice : 0;
@@ -71,9 +84,16 @@ const QuickView: React.FC<{ product: Product; onClose: () => void }> = ({ produc
   const catLabel = product.subcategory || product.category.replace(/-/g, " ");
 
   return (
-    <div className="ns-mwrap">
+    <div ref={rootRef} className="ns-mwrap">
       <div className="ns-backdrop" onClick={onClose} aria-hidden="true" />
-      <div className="ns-modal max-w-4xl" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+      <div
+        ref={dialogRef}
+        className="ns-modal max-w-4xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="qv-title"
+        onKeyDown={(e) => trapTab(e, dialogRef.current)}
+      >
         <div className="ns-sheet__hd">
           <span>Quick view</span>
           <button ref={closeRef} type="button" className="ns-icon-btn" onClick={onClose} aria-label="Close quick view">

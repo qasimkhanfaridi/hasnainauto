@@ -125,6 +125,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Mirror the rail state on <html> so sticky bars below it (the shop filter/sort
+  // bar) can sit under the rail while it shows and move up to 56px once it hides.
+  // The class marks "hidden" so the server HTML (rail visible) needs no JS.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("ns-rail-hidden", railHidden);
+    return () => root.classList.remove("ns-rail-hidden");
+  }, [railHidden]);
+
   // Scroll the current category chip into view inside the rail (horizontally only).
   useEffect(() => {
     const scroller = railScrollRef.current;

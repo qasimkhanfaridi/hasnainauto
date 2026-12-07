@@ -29,6 +29,7 @@ import {
   CoverColor,
   POSHISH_CAR_SIZES,
   PoshishCarSize,
+  PoshishPricedSize,
   poshishPrice,
   poshishSizeForModel,
 } from "@/data/products";
@@ -238,17 +239,22 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const [selectedColor, setSelectedColor] = useState<CoverColor>(COVER_COLORS[0]);
 
   // Price: the shop's two prices per grade, hatchback or sedan (owner, 2026-12-08). The saved
-  // car only picks the starting size (models in POSHISH_HATCHBACK_MODELS start on hatchback, all
-  // others on sedan; not the old price multipliers, which are below 1 for sedans like City and
-  // Yaris); the customer can always switch. Bigger cars (SUV, 4x4) are quoted on WhatsApp.
+  // car only picks the starting size (models in POSHISH_HATCHBACK_MODELS start on hatchback,
+  // POSHISH_SUV_MODELS on SUV / 4x4, all others on sedan; not the old price multipliers, which
+  // are below 1 for sedans like City and Yaris); the customer can always switch.
   const savedSize = poshishSizeForModel(selectedVehicle?.model);
   const [carSize, setCarSize] = useState<PoshishCarSize>(savedSize);
   useEffect(() => {
     setCarSize(savedSize);
   }, [savedSize]);
   const carSizeLabel = POSHISH_CAR_SIZES.find((s) => s.id === carSize)?.label || "Sedan";
+  // SUV / 4x4 has no price (quoted on WhatsApp): every buy path below checks suvQuote and becomes
+  // one WhatsApp quote button. pricedSize falls back to sedan only so baseUnitPrice stays a real
+  // number for the JSON-LD Offer; nothing shows or charges it while suvQuote is true.
+  const suvQuote = !!product.isSeatCover && carSize === "suv";
+  const pricedSize: PoshishPricedSize = carSize === "suv" ? "sedan" : carSize;
   const baseUnitPrice = product.isSeatCover
-    ? poshishPrice(selectedQuality, carSize) + selectedColor.surcharge
+    ? poshishPrice(selectedQuality, pricedSize) + selectedColor.surcharge
     : product.salePrice || product.price;
 
   // Struck price + discount only with a real old price (never on the configured poshish price).
@@ -257,6 +263,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const discountPercent = oldPrice ? Math.round(((oldPrice - baseUnitPrice) / oldPrice) * 100) : 0;
 
   const isLed = product.category === "led-lights";
+  // "Canbus error-free" and "free fitting and beam calibration" are facts about car headlight kits
+  // (bulbs and projector lenses, all filed as "Headlight LEDs"), not off-road bars, interior bulbs
+  // or the motorcycle pods (also filed as "Headlight LEDs", Type "Motorcycle headlight").
+  const isHeadlightKit =
+    isLed && product.subcategory === "Headlight LEDs" && product.specifications?.Type !== "Motorcycle headlight";
   const isPoshish = !!product.isSeatCover || product.category === "seat-covers";
   const variantLabel = product.isSeatCover
     ? `${selectedQuality.label} | ${carSizeLabel} | ${selectedColor.color}`
@@ -279,7 +290,17 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     fitment
   );
 
+  // SUV / 4x4 poshish: a quote request, not an order, so the message carries no price or total.
+  const suvVehicleStr =
+    selectedVehicle && selectedVehicle.make
+      ? `${selectedVehicle.make} ${selectedVehicle.model} ${selectedVehicle.year || ""}`.trim()
+      : "Not specified";
+  const suvWhatsAppUrl = `https://wa.me/${BUSINESS_CONFIG.whatsappRaw}?text=${encodeURIComponent(
+    `Assalam-o-Alaikum ${BUSINESS_CONFIG.name},\n\nI want a price for:\n*Product:* ${product.name}\n*Quality Grade:* ${selectedQuality.label} (${selectedQuality.description})\n*Selected Color:* ${selectedColor.color}\n*Car Size:* SUV / 4x4 (price to confirm)\n*Vehicle:* ${suvVehicleStr}\n*Quantity:* ${quantity}\n\nPlease share the price and availability.\n\nThank you.`
+  )}`;
+
   const handleAddToCart = () => {
+    if (suvQuote) return; // no price to put in the cart; the buttons are not shown for SUV / 4x4
     addToCart(product, quantity, variantLabel, baseUnitPrice, fitment);
     openCart();
   };
@@ -654,18 +675,31 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
                 <div className="ns-pdp__price">
                   <p className="ns-price">
-                    <span className="ns-price__rs">Rs</span>
-                    <span className="ns-price__now">{fmt(baseUnitPrice)}</span>
+                    {suvQuote ? (
+                      // No SUV price exists; never show the sedan number here.
+                      <span className="ns-price__now uppercase">Price on WhatsApp</span>
+                    ) : (
+                      <>
+                        <span className="ns-price__rs">Rs</span>
+                        <span className="ns-price__now">{fmt(baseUnitPrice)}</span>
+                      </>
+                    )}
                     {oldPrice > 0 && <s className="ns-price__was">Rs {fmt(oldPrice)}</s>}
                     {discountPercent > 0 && <span className="ns-off">-{discountPercent}%</span>}
                   </p>
                   <p className="ns-cod">COD Free Delivery</p>
-                  {product.isSeatCover && (
-                    <p className="ns-pdp__note">
-                      Per set, for a {carSizeLabel.toLowerCase()}. Rs {fmt(selectedQuality.hatchbackPrice)} hatchback · Rs{" "}
-                      {fmt(selectedQuality.sedanPrice)} sedan. SUV or 4x4: price on WhatsApp.
-                    </p>
-                  )}
+                  {product.isSeatCover &&
+                    (suvQuote ? (
+                      <p className="ns-pdp__note">
+                        SUV and 4x4 sets are priced for your model on WhatsApp. Per set: Rs{" "}
+                        {fmt(selectedQuality.hatchbackPrice)} hatchback · Rs {fmt(selectedQuality.sedanPrice)} sedan.
+                      </p>
+                    ) : (
+                      <p className="ns-pdp__note">
+                        Per set, for a {carSizeLabel.toLowerCase()}. Rs {fmt(selectedQuality.hatchbackPrice)} hatchback · Rs{" "}
+                        {fmt(selectedQuality.sedanPrice)} sedan. SUV or 4x4: price on WhatsApp.
+                      </p>
+                    ))}
                 </div>
 
                 {/* Seat cover configurator: material grade + colour */}
@@ -692,7 +726,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                           >
                             <b>{grade.label}</b>
                             <small>{grade.description}</small>
-                            <span>Rs {fmt(poshishPrice(grade, carSize))}</span>
+                            {suvQuote ? (
+                              <span className="uppercase">Price on WhatsApp</span>
+                            ) : (
+                              <span>Rs {fmt(poshishPrice(grade, pricedSize))}</span>
+                            )}
                           </button>
                         ))}
                       </div>
@@ -712,7 +750,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                             title={s.examples}
                             onClick={() => setCarSize(s.id)}
                           >
-                            {s.label} · Rs {fmt(poshishPrice(selectedQuality, s.id))}
+                            {s.label} · {s.id === "suv" ? "price on WhatsApp" : `Rs ${fmt(poshishPrice(selectedQuality, s.id))}`}
                           </button>
                         ))}
                       </div>
@@ -741,9 +779,9 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     <div className="ns-breakdown">
                       <div>
                         <span>
-                          Grade {selectedQuality.label}, {carSizeLabel.toLowerCase()}
+                          Grade {selectedQuality.label}, {suvQuote ? carSizeLabel : carSizeLabel.toLowerCase()}
                         </span>
-                        <b>Rs {fmt(poshishPrice(selectedQuality, carSize))}</b>
+                        <b>{suvQuote ? "Price on WhatsApp" : `Rs ${fmt(poshishPrice(selectedQuality, pricedSize))}`}</b>
                       </div>
                       {selectedColor.surcharge > 0 && (
                         <div>
@@ -837,22 +875,40 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
 
                 <div className="ns-pdp__acts" ref={actsRef}>
-                  <button type="button" className="ns-btn ns-btn--primary ns-btn--tail ns-btn--lg" onClick={() => setCodOpen(true)}>
-                    Order now
-                    <ArrowRight className="ns-i" aria-hidden="true" />
-                  </button>
-                  <button type="button" className="ns-btn ns-btn--ink" onClick={handleAddToCart}>
-                    <ShoppingBag className="ns-i" aria-hidden="true" />
-                    Add to cart
-                  </button>
-                  <a className="ns-btn ns-btn--wa" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                    <WhatsAppIcon className="ns-i ns-i--f" />
-                    WhatsApp
-                  </a>
+                  {suvQuote ? (
+                    // SUV / 4x4 poshish: no Order now / Add to cart (no price), one full-width quote
+                    // button. whiteSpace lets the long label wrap on 320px phones instead of clipping.
+                    <a
+                      className="ns-btn ns-btn--wa col-span-full"
+                      style={{ whiteSpace: "normal", textAlign: "center" }}
+                      href={suvWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <WhatsAppIcon className="ns-i ns-i--f" />
+                      Get SUV / 4x4 price on WhatsApp
+                    </a>
+                  ) : (
+                    <>
+                      <button type="button" className="ns-btn ns-btn--primary ns-btn--tail ns-btn--lg" onClick={() => setCodOpen(true)}>
+                        Order now
+                        <ArrowRight className="ns-i" aria-hidden="true" />
+                      </button>
+                      <button type="button" className="ns-btn ns-btn--ink" onClick={handleAddToCart}>
+                        <ShoppingBag className="ns-i" aria-hidden="true" />
+                        Add to cart
+                      </button>
+                      <a className="ns-btn ns-btn--wa" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                        <WhatsAppIcon className="ns-i ns-i--f" />
+                        WhatsApp
+                      </a>
+                    </>
+                  )}
                 </div>
 
-                {/* Assurance: the approved LED facts; poshish shows its own warranty
-                    from the product data (owner approved the 5-year poshish warranty, 2026-12-07) */}
+                {/* Assurance: the approved LED facts (canbus + free fitting/calibration only on
+                    headlight kits); poshish shows its own warranty from the product data (owner
+                    approved the 5-year poshish warranty, 2026-12-07) */}
                 <ul className="ns-assure">
                   {isPoshish && product.warranty && (
                     <li>
@@ -860,14 +916,14 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       {product.warranty}
                     </li>
                   )}
-                  {isLed ? (
+                  {isLed && product.warranty && (
+                    <li>
+                      <ShieldCheck className="ns-i" aria-hidden="true" />
+                      {product.warranty} on LED lights
+                    </li>
+                  )}
+                  {isHeadlightKit ? (
                     <>
-                      {product.warranty && (
-                        <li>
-                          <ShieldCheck className="ns-i" aria-hidden="true" />
-                          {product.warranty} on LED lights
-                        </li>
-                      )}
                       <li>
                         <Plug className="ns-i" aria-hidden="true" />
                         Canbus error-free, plug &amp; play
@@ -1173,28 +1229,45 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
         {/* Phone sticky buy bar (above the bottom nav) */}
         <div className={`ns-buybar ns-buybar--phone${barVisible ? "" : " is-hidden"}`} aria-hidden={!barVisible}>
-          <p className="ns-price">
-            <span className="ns-price__rs">Rs</span>
-            <span className="ns-price__now">{fmt(baseUnitPrice)}</span>
-          </p>
-          <button type="button" className="ns-btn ns-btn--primary ns-btn--sm" onClick={() => setCodOpen(true)} tabIndex={barVisible ? 0 : -1}>
-            Order now
-          </button>
-          <a
-            className="ns-btn ns-btn--wa ns-btn--sm ns-btn--sq"
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Order ${product.name} on WhatsApp`}
-            tabIndex={barVisible ? 0 : -1}
-          >
-            <WhatsAppIcon className="ns-i ns-i--f" />
-          </a>
+          {suvQuote ? (
+            // SUV / 4x4 poshish: no price and no Order now, only the WhatsApp quote button.
+            <a
+              className="ns-btn ns-btn--wa ns-btn--sm flex-1"
+              style={{ whiteSpace: "normal", textAlign: "center" }}
+              href={suvWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={barVisible ? 0 : -1}
+            >
+              <WhatsAppIcon className="ns-i ns-i--f" />
+              Get SUV / 4x4 price on WhatsApp
+            </a>
+          ) : (
+            <>
+              <p className="ns-price">
+                <span className="ns-price__rs">Rs</span>
+                <span className="ns-price__now">{fmt(baseUnitPrice)}</span>
+              </p>
+              <button type="button" className="ns-btn ns-btn--primary ns-btn--sm" onClick={() => setCodOpen(true)} tabIndex={barVisible ? 0 : -1}>
+                Order now
+              </button>
+              <a
+                className="ns-btn ns-btn--wa ns-btn--sm ns-btn--sq"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Order ${product.name} on WhatsApp`}
+                tabIndex={barVisible ? 0 : -1}
+              >
+                <WhatsAppIcon className="ns-i ns-i--f" />
+              </a>
+            </>
+          )}
         </div>
 
-        {/* Quick COD order (Order now) */}
+        {/* Quick COD order (Order now); never for SUV / 4x4 poshish, which has no price */}
         <QuickCodModal
-          isOpen={codOpen}
+          isOpen={codOpen && !suvQuote}
           onClose={() => setCodOpen(false)}
           items={[
             {
