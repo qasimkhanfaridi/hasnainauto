@@ -118,6 +118,13 @@ export const POSHISH_CAR_SIZES: { id: PoshishCarSize; label: string; examples: s
 export const poshishPrice = (q: SeatCoverQuality, size: PoshishCarSize) =>
   size === "hatchback" ? q.hatchbackPrice : q.sedanPrice;
 export const poshishGradeFor = (productSlug: string) => SEAT_COVER_QUALITIES.find((q) => q.productSlug === productSlug);
+/** Hatchbacks in the vehicle list (src/data/vehicles.ts model names). Every other saved car starts on Sedan. */
+export const POSHISH_HATCHBACK_MODELS = [
+  "Alto", "New Alto 660cc", "Cultus", "New Cultus", "Old Cultus", "Swift", "Wagon R", "Mehran", "Khyber",
+  "Vitz", "Passo", "Aqua", "Picanto",
+];
+export const poshishSizeForModel = (model?: string): PoshishCarSize =>
+  model && POSHISH_HATCHBACK_MODELS.some((m) => m.toLowerCase() === model.trim().toLowerCase()) ? "hatchback" : "sedan";
 
 export interface CoverColor {
   color: string;

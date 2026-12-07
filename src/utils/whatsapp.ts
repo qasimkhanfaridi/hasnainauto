@@ -18,6 +18,8 @@ export interface CartOrderDetails {
     selectedVariant?: string;
     customDetails?: string;
     finalPrice?: number;
+    /** The price the cart charges (CartContext unitPrice): poshish size + colour, chosen options. */
+    unitPrice?: number;
     beam?: string;
     socket?: string;
   }[];
@@ -100,20 +102,23 @@ Thank you.`;
  */
 export function createCartWhatsAppUrl(details: CartOrderDetails): string {
   const { items, selectedVehicle, deliveryMethod, city, notes } = details;
+  // Same unit price as the cart total (CartContext cartSubtotal): the chosen price first.
+  const unitOf = (item: CartOrderDetails["items"][number]) =>
+    item.finalPrice ?? item.unitPrice ?? (item.product.salePrice || item.product.price);
 
   const itemsList = items
     .map((item, index) => {
-      const price = (item.finalPrice || item.product.salePrice || item.product.price) * item.quantity;
+      const price = unitOf(item) * item.quantity;
       const variant = item.selectedVariant ? ` [${item.selectedVariant}]` : "";
       const extra = item.customDetails ? ` (${item.customDetails})` : "";
       const fit = [item.beam ? `Beam: ${item.beam}` : "", item.socket ? `Socket: ${item.socket}` : ""].filter(Boolean).join(" · ");
       const fitStr = fit ? ` (${fit})` : "";
-      return `${index + 1}. *${item.product.name}*${variant}${extra}${fitStr}\n   • Qty: ${item.quantity} × Rs. ${(item.finalPrice || item.product.salePrice || item.product.price).toLocaleString()} = *Rs. ${price.toLocaleString()}*`;
+      return `${index + 1}. *${item.product.name}*${variant}${extra}${fitStr}\n   • Qty: ${item.quantity} × Rs. ${unitOf(item).toLocaleString()} = *Rs. ${price.toLocaleString()}*`;
     })
     .join("\n\n");
 
   const grandTotal = items.reduce(
-    (sum, item) => sum + (item.finalPrice || item.product.salePrice || item.product.price) * item.quantity,
+    (sum, item) => sum + unitOf(item) * item.quantity,
     0
   );
 

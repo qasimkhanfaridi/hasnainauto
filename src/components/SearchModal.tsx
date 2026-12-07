@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Search, X, ChevronRight, Car, CheckCircle2, ArrowRight } from "lucide-react";
-import { ACTIVE_PRODUCTS_DATA, Product } from "@/data/products";
+import { ACTIVE_PRODUCTS_DATA, Product, poshishGradeFor } from "@/data/products";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
@@ -33,10 +33,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
   // Handle ESC key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      // (A "/" handler here used to call preventDefault on every page, which blocked typing "/"
+      // in all inputs, e.g. "House 12/3" in delivery addresses. Removed 2026-12-08.)
       if (e.key === "Escape") onClose();
-      if (e.key === "/" && !isOpen) {
-        e.preventDefault();
-      }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -92,7 +91,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
 
       for (const token of tokens) {
         let tokenMatched = false;
-        const tokenRegex = token.length <= 3 ? new RegExp(`\\b${token}\\b`, "i") : null;
+        // Escape regex characters: a query like "h4(" or "+" used to throw and crash the page.
+        const safeToken = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const tokenRegex = token.length <= 3 ? new RegExp(`\\b${safeToken}\\b`, "i") : null;
 
         // Direct token hit in corpus (word boundary for short words like led, h4, etc.)
         if (tokenRegex ? tokenRegex.test(fullCorpus) : fullCorpus.includes(token)) {
@@ -250,7 +251,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                         <b>{p.name}</b>
                         <small>
                           <span>{p.subcategory || p.category}</span>
-                          <em>Rs {(p.salePrice || p.price).toLocaleString("en-PK")}</em>
+                          <em>
+                            {p.isSeatCover && poshishGradeFor(p.slug)
+                              ? `Rs ${poshishGradeFor(p.slug)!.hatchbackPrice.toLocaleString("en-PK")} hatchback · Rs ${poshishGradeFor(p.slug)!.sedanPrice.toLocaleString("en-PK")} sedan`
+                              : `Rs ${(p.salePrice || p.price).toLocaleString("en-PK")}`}
+                          </em>
                         </small>
                       </span>
                     </Link>

@@ -21,7 +21,10 @@ import { formatRs, inertOutside, lockScroll, trapTab } from "@/utils/dialog";
  * countdowns); CartItem.addedAt is still stored by CartContext.
  */
 export const CartDrawer: React.FC = () => {
-  const { items, updateQuantity, removeFromCart, cartSubtotal, isCartOpen, closeCart } = useCart();
+  const { items, updateQuantity, removeFromCart, cartSubtotal, isCartOpen, closeCart, clearCart } = useCart();
+  // Set when a COD order from the cart succeeds; the cart is emptied when the success screen
+  // closes (not at once: the success screen still reads cartSubtotal for its total).
+  const orderPlacedRef = useRef(false);
   const { selectedVehicle } = useVehicle();
   const [codOpen, setCodOpen] = useState(false);
 
@@ -281,7 +284,14 @@ export const CartDrawer: React.FC = () => {
       {/* Quick COD Modal for Cart items */}
       <QuickCodModal
         isOpen={codOpen}
-        onClose={() => setCodOpen(false)}
+        onClose={() => {
+          setCodOpen(false);
+          if (orderPlacedRef.current) {
+            orderPlacedRef.current = false;
+            clearCart();
+            closeCart();
+          }
+        }}
         items={items.map(it => ({
           id: it.product.id,
           name: it.product.name,
@@ -294,7 +304,7 @@ export const CartDrawer: React.FC = () => {
         }))}
         totalPrice={cartSubtotal}
         onOrderSuccess={() => {
-          // Keep cart drawer state clean after success
+          orderPlacedRef.current = true;
         }}
       />
     </div>

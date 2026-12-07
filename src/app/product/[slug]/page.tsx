@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 import {
   Star,
   ShoppingBag,
@@ -30,8 +30,8 @@ import {
   POSHISH_CAR_SIZES,
   PoshishCarSize,
   poshishPrice,
+  poshishSizeForModel,
 } from "@/data/products";
-import { getModelMultiplier } from "@/data/vehicles";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
@@ -183,6 +183,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
   const { addToCart, openCart } = useCart();
   const { selectedVehicle } = useVehicle();
+  const router = useRouter();
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [selectedVariant, setSelectedVariant] = useState<string>(product.variants?.[0]?.options?.[0] || "");
@@ -237,13 +238,14 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const [selectedColor, setSelectedColor] = useState<CoverColor>(COVER_COLORS[0]);
 
   // Price: the shop's two prices per grade, hatchback or sedan (owner, 2026-12-08). The saved
-  // car only picks the starting size (smaller-than-sedan models start on hatchback); the
-  // customer can always switch. Bigger cars (SUV, 4x4) are quoted on WhatsApp.
-  const savedSizeHint = getModelMultiplier(selectedVehicle?.make, selectedVehicle?.model);
-  const [carSize, setCarSize] = useState<PoshishCarSize>(savedSizeHint < 1 ? "hatchback" : "sedan");
+  // car only picks the starting size (models in POSHISH_HATCHBACK_MODELS start on hatchback, all
+  // others on sedan; not the old price multipliers, which are below 1 for sedans like City and
+  // Yaris); the customer can always switch. Bigger cars (SUV, 4x4) are quoted on WhatsApp.
+  const savedSize = poshishSizeForModel(selectedVehicle?.model);
+  const [carSize, setCarSize] = useState<PoshishCarSize>(savedSize);
   useEffect(() => {
-    setCarSize(savedSizeHint < 1 ? "hatchback" : "sedan");
-  }, [savedSizeHint]);
+    setCarSize(savedSize);
+  }, [savedSize]);
   const carSizeLabel = POSHISH_CAR_SIZES.find((s) => s.id === carSize)?.label || "Sedan";
   const baseUnitPrice = product.isSeatCover
     ? poshishPrice(selectedQuality, carSize) + selectedColor.surcharge
@@ -681,7 +683,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                             role="radio"
                             aria-checked={selectedQuality.id === grade.id}
                             className={`ns-radio ns-grade${selectedQuality.id === grade.id ? " is-on" : ""}`}
-                            onClick={() => setSelectedQuality(grade)}
+                            onClick={() => {
+                              // Each grade is its own product: open that grade's page, so the
+                              // order always carries the matching product name, id and price.
+                              if (grade.productSlug !== product.slug) router.push(`/product/${grade.productSlug}/`);
+                              else setSelectedQuality(grade);
+                            }}
                           >
                             <b>{grade.label}</b>
                             <small>{grade.description}</small>

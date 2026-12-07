@@ -341,7 +341,7 @@ function ShopContent() {
               </div>
               <label className="ns-check">
                 <input type="checkbox" checked={onlyCompatible} onChange={(e) => setOnlyCompatible(e.target.checked)} />
-                <span>Guaranteed fits only</span>
+                <span>Fits my car only</span>
               </label>
               <button type="button" className="ns-btn ns-btn--chrome ns-btn--sm" onClick={clearVehicle}>
                 <RotateCcw className="ns-i" aria-hidden="true" />
@@ -445,7 +445,7 @@ function ShopContent() {
                 </button>
               )}
               {fitActive && (
-                <button type="button" className="ns-fchips__x" onClick={() => setOnlyCompatible(false)} aria-label="Show all products, not only guaranteed fits">
+                <button type="button" className="ns-fchips__x" onClick={() => setOnlyCompatible(false)} aria-label="Show all products, not only ones that fit my car">
                   <span className="ns-fchip is-on">
                     Fits {selectedVehicle?.model}
                     <X className="ns-i" aria-hidden="true" />

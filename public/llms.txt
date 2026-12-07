@@ -51,7 +51,7 @@
 - [#02 REGO Racing H4 LED Headlights](https://hasnainauto.com/product/rego-racing-h4-led-headlights/): Rs. 8,500
 - [#03 Y6 H4 LED Mini Projector Lens](https://hasnainauto.com/product/y6-h4-mini-projector-lens/): Rs. 8,000
 - [#04 H11 Mini Projector Lens LED](https://hasnainauto.com/product/h11-mini-projector-lens-led/): Rs. 7,500
-- [#05 REGO Racing 4 Copper H4 LED Headlights (Golden Box)](https://hasnainauto.com/product/rego-4-copper-h4-golden-box/): Rs. 13,500
+- [#05 REGO Racing 4 Copper H4 LED Headlights (Golden Box)](https://hasnainauto.com/product/rego-4-copper-h4-golden-box/): Rs. 11,500
 - [#06 Copper LED Headlights H4 (Wooden Box)](https://hasnainauto.com/product/copper-led-headlights-h4-wooden-box/): Rs. 15,500
 - [#07 4x4 LED High Power Off-Road Light Bar (4-Lens)](https://hasnainauto.com/product/4x4-led-off-road-light-bar-4-lens/): Rs. 4,000
 - [#08 LED Off-Road Light Bar (5-Lens)](https://hasnainauto.com/product/led-off-road-light-bar-5-lens/): Rs. 4,500
@@ -82,6 +82,11 @@
 - [#33 Aura Luxury Retractable Roller Window Sunshades (2-Piece Set)](https://hasnainauto.com/product/aura-retractable-roller-curtains/): Rs. 5,950
 - [#34 5D Custom Molded All-Weather Floor Mats](https://hasnainauto.com/product/5d-all-weather-floor-mats/): Rs. 3,850
 - [#35 TP Extreme Protection All-Weather Floor Mats](https://hasnainauto.com/product/tp-all-weather-floor-mats/): Rs. 8,450
+- [#36 Plain Premium Poshish – Custom Fit Seat Covers (PP)](https://hasnainauto.com/product/poshish-plain-premium-pp/): Rs. 9,000 hatchback, Rs. 10,000 sedan
+- [#37 Leatherite 9-Panel Poshish – Custom Fit Seat Covers (LR9)](https://hasnainauto.com/product/poshish-leatherite-9-panel-lr9/): Rs. 10,500 hatchback, Rs. 14,500 sedan
+- [#38 Diamond Stitch 8-Panel Poshish – Custom Fit Seat Covers (St8)](https://hasnainauto.com/product/poshish-diamond-stitch-8-st8/): Rs. 13,000 hatchback, Rs. 18,500 sedan
+- [#39 Diamond Stitch 27-Panel Poshish – Custom Fit Seat Covers (St27)](https://hasnainauto.com/product/poshish-diamond-stitch-27-st27/): Rs. 14,500 hatchback, Rs. 21,500 sedan
+- [#40 Nappa Style 3 Premium Poshish – Custom Fit Seat Covers (NS3)](https://hasnainauto.com/product/poshish-nappa-style-3-ns3/): Rs. 16,500 hatchback, Rs. 25,000 sedan
 
 ## Canonical Website URLs
 - Home & Vehicle Finder: https://hasnainauto.com/
