@@ -1341,3 +1341,36 @@ html.ns-lock-all body{overflow:hidden}
   .ns-ftr{padding:15px 0 calc(74px + env(safe-area-inset-bottom))}
   .ns-ftr__links a{min-height:29px}
 }
+
+
+/* Brands + Walk in Today compact (2026-12-09, sumair):
+   whole recording box smaller by width and length, desktop + phone. */
+.ns-brands{padding:14px 0 16px}
+.ns-brands .ns-eyebrow{margin-bottom:8px}
+.ns-walkin{padding:30px 0 34px}
+.ns-walkin__grid{max-width:1080px;gap:18px}
+.ns-walkin__photo{border-radius:14px}
+.ns-walkin__lead{margin-top:9px;line-height:1.45}
+.ns-walkin .ns-info{margin-top:12px}
+.ns-walkin .ns-info li{padding:9px 12px}
+.ns-walkin__cta{gap:8px;margin-top:12px}
+.ns-map{height:160px;margin-top:12px;border-radius:12px}
+.ns-map--live{height:170px}
+@media (min-width:768px){
+  .ns-walkin__grid{gap:26px}
+  .ns-map--live{height:190px}
+}
+@media (min-width:1024px){
+  .ns-brands{padding:16px 0 18px}
+  .ns-walkin{padding:44px 0 48px}
+  .ns-walkin__grid{max-width:1120px;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:34px}
+  .ns-walkin__photo{min-height:430px}
+  .ns-map--live{height:220px}
+}
+@media (max-width:767.98px){
+  .ns-brands{padding:12px 0 14px}
+  .ns-walkin{padding:26px 0 30px}
+  .ns-walkin__grid{max-width:100%;gap:16px}
+  .ns-walkin__photo{aspect-ratio:16/10}
+  .ns-map--live{height:160px}
+}
