@@ -1402,3 +1402,9 @@ html.ns-lock-all body{overflow:hidden}
   .ns-well--collections .ns-tiles{gap:8px}
   .ns-well--collections .ns-tile .ns-plate{margin:5px 5px 0}
 }
+
+
+/* Header dropdown scope fix (2026-12-09, sumair): All Categories shows
+   both groups; Lighting and Interior & Exterior each show only their own. */
+.ns-mega--lighting .ns-mega__in{grid-template-columns:minmax(0,720px);justify-content:start}
+.ns-mega--interior-exterior .ns-mega__in{grid-template-columns:minmax(0,1fr) 300px}

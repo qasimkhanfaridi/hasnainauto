@@ -220,6 +220,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
 
   // ---------------- desktop mega menu ----------------
   const [megaOpen, setMegaOpen] = useState(false);
+  const [megaScope, setMegaScope] = useState<string>("all");
   const [megaPinned, setMegaPinned] = useState(false);
   const megaZoneRef = useRef<HTMLDivElement>(null);
   const megaRef = useRef<HTMLDivElement>(null);
@@ -240,8 +241,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
     setMegaOpen(false);
     setMegaPinned(false);
   }, []);
-  const openMega = () => {
+  const openMega = (scope = "all") => {
     clearCloseTimer();
+    setMegaScope(scope);
     setMegaOpen(true);
   };
 
@@ -270,18 +272,18 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
   const isMegaPart = (el: EventTarget | null) =>
     el instanceof Node && (!!megaRef.current?.contains(el) || (el instanceof HTMLElement && el.hasAttribute("data-mega")));
 
-  const triggerProps = {
+  const triggerProps = (scope: string) => ({
     "data-mega": "",
-    "aria-expanded": megaOpen,
+    "aria-expanded": megaOpen && megaScope === scope,
     "aria-controls": MEGA_ID,
-    onMouseEnter: openMega,
+    onMouseEnter: () => openMega(scope),
     onFocus: () => {
-      if (!suppressFocusOpen.current) openMega();
+      if (!suppressFocusOpen.current) openMega(scope);
     },
     onClick: () => {
-      if (megaPinned) closeMega();
+      if (megaPinned && megaScope === scope) closeMega();
       else {
-        openMega();
+        openMega(scope);
         setMegaPinned(true);
       }
     },
@@ -298,7 +300,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
     onBlur: (e: React.FocusEvent) => {
       if (e.relatedTarget && !isMegaPart(e.relatedTarget)) closeMega();
     },
-  } as const;
+  });
 
   const onMegaKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== "Tab" || !megaRef.current) return;
@@ -452,7 +454,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
         >
           <nav className="ns-nav" aria-label="Main">
             <div className="ns-wrap ns-nav__in">
-              <button ref={allBtnRef} className="ns-nav__all" type="button" {...triggerProps}>
+              <button ref={allBtnRef} className="ns-nav__all" type="button" {...triggerProps("all")}>
                 <LayoutGrid className="ns-i" aria-hidden="true" />
                 All Categories
                 <ChevronDown className="ns-i" aria-hidden="true" />
@@ -463,7 +465,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                   className="ns-nav__link"
                   type="button"
                   aria-current={groupIsCurrent(group) ? "true" : undefined}
-                  {...triggerProps}
+                  {...triggerProps(group.id)}
                 >
                   {groupLabel(group)} <sup>{group.categories.length}</sup>
                 </button>
@@ -502,17 +504,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
 
           <div
             ref={megaRef}
-            className={`ns-mega${megaOpen ? " is-open" : ""}`}
+            className={`ns-mega ns-mega--${megaScope}${megaOpen ? " is-open" : ""}`}
             id={MEGA_ID}
             role="region"
-            aria-label="All categories"
+            aria-label={megaScope === "all" ? "All categories" : `${megaScope} categories`}
             onKeyDown={onMegaKeyDown}
             onBlur={(e) => {
               if (e.relatedTarget && !isMegaPart(e.relatedTarget)) closeMega();
             }}
           >
             <div className="ns-wrap ns-mega__in">
-              {NAV_GROUPS.map((group) => (
+              {NAV_GROUPS.filter((group) => megaScope === "all" || group.id === megaScope).map((group) => (
                 <div key={group.id}>
                   <p className="ns-mega__hd">
                     <Slashes />
@@ -538,7 +540,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                   </div>
                 </div>
               ))}
-              {POSHISH && (
+              {POSHISH && megaScope !== "lighting" && (
                 <Link className="ns-mega__feat" href={POSHISH.href} onClick={closeMega}>
                   <Image src={POSHISH.image} alt="" width={600} height={450} sizes="300px" />
                   <b>{POSHISH.name}</b>
