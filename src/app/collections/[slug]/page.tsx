@@ -2,7 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 
 import { pageMeta } from "@/config/seo";
 import { BUSINESS_CONFIG } from "@/config/business";
@@ -233,7 +232,6 @@ export default function CollectionPageView({ params }: Props) {
   if (!page) notFound();
 
   const count = page.products.length;
-  const siblings = COLLECTION_PAGES.filter((p) => p.slug !== page.slug);
   const isPoshish = page.slug === "car-poshish-seat-covers";
 
   return (
@@ -268,7 +266,7 @@ export default function CollectionPageView({ params }: Props) {
         </div>
       </section>
 
-      <section className="ns-well" aria-labelledby="collAbout">
+      <section className="ns-well ns-well--collinfo" aria-labelledby="collAbout">
         <div className="ns-wrap">
           <SectionHead id="collAbout" eyebrow={`${page.name} · ${page.priceRange}`} title={page.aboutTitle} />
           <div className="ns-desc">
@@ -283,10 +281,10 @@ export default function CollectionPageView({ params }: Props) {
       </section>
 
       {page.faqs.length > 0 && (
-        <section className="ns-well" aria-labelledby="collFaq">
+        <section className="ns-well ns-well--faq" aria-labelledby="collFaq">
           <div className="ns-wrap">
             <SectionHead id="collFaq" eyebrow={`${page.faqs.length} questions`} title="Common questions" />
-            <div className="ns-desc">
+            <div className="ns-desc ns-desc--center">
               {page.faqs.map((f) => (
                 <React.Fragment key={f.q}>
                   <h3>{f.q}</h3>
@@ -300,26 +298,6 @@ export default function CollectionPageView({ params }: Props) {
         </section>
       )}
 
-      <section className="ns-well" aria-labelledby="collMore">
-        <div className="ns-wrap">
-          <SectionHead id="collMore" eyebrow={`${siblings.length} more`} title="More collections" />
-          <div className="ns-lines__subs">
-            {siblings.map((p) => (
-              <Link key={p.slug} href={p.path}>
-                <span className="ns-fchip">{p.name}</span>
-              </Link>
-            ))}
-          </div>
-          <div className="ns-lines__subs mt-2">
-            <Link className="ns-more" href="/shop/">
-              All products <ArrowRight className="ns-i" aria-hidden="true" />
-            </Link>
-            <Link className="ns-more ml-4" href="/shop-by-car/">
-              Shop by car <ArrowRight className="ns-i" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
