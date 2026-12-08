@@ -1143,7 +1143,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       View all <ArrowRight className="ns-i" aria-hidden="true" />
                     </Link>
                   </header>
-                  <div className="ns-cards">
+                  <div className="ns-cards ns-cards--fill">
                     {relatedProducts.map((rel) => (
                       <ProductCard key={rel.id} product={rel} />
                     ))}
@@ -1160,7 +1160,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       <i className="ns-drl" aria-hidden="true" />
                     </div>
                   </header>
-                  <div className="ns-cards">
+                  <div className="ns-cards ns-cards--fill">
                     {recentProducts.map((rel) => (
                       <ProductCard key={rel.id} product={rel} />
                     ))}
