@@ -1220,3 +1220,88 @@ html.ns-lock-all body{overflow:hidden}
 .ns-price--sizes>span+span{font:600 13.5px/1.2 var(--ns-fb);color:var(--ns-ink2)}
 .ns-price--sizes small{font:600 12px/1 var(--ns-fb);color:var(--ns-ink3)}
 
+
+
+/* Compact pass (2026-12-09, sumair): smaller headings, compressed footer,
+   and transitions on boxes/cards inside + outside. Writing style unchanged. */
+.ns-display{font-size:clamp(40px,12.5vw,56px)}
+.ns-h1{font-size:32px}
+.ns-h2{font-size:clamp(28px,7.8vw,34px)}
+.ns-h3{font-size:21px}
+.ns-eyebrow{font-size:11.5px}
+.ns-label{font-size:11px}
+.ns-tile__txt b{font-size:15px}
+.ns-pcard__name{font-size:13.5px}
+.ns-ftr{padding:22px 0 calc(84px + env(safe-area-inset-bottom));font-size:13px}
+.ns-ftr__grid{gap:16px 12px}
+.ns-ftr__brand p{margin-top:8px;line-height:1.45}
+.ns-ftr h3{margin-bottom:2px;font-size:14px}
+.ns-ftr__links a{min-height:36px}
+.ns-ftr__store li{padding:4px 0;line-height:1.35}
+.ns-ftr__seo{margin-top:14px;padding-top:10px;font-size:12px;line-height:1.45}
+.ns-ftr__copy{margin-top:10px;font-size:12.5px}
+@media (min-width:768px){
+  .ns-h2{font-size:38px}
+  .ns-tile__txt b{font-size:18px}
+}
+@media (min-width:1024px){
+  .ns-display{font-size:clamp(58px,5.2vw,88px)}
+  .ns-h1{font-size:44px}
+  .ns-h2{font-size:44px}
+  .ns-ftr{padding:28px 0 20px}
+  .ns-ftr__grid{gap:20px}
+  .ns-ftr__links a{min-height:26px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .ns-card,.ns-pcard,.ns-tile,.ns-panel,.ns-well,.ns-info,.ns-review,.ns-deal,.ns-finder__panel,.ns-os__box,.ns-radio,.ns-trust li,.ns-specs,.ns-steps,.ns-sheet,.ns-mdialog{
+    transition:transform .28s var(--ha-ease-out,ease),box-shadow .28s ease,border-color .28s ease,background-color .28s ease;
+  }
+  .ns-card:hover,.ns-pcard:hover,.ns-tile:hover,.ns-panel:hover,.ns-well:hover,.ns-info:hover,.ns-review:hover,.ns-deal:hover,.ns-finder__panel:hover,.ns-os__box:hover,.ns-radio:hover,.ns-trust li:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 34px rgba(0,0,0,.28);
+    border-color:rgba(225,6,0,.45);
+  }
+  .ns-card img,.ns-pcard img,.ns-tile img,.ns-panel img,.ns-well img,.ns-deal img,.ns-review img{
+    transition:transform .45s var(--ha-ease-out,ease),opacity .3s ease;
+  }
+  .ns-card:hover img,.ns-pcard:hover img,.ns-tile:hover img,.ns-panel:hover img,.ns-well:hover img,.ns-deal:hover img,.ns-review:hover img{
+    transform:scale(1.045);
+  }
+  .ns-card:active,.ns-pcard:active,.ns-tile:active,.ns-panel:active,.ns-well:active,.ns-info:active,.ns-review:active,.ns-deal:active,.ns-radio:active{
+    transform:translateY(-1px) scale(.995);
+  }
+  .ns-ftr__links a,.ns-ftr__store a{transition:color .2s ease,transform .2s ease}
+  .ns-ftr__links a:hover,.ns-ftr__store a:hover{color:#fff;transform:translateX(3px)}
+}
+
+
+/* Phone interface guarantee (2026-12-09, sumair): the compact pass must
+   apply on phones too, not only desktop hover states. */
+@media (max-width:767.98px){
+  .ns-display{font-size:clamp(38px,11.5vw,48px)}
+  .ns-h1{font-size:30px}
+  .ns-h2{font-size:clamp(27px,7.4vw,32px)}
+  .ns-h3{font-size:20px}
+  .ns-eyebrow{font-size:11px}
+  .ns-tile__txt b{font-size:14.5px}
+  .ns-pcard__name{font-size:13px}
+  .ns-ftr{padding:20px 0 calc(82px + env(safe-area-inset-bottom));font-size:12.5px}
+  .ns-ftr .ns-wrap{padding-inline:14px}
+  .ns-ftr__grid{gap:14px 12px}
+  .ns-ftr__brand p{margin-top:7px;line-height:1.4}
+  .ns-ftr h3{font-size:13.5px;margin-bottom:1px}
+  .ns-ftr__links a{min-height:34px}
+  .ns-ftr__store li{padding:3px 0}
+  .ns-ftr__seo{margin-top:12px;padding-top:9px;font-size:11.5px;line-height:1.4}
+  .ns-ftr__copy{margin-top:9px;font-size:12px}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:none){
+  .ns-card:active,.ns-pcard:active,.ns-tile:active,.ns-panel:active,.ns-well:active,.ns-info:active,.ns-review:active,.ns-deal:active,.ns-radio:active,.ns-trust li:active{
+    transform:translateY(-2px) scale(.99);
+    box-shadow:0 10px 26px rgba(0,0,0,.3);
+    border-color:rgba(225,6,0,.5);
+  }
+  .ns-card:active img,.ns-pcard:active img,.ns-tile:active img,.ns-panel:active img,.ns-well:active img,.ns-deal:active img,.ns-review:active img{
+    transform:scale(1.035);
+  }
+}
