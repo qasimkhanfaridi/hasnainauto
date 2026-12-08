@@ -515,7 +515,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
             }}
           >
             <div className="ns-wrap ns-mega__in">
-              {NAV_GROUPS.filter((group) => megaScope === "all" || megaScope === "products" || group.id === megaScope).map((group) => (
+              {NAV_GROUPS.filter((group) => megaScope === "all" || group.id === megaScope).map((group) => (
                 <div key={group.id}>
                   <p className="ns-mega__hd">
                     <Slashes />
@@ -541,6 +541,20 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                   </div>
                 </div>
               ))}
+              {megaScope === "products" && (
+                <div>
+                  <p className="ns-mega__hd"><Slashes />All Products<small>{ACTIVE_PRODUCTS_DATA.length} products</small></p>
+                  <div className="ns-mega__products">
+                    {ACTIVE_PRODUCTS_DATA.map((product) => (
+                      <Link key={product.slug} className="ns-mega__item" href={`/product/${product.slug}/`} onClick={closeMega}>
+                        <Image src={product.images[0]} alt="" width={48} height={48} sizes="48px" />
+                        <span><b>{product.name}</b><small>Rs {(product.salePrice || product.price).toLocaleString("en-PK")}</small></span>
+                      </Link>
+                    ))}
+                  </div>
+                  <Link className="ns-more" href="/shop" onClick={closeMega}>View all products <ArrowRight className="ns-i" aria-hidden="true" /></Link>
+                </div>
+              )}
               {megaScope === "poshish" && POSHISH && (
                 <>
                   <div>
@@ -583,7 +597,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                   </div>
                 </div>
               )}
-              {POSHISH && megaScope !== "lighting" && megaScope !== "poshish" && megaScope !== "about" && (
+              {POSHISH && megaScope !== "lighting" && megaScope !== "poshish" && megaScope !== "about" && megaScope !== "products" && (
                 <Link className="ns-mega__feat" href={POSHISH.href} onClick={closeMega}>
                   <Image src={POSHISH.image} alt="" width={600} height={450} sizes="300px" />
                   <b>{POSHISH.name}</b>
