@@ -150,7 +150,7 @@ export default function HomePage() {
       <ContactSection />
 
       {/* Questions (well): the same Q&As as the FAQPage JSON-LD above */}
-      <section className="ns-well" aria-labelledby="faqTitle">
+      <section className="ns-well ns-well--faq" aria-labelledby="faqTitle">
         <div className="ns-wrap">
           <header className="ns-sec-hd">
             <div>
@@ -164,7 +164,7 @@ export default function HomePage() {
               <i className="ns-drl" aria-hidden="true" />
             </div>
           </header>
-          <div className="ns-desc">
+          <div className="ns-desc ns-desc--center">
             {HOME_FAQ.map(({ q, a }) => (
               <React.Fragment key={q}>
                 <h3>{q}</h3>

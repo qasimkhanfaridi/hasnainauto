@@ -1305,3 +1305,39 @@ html.ns-lock-all body{overflow:hidden}
     transform:scale(1.035);
   }
 }
+
+
+/* Common Questions + footer extra compact (2026-12-09, sumair):
+   heading stays left; questions below are centered in a narrower,
+   shorter box. Footer compressed a little more on desktop + phone. */
+.ns-well--faq{max-width:980px;margin-inline:auto;padding:26px 0 28px;border-radius:24px}
+.ns-well--faq .ns-wrap{max-width:860px}
+.ns-well--faq .ns-sec-hd{margin-bottom:16px}
+.ns-desc--center{max-width:760px;margin-inline:auto;text-align:center}
+.ns-desc--center h3{margin-top:16px}
+.ns-desc--center p{margin-top:5px;line-height:1.5}
+.ns-ftr{padding:16px 0 calc(76px + env(safe-area-inset-bottom));font-size:12.5px}
+.ns-ftr__grid{gap:12px 10px}
+.ns-ftr__brand p{margin-top:6px;line-height:1.38}
+.ns-ftr h3{font-size:13px}
+.ns-ftr__links a{min-height:30px}
+.ns-ftr__store li{padding:2px 0;line-height:1.3}
+.ns-ftr__seo{margin-top:10px;padding-top:8px;font-size:11.5px;line-height:1.38}
+.ns-ftr__copy{margin-top:8px;font-size:12px}
+@media (min-width:768px){
+  .ns-well--faq{padding:34px 0 36px;border-radius:28px}
+}
+@media (min-width:1024px){
+  .ns-well--faq{max-width:1040px;padding:38px 0 40px}
+  .ns-ftr{padding:20px 0 14px}
+  .ns-ftr__grid{gap:16px}
+  .ns-ftr__links a{min-height:22px}
+}
+@media (max-width:767.98px){
+  .ns-well--faq{margin-inline:10px;padding:22px 0 24px;border-radius:20px}
+  .ns-well--faq .ns-wrap{padding-inline:16px}
+  .ns-desc--center{max-width:100%}
+  .ns-desc--center h3{margin-top:14px}
+  .ns-ftr{padding:15px 0 calc(74px + env(safe-area-inset-bottom))}
+  .ns-ftr__links a{min-height:29px}
+}
