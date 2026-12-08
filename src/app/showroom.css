@@ -1444,3 +1444,23 @@ html.ns-lock-all body{overflow:hidden}
 @media (min-width:1024px){
   .ns-cards--fill{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));grid-auto-columns:auto;overflow-x:visible}
 }
+
+
+/* Smart carousel + one-row buy buttons (2026-12-09, sumair).
+   Gallery slider arrows appear only on hover/focus (desktop); phone swipe unchanged.
+   Order / Add to cart / WhatsApp in ONE row on laptop and phone, every product page. */
+@media (min-width:1024px){
+  .ns-gal__nav{opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .22s ease,transform .22s ease}
+  .ns-gal__main:hover .ns-gal__nav,.ns-gal__main:focus-within .ns-gal__nav{opacity:1;pointer-events:auto;transform:none}
+}
+.ns-pdp__acts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.ns-pdp__acts .ns-btn{grid-column:auto!important;min-width:0;padding-inline:8px;font-size:15px;white-space:nowrap}
+.ns-pdp__acts .ns-btn--lg{min-height:50px}
+@media (max-width:767px){
+  .ns-pdp__acts{gap:6px}
+  .ns-pdp__acts .ns-btn{padding-inline:4px;font-size:12.5px;gap:4px}
+  .ns-pdp__acts .ns-btn .ns-i{width:15px;height:15px;flex:none}
+  .ns-pdp__acts .ns-btn--tail .ns-i{display:none}
+}
+
+.ns-pdp__acts .col-span-full{grid-column:1/-1!important}
