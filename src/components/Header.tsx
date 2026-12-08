@@ -7,7 +7,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { ArrowRight, Car, ChevronDown, LayoutGrid, Menu, Moon, Search, ShoppingCart, X } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { NAV_GROUPS, findNavCategory, type NavGroup } from "@/config/navigation";
-import { ACTIVE_PRODUCTS_DATA, COLLECTION_PRODUCT_SLUGS } from "@/data/products";
+import { ACTIVE_PRODUCTS_DATA, COLLECTION_PRODUCT_SLUGS, SEAT_COVER_QUALITIES } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { useTheme } from "@/context/ThemeContext";
@@ -467,35 +467,36 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                   aria-current={groupIsCurrent(group) ? "true" : undefined}
                   {...triggerProps(group.id)}
                 >
-                  {groupLabel(group)} <sup>{group.categories.length}</sup>
+                  {groupLabel(group)}
                 </button>
               ))}
               {POSHISH && (
-                <Link
-                  ref={afterTriggersRef}
+                <button
                   className="ns-nav__link"
-                  href={POSHISH.href}
+                  type="button"
                   aria-current={currentCategory === POSHISH.id ? "page" : undefined}
+                  {...triggerProps("poshish")}
                 >
                   {POSHISH.name}
-                </Link>
+                </button>
               )}
-              <Link
-                ref={POSHISH ? undefined : afterTriggersRef}
+              <button
                 className="ns-nav__link"
-                href="/shop"
+                type="button"
                 aria-current={pathname === "/shop" && !currentCategory ? "page" : undefined}
+                {...triggerProps("products")}
               >
                 All Products
-              </Link>
-              <Link
+              </button>
+              <button
                 className="ns-nav__link"
-                href="/contact"
+                type="button"
                 aria-current={pathname === "/contact" ? "page" : undefined}
+                {...triggerProps("about")}
               >
                 About Us
-              </Link>
-              <Link className="ns-nav__link ns-nav__finder" href="/#finder">
+              </button>
+              <Link ref={afterTriggersRef} className="ns-nav__link ns-nav__finder" href="/#finder">
                 <BeamIcon />
                 Find LEDs for my car
               </Link>
@@ -507,14 +508,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
             className={`ns-mega ns-mega--${megaScope}${megaOpen ? " is-open" : ""}`}
             id={MEGA_ID}
             role="region"
-            aria-label={megaScope === "all" ? "All categories" : `${megaScope} categories`}
+            aria-label={`${megaScope} menu`}
             onKeyDown={onMegaKeyDown}
             onBlur={(e) => {
               if (e.relatedTarget && !isMegaPart(e.relatedTarget)) closeMega();
             }}
           >
             <div className="ns-wrap ns-mega__in">
-              {NAV_GROUPS.filter((group) => megaScope === "all" || group.id === megaScope).map((group) => (
+              {NAV_GROUPS.filter((group) => megaScope === "all" || megaScope === "products" || group.id === megaScope).map((group) => (
                 <div key={group.id}>
                   <p className="ns-mega__hd">
                     <Slashes />
@@ -540,7 +541,49 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                   </div>
                 </div>
               ))}
-              {POSHISH && megaScope !== "lighting" && (
+              {megaScope === "poshish" && POSHISH && (
+                <>
+                  <div>
+                    <p className="ns-mega__hd"><Slashes />Custom Poshish<small>{POSHISH.count} tiers</small></p>
+                    <div className="ns-mega__list">
+                      {SEAT_COVER_QUALITIES.map((grade) => (
+                        <Link key={grade.label} className="ns-mega__item" href={POSHISH.href} onClick={closeMega}>
+                          <Image src={POSHISH.image} alt="" width={48} height={48} sizes="48px" />
+                          <span><b>{grade.label} Poshish</b><small>from Rs {grade.hatchbackPrice.toLocaleString("en-PK")}</small></span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                  <Link className="ns-mega__feat" href={POSHISH.href} onClick={closeMega}>
+                    <Image src={POSHISH.image} alt="" width={600} height={450} sizes="300px" />
+                    <b>{POSHISH.name}</b>
+                    <span>Hand-stitched and custom-fitted for any car.</span>
+                    <span className="ns-more">See the {POSHISH.count} tiers <ArrowRight className="ns-i" aria-hidden="true" /></span>
+                  </Link>
+                </>
+              )}
+              {megaScope === "about" && (
+                <div>
+                  <p className="ns-mega__hd"><Slashes />About Us<small>Hasnain Auto</small></p>
+                  <div className="ns-mega__list">
+                    {[
+                      ["About Us", "/contact", "Store and contact details"],
+                      ["Showroom", "/#visit", "Walk in Today"],
+                      ["Shop by Car", "/shop-by-car", "Find parts for your car"],
+                      ["Categories", "/categories", "All collections"],
+                      ["All Products", "/shop", "Browse the full shop"],
+                    ].map(([label, href, note]) => (
+                      <Link key={href} className="ns-mega__item" href={href} onClick={closeMega}>
+                        <span><b>{label}</b><small>{note}</small></span>
+                      </Link>
+                    ))}
+                    <a className="ns-mega__item" href={WA_URL} target="_blank" rel="noopener noreferrer" onClick={closeMega}>
+                      <span><b>WhatsApp</b><small>{PHONE_LOCAL}</small></span>
+                    </a>
+                  </div>
+                </div>
+              )}
+              {POSHISH && megaScope !== "lighting" && megaScope !== "poshish" && megaScope !== "about" && (
                 <Link className="ns-mega__feat" href={POSHISH.href} onClick={closeMega}>
                   <Image src={POSHISH.image} alt="" width={600} height={450} sizes="300px" />
                   <b>{POSHISH.name}</b>

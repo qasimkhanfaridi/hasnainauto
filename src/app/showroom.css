@@ -1408,3 +1408,10 @@ html.ns-lock-all body{overflow:hidden}
    both groups; Lighting and Interior & Exterior each show only their own. */
 .ns-mega--lighting .ns-mega__in{grid-template-columns:minmax(0,720px);justify-content:start}
 .ns-mega--interior-exterior .ns-mega__in{grid-template-columns:minmax(0,1fr) 300px}
+
+
+/* Nav dropdowns for Custom Poshish / All Products / About Us
+   (2026-12-09, sumair). Lighting/Interior count numbers removed in Header. */
+.ns-mega--poshish .ns-mega__in{grid-template-columns:minmax(0,1fr) 300px}
+.ns-mega--about .ns-mega__in{grid-template-columns:minmax(0,720px);justify-content:start}
+.ns-mega--products .ns-mega__in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 300px}
