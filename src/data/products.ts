@@ -60,7 +60,7 @@ export const CATEGORIES_DATA: CategoryInfo[] = [
     description: "Car top covers, air press & sun protection",
     shortDesc: "Waterproof car top covers, aerodynamic air press visors, dashboard mats & sunshades.",
     itemCount: "Road Protection",
-    image: "/images/products/top-cover-01.jpg",
+    image: "/images/products/top-cover-poster-why-civic.jpg",
     isHero: false,
     subcategories: ["Car Top Covers", "Air Press", "Dashboard Mats", "Sunshades & Curtains", "Exterior Protection", "Mud Flaps"],
   },

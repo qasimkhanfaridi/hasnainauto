@@ -83,7 +83,7 @@ const RAW_GROUPS: readonly {
     blurb: "Custom poshish, covers, mats and comfort accessories",
     categories: [
       ["seat-covers", "Custom Poshish", "Poshish", "/images/poshish/ai_st8-red-black-swift.jpg"],
-      ["car-covers", "Car Top Covers", "Top Covers", "/images/products/top-cover-01.jpg"],
+      ["car-covers", "Car Top Covers", "Top Covers", "/images/products/top-cover-poster-why-civic.jpg"],
       ["floor-mats", "5D & TPE Floor Mats", "Floor Mats", "/images/products/7d-floor-mats-premium.jpg"],
       ["dashboard-mats", "Dashboard Mats", "Dash Mats", "/images/products/dashboard-velvet-mat-01.jpg"],
       ["air-press", "Airpress & Door Visors", "Airpress", "/images/products/airpress-clip-on-01.jpg"],
