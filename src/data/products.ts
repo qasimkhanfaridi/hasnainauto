@@ -1207,8 +1207,10 @@ Chinese Fur covers provide exceptional scratch protection and water repellency; 
     rating: 4.9,
     reviewCount: 38,
     images: [
-      "/images/products/top-cover-01.jpg",
-      "/images/products/top-cover-03.jpg"
+      "/images/products/top-cover-poster-why-civic.jpg",
+      "/images/products/top-cover-poster-beat-heat-corolla.jpg",
+      "/images/products/top-cover-poster-beat-heat-civic.jpg",
+      "/images/products/top-cover-poster-supreme-shield.jpg"
     ],
     features: [
       "100% Custom vehicle body fit with mirror pockets",
