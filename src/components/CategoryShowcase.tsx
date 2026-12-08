@@ -28,7 +28,7 @@ export const CategoryShowcase: React.FC = () => {
   if (NAV_CATEGORIES.length === 0) return null;
 
   return (
-    <section className="ns-well" id="collections" aria-labelledby="collTitle">
+    <section className="ns-well ns-well--collections" id="collections" aria-labelledby="collTitle">
       <div className="ns-wrap">
         <header className="ns-sec-hd">
           <div>

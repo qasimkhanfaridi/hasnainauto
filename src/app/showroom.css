@@ -1374,3 +1374,31 @@ html.ns-lock-all body{overflow:hidden}
   .ns-walkin__photo{aspect-ratio:16/10}
   .ns-map--live{height:160px}
 }
+
+
+/* Top Collections compact (2026-12-09, sumair): big box smaller
+   by width and length, desktop + phone. */
+.ns-well--collections{max-width:1120px;margin-inline:auto;padding:26px 0 28px;border-radius:24px}
+.ns-well--collections .ns-wrap{max-width:1040px}
+.ns-well--collections .ns-sec-hd{margin-bottom:16px}
+.ns-well--collections .ns-colls{gap:18px}
+.ns-well--collections .ns-grp-hd{margin-bottom:9px}
+.ns-well--collections .ns-tiles{gap:9px}
+.ns-well--collections .ns-tile{border-radius:12px}
+.ns-well--collections .ns-tile__txt{gap:3px;padding:8px 18px 9px 10px}
+.ns-well--collections .ns-tile--feat .ns-tile__txt{padding:8px 20px 8px 12px}
+@media (min-width:768px){
+  .ns-well--collections{padding:34px 0 36px;border-radius:28px}
+}
+@media (min-width:1024px){
+  .ns-well--collections{max-width:1160px;padding:38px 0 40px}
+  .ns-well--collections .ns-tile .ns-plate{width:96px}
+  .ns-well--collections .ns-tile--feat .ns-plate{width:160px;min-height:76px}
+  .ns-well--collections .ns-tile__txt{padding:0 20px 0 12px}
+}
+@media (max-width:767.98px){
+  .ns-well--collections{margin-inline:10px;padding:22px 0 24px;border-radius:20px}
+  .ns-well--collections .ns-wrap{padding-inline:14px}
+  .ns-well--collections .ns-tiles{gap:8px}
+  .ns-well--collections .ns-tile .ns-plate{margin:5px 5px 0}
+}
