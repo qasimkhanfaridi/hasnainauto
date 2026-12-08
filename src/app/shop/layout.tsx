@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Shop Car Accessories, Top Covers, Mats & LEDs",
+  title: "Shop Car Poshish, Covers, Mats & LED Lights",
   description:
-    "Shop waterproof car top covers, OEM & TXR airpress, velvet dashboard mats, 5D/TP floor mats & Rego/Mother LED headlights at Hasnain Auto Decoration. COD Pakistan.",
+    "Shop car poshish, car top covers, LED headlights, headlight projector lenses, 5D/TPE floor mats, airpress and dashboard mats. COD across Pakistan.",
   path: "/shop/",
 });
 

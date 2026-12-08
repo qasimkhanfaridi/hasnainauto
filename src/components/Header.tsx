@@ -388,7 +388,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
             <Menu className="ns-i" aria-hidden="true" />
           </button>
 
-          <Brand label="Hasnain Auto Decoration Accessories, home" priority />
+          {/* No priority on the 44px logo: only the page's own LCP photo (hero / product
+              gallery) is preloaded (SEO audit 8 Dec 2026, HA-12). */}
+          <Brand label="Hasnain Auto Decoration Accessories, home" />
 
           {/* desktop: the search field is a button that opens the search modal */}
           <button className="ns-search" type="button" onClick={onOpenSearch} aria-label="Search products">
@@ -662,6 +664,20 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
             </Link>
             <Link href="/#visit" onClick={() => closeDrawer(false)}>
               Showroom
+            </Link>
+            <Link
+              href="/shop-by-car"
+              aria-current={pathname === "/shop-by-car" ? "page" : undefined}
+              onClick={() => closeDrawer(false)}
+            >
+              Shop by Car
+            </Link>
+            <Link
+              href="/categories"
+              aria-current={pathname === "/categories" ? "page" : undefined}
+              onClick={() => closeDrawer(false)}
+            >
+              Categories
             </Link>
           </div>
         </div>

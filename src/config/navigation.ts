@@ -1,4 +1,5 @@
 import { ACTIVE_PRODUCTS_DATA, COLLECTION_PRODUCT_SLUGS } from "@/data/products";
+import { collectionIdsForSlug, collectionPath, collectionSlugForId } from "@/app/collections/collection-urls";
 
 /**
  * Site navigation (2026-12-06): ONE list of shop categories, read by the
@@ -11,11 +12,20 @@ import { ACTIVE_PRODUCTS_DATA, COLLECTION_PRODUCT_SLUGS } from "@/data/products"
  * NAV_CATEGORIES, so nothing ever links to an empty page. It comes back by
  * itself as soon as a product is mapped to it.
  *
+ * Links (SEO audit 8 Dec 2026, HA-01): every category opens its static
+ * collection page, /collections/<slug>/ (src/app/collections/). Near-duplicate
+ * collections share one page and one menu entry: Low Beam + High Beam = LED
+ * Headlights, Fog Lights + Pods = Fog Lights & Light Bars, Cabin + Ambient =
+ * Interior LED Lights. The old /shop/?category=<id> links 308 to the same
+ * pages (src/middleware.ts).
+ *
  * To add a category: add the collection and its product slugs in
- * products.ts, then one line in RAW_GROUPS below.
+ * products.ts, then one line in RAW_GROUPS below. To give it its own page,
+ * also add it to src/app/collections/collection-urls.ts and its copy to
+ * src/data/collections-seo.ts; until then it links to the /shop filter.
  */
 export interface NavCategory {
-  /** Collection id: the ?category= value on /shop. */
+  /** Collection id: the key in COLLECTION_PRODUCT_SLUGS (the old ?category= value on /shop). */
   id: string;
   name: string;
   /** Short label for tight spots (phone category strip, desktop nav row). */
@@ -50,14 +60,14 @@ const RAW_GROUPS: readonly {
     name: "LED Lighting",
     blurb: "Headlights, fog lights, bulbs and cabin lighting",
     categories: [
-      ["low-beam", "Low Beam", "Low Beam", "/images/products/y6-h4-mini-projector-lens-1.jpg"],
-      ["high-beam", "High Beam", "High Beam", "/images/products/rego-racing-h4-led-headlights-1.jpg"],
-      ["fog-lights", "Fog Lights", "Fog Lights", "/images/products/led-off-road-light-bar-5-lens-1.jpg"],
-      ["parking-lights", "Parking Lights", "Parking", "/images/products/premium-t10-led-bulbs-ultra-bright-1.jpg"],
-      ["cabin-lights", "Cabin Lights", "Cabin", "/images/products/super-bright-led-interior-dome-lights-1.jpg"],
-      ["ambient-lights", "Ambient Lights", "Ambient", "/images/products/premium-auto-led-interior-light-kit-1.jpg"],
-      ["auxpods", "Pods - Auxiliary Lighting", "Pods", "/images/products/4x4-led-off-road-light-bar-4-lens-1.jpg"],
-      ["motorcycle-leds", "Motorcycle LEDs", "Bike LEDs", "/images/products/rego-motorcycle-led-headlight-1.jpg"],
+      // Also holds every High Beam kit (each H4 kit is dual beam), so one entry.
+      ["low-beam", "LED Headlights", "Headlights", "/images/products/y6-h4-mini-projector-lens-1.jpg"],
+      // Also holds the Pods (auxiliary lights): the same two light bars.
+      ["fog-lights", "Fog Lights & Light Bars", "Fog Lights", "/images/products/led-off-road-light-bar-5-lens-1.jpg"],
+      ["parking-lights", "T10 Parking Lights", "Parking", "/images/products/premium-t10-led-bulbs-ultra-bright-1.jpg"],
+      // Also holds the Ambient Lights (both are in Cabin Lights too).
+      ["cabin-lights", "Interior LED Lights", "Interior", "/images/products/super-bright-led-interior-dome-lights-1.jpg"],
+      ["motorcycle-leds", "Motorcycle LED Headlights", "Bike LEDs", "/images/products/rego-motorcycle-led-headlight-1.jpg"],
       // No products yet: hidden until a product is mapped to them in products.ts.
       ["turn-signal", "Turn Signal", "Turn Signal", "/images/products/super-bright-t10-led-bulbs-1.jpg"],
       ["dynamic-side-mirrors", "Dynamic Side Mirrors", "Side Mirrors", "/images/products/sh-pro-two-colour-led-headlight-1.jpg"],
@@ -74,21 +84,33 @@ const RAW_GROUPS: readonly {
     categories: [
       ["seat-covers", "Custom Poshish", "Poshish", "/images/poshish/ai_st8-red-black-swift.jpg"],
       ["car-covers", "Car Top Covers", "Top Covers", "/images/products/top-cover-01.jpg"],
-      ["floor-mats", "Floor & TP Mats", "Floor Mats", "/images/products/7d-floor-mats-premium.jpg"],
+      ["floor-mats", "5D & TPE Floor Mats", "Floor Mats", "/images/products/7d-floor-mats-premium.jpg"],
       ["dashboard-mats", "Dashboard Mats", "Dash Mats", "/images/products/dashboard-velvet-mat-01.jpg"],
-      ["air-press", "Door Visors & Air Press", "Air Press", "/images/products/airpress-clip-on-01.jpg"],
+      ["air-press", "Airpress & Door Visors", "Airpress", "/images/products/airpress-clip-on-01.jpg"],
       ["sunshades-curtains", "Sunshades & Curtains", "Sunshades", "/images/products/window-curtains-mesh-01.jpg"],
       ["car-perfumes", "Car Perfumes", "Perfumes", "/images/car-perfumes.jpg"],
     ],
   },
 ];
 
-/** Shop URL for a collection (Next adds the trailing slash). */
-export const categoryHref = (collectionId: string): string => `/shop?category=${collectionId}`;
+/**
+ * Link for a collection: its static page /collections/<slug>/ (merged ids such as
+ * "high-beam" give the shared page). A collection without a page yet keeps the /shop filter.
+ */
+export const categoryHref = (collectionId: string): string => {
+  const slug = collectionSlugForId(collectionId);
+  return slug ? collectionPath(slug) : `/shop?category=${encodeURIComponent(collectionId)}`;
+};
+
+/** The collection ids a category stands for: every id merged into its page, or just its own. */
+const memberIds = (collectionId: string): string[] => {
+  const slug = collectionSlugForId(collectionId);
+  return slug ? collectionIdsForSlug(slug) : [collectionId];
+};
 
 const liveCount = (collectionId: string): number => {
-  const slugs = COLLECTION_PRODUCT_SLUGS[collectionId] ?? [];
-  return ACTIVE_PRODUCTS_DATA.filter((p) => slugs.includes(p.slug)).length;
+  const slugs = new Set(memberIds(collectionId).flatMap((id) => COLLECTION_PRODUCT_SLUGS[id] ?? []));
+  return ACTIVE_PRODUCTS_DATA.filter((p) => slugs.has(p.slug)).length;
 };
 
 /** Menu groups, each with only the categories that have products. */
@@ -111,6 +133,23 @@ export const NAV_GROUPS: NavGroup[] = RAW_GROUPS.map((group) => ({
 /** Every category that has products, flat, in menu order. */
 export const NAV_CATEGORIES: NavCategory[] = NAV_GROUPS.flatMap((group) => group.categories);
 
-/** Look a category up by its collection id (undefined if empty or unknown). */
-export const findNavCategory = (collectionId: string | null | undefined): NavCategory | undefined =>
-  collectionId ? NAV_CATEGORIES.find((category) => category.id === collectionId) : undefined;
+/**
+ * Look a category up by its collection id (undefined if empty or unknown). A merged id
+ * ("high-beam", "auxpods", "ambient-lights") finds the menu entry that holds it.
+ */
+export const findNavCategory = (collectionId: string | null | undefined): NavCategory | undefined => {
+  if (!collectionId) return undefined;
+  const slug = collectionSlugForId(collectionId);
+  return NAV_CATEGORIES.find(
+    (category) => category.id === collectionId || (!!slug && collectionSlugForId(category.id) === slug)
+  );
+};
+
+/**
+ * The menu entry whose collection page is this path ("/collections/led-headlights/" or
+ * without the trailing slash), for marking the current category in the header.
+ */
+export const findNavCategoryByPath = (pathname: string | null | undefined): NavCategory | undefined => {
+  const path = pathname ? (pathname.endsWith("/") ? pathname : `${pathname}/`) : "";
+  return path.startsWith("/collections/") ? NAV_CATEGORIES.find((category) => category.href === path) : undefined;
+};

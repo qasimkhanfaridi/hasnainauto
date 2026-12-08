@@ -9,12 +9,29 @@ import { BrandsStrip } from "@/components/BrandsStrip";
 import { ContactSection } from "@/components/ContactSection";
 import { pageMeta } from "@/config/seo";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { ACTIVE_PRODUCTS_DATA, SEAT_COVER_QUALITIES } from "@/data/products";
+
+/*
+ * Homepage copy (SEO audit 8 Dec 2026, HA-02 / HA-06 / HA-10). Every fact below is read
+ * from src/config/business.ts and src/data/products.ts (address, hours, poshish grades and
+ * prices, warranties), so nothing here is typed twice. No delivery-fee wording on purpose:
+ * the delivery rule is an open owner question.
+ */
+const { address, openingHours } = BUSINESS_CONFIG;
+/** "+923125127096" -> "0312-5127096" (same format as the footer). */
+const PHONE_LOCAL = `0${BUSINESS_CONFIG.phoneRaw.slice(3, 6)}-${BUSINESS_CONFIG.phoneRaw.slice(6)}`;
+const rs = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;
+
+const GRADES = SEAT_COVER_QUALITIES;
+const POSHISH_FROM = Math.min(...GRADES.map((g) => g.hatchbackPrice));
+const POSHISH_WARRANTY = ACTIVE_PRODUCTS_DATA.find((p) => p.isSeatCover && p.warranty)?.warranty;
+const LED_WARRANTY = ACTIVE_PRODUCTS_DATA.find((p) => p.category === "led-lights" && p.warranty)?.warranty;
+const SHOP_ADDRESS = address.full.replace(/, Pakistan$/, "");
 
 export const metadata: Metadata = pageMeta({
-  title: "Best Car Seat Covers, Poshish & Auto Decoration Saddar Rawalpindi | Hasnain Auto",
-  absoluteTitle: "Best Car Seat Covers, Poshish & Auto Decoration Saddar Rawalpindi | Hasnain Auto",
-  description:
-    "Top-rated car seat covers, custom VIP leather poshish, 5D/7D floor mats, car covers & copper LED headlights in Saddar Rawalpindi. Walk-in fitting at Azhar Shaheed Market & COD Pakistan. Call 0312-5127096.",
+  title: "Car Poshish & Seat Covers Saddar, Rawalpindi",
+  absoluteTitle: "Car Poshish & Seat Covers Saddar, Rawalpindi | Hasnain Auto",
+  description: `Custom car poshish (seat covers) in ${GRADES.length} grades, car top covers, LED headlights & TPE floor mats. Fitting at our Saddar, Rawalpindi shop. COD across Pakistan.`,
   path: "/",
 });
 
@@ -37,67 +54,46 @@ const WEBSITE_SITE_NAME_JSONLD = {
   },
 };
 
+/** Visible on the page (FAQ section) and in the FAQPage JSON-LD, from this one list. */
+const HOME_FAQ: { q: string; a: string }[] = [
+  {
+    q: "Where is Hasnain Auto Decoration in Rawalpindi?",
+    a: `${BUSINESS_CONFIG.name} is at ${SHOP_ADDRESS}. Opening hours: ${openingHours.weekdays}; ${openingHours.sunday}. Call or WhatsApp ${PHONE_LOCAL}.`,
+  },
+  {
+    q: "How much does car poshish cost?",
+    a: `Custom poshish (seat covers) comes in ${GRADES.length} grades. Price per set, hatchback / sedan: ${GRADES.map(
+      (g) => `${g.label} ${rs(g.hatchbackPrice)} / ${rs(g.sedanPrice)}`
+    ).join(", ")}. SUV and 4x4 sets are priced on WhatsApp.${
+      POSHISH_WARRANTY ? ` Every grade has a ${POSHISH_WARRANTY.toLowerCase()}.` : ""
+    }`,
+  },
+  {
+    q: "Do you fit LED headlights and poshish at the shop?",
+    a: `Yes. LED headlight kits are fitted free with beam calibration at our ${address.area} workshop, and custom poshish has walk-in fitting at the shop. Other accessories can be fitted there too.`,
+  },
+  {
+    q: "Do you deliver across Pakistan?",
+    a: `Yes. Order on this site or on WhatsApp and pay Cash on Delivery anywhere in ${address.country}. Our dispatch team calls your number to verify the order before dispatch.`,
+  },
+  ...(LED_WARRANTY
+    ? [
+        {
+          q: "What warranty do LED lights have?",
+          a: `LED lights carry a ${LED_WARRANTY}. Claims are checked on inspection; water damage, accidents and theft are not covered.`,
+        },
+      ]
+    : []),
+];
+
 const HOMEPAGE_FAQ_JSONLD = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Where can I find the best car seat covers and leather poshish in Rawalpindi?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Hasnain Auto Decoration at 1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi provides the highest quality custom-fit car seat covers and VIP leather poshish in Rawalpindi and Islamabad. We offer breathable leatherette, diamond-stitch VIP poshish, and honeycomb comfort seat covers with same-day on-spot installation.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "Which is the top auto decoration shop in Saddar Rawalpindi?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Hasnain Auto Decoration is recognized as the top auto decoration shop in Saddar Rawalpindi. Located at Azhar Shaheed Auto Market on Kashmir Road, we specialize in custom car seat covers, 5D/7D all-weather floor mats, waterproof car covers, copper LED headlights, and full car interior accessories with workshop fitting and nationwide Cash on Delivery.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "What is Hasnain Auto Decoration & Accessories and where is it located?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Hasnain Auto Decoration & Accessories is Rawalpindi's premier automotive accessories and car lighting showroom located at 1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi, Pakistan. We offer custom-fit all-weather car top covers, high-output copper LED headlights, OEM clip-on window airpress door visors, laser-cut velvet dashboard mats, 5D/TP all-weather floor mats, and custom leatherette seat covers.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "Does Hasnain Auto Decoration offer Cash on Delivery (COD) across Pakistan?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, Hasnain Auto Decoration provides nationwide Cash on Delivery (COD) across all cities in Pakistan, including Islamabad, Rawalpindi, Lahore, Karachi, Peshawar, Multan, Faisalabad, and Sialkot. You can order directly online at hasnainauto.com or message us on WhatsApp at +92 312 5127096.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "What qualities of car top covers are available at Hasnain Auto Decoration?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Hasnain Auto Decoration provides 5 distinct fabric qualities of custom-fit car body covers: Chinese Fur (imported soft cotton fleece lining with waterproof shell), Japanese Rubber Coat (double-layer heavy-duty rubber composite with 5-6 year lifespan), Microfiber (scratchless paint-protection interior for dark vehicles), Silver Fur, and Silver Economy. Sizing is custom tailored for Hatchbacks, Sedans, Crossovers, and large SUVs.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "Which car LED headlight models are best for night driving in Pakistan?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We recommend our copper-rod heatsink LED kits including REGO Racing H4, MOTHER 6-Copper, B-Pro 8-Copper, and KTM Ai smartphone app-controlled LED headlights. They feature 6000K pure white and 3000K warm yellow all-weather dimming to cut through thick winter fog and monsoon rain with zero dark spots and a 1-year replacement warranty.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "Can I get in-store fitting and installation at Hasnain Auto in Saddar Rawalpindi?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, our expert technicians offer professional in-store installation at our Kashmir Road Saddar showroom, including LED headlight fitting, beam alignment, door visor airpress installation, and custom seat cover poshish.",
-      },
-    },
-  ],
+  "mainEntity": HOME_FAQ.map(({ q, a }) => ({
+    "@type": "Question",
+    "name": q,
+    "acceptedAnswer": { "@type": "Answer", "text": a },
+  })),
 };
 
 export default function HomePage() {
@@ -113,6 +109,27 @@ export default function HomePage() {
       />
       {/* Hero carousel + hot deals / trust console */}
       <HeroSection />
+
+      {/* The page's one H1 and a short intro: what the shop is, where, and how to buy */}
+      <section className="ns-pagehd" aria-labelledby="homeTitle">
+        <div className="ns-wrap">
+          <p className="ns-eyebrow">
+            <i className="ns-slashes" aria-hidden="true" />
+            {BUSINESS_CONFIG.name}
+          </p>
+          <h1 className="ns-h1" id="homeTitle">
+            Car Poshish, Seat Covers &amp; LED Headlights in <em>{address.area}, {address.city}</em>
+          </h1>
+          <i className="ns-drl" aria-hidden="true" />
+          <p className="ns-posh__text">
+            We are a car accessories shop and custom poshish workshop at {address.market}, {address.street},{" "}
+            {address.area}, {address.city}. We make custom-fitted car poshish (seat covers) in {GRADES.length} grades, from{" "}
+            {rs(POSHISH_FROM)} for a hatchback, and sell car top covers (parachute and waterproof), LED headlights and
+            headlight projector lenses, 5D and TPE floor mats, airpress door visors and dashboard mats. Walk in for
+            fitting at our {address.area} shop, or order online with Cash on Delivery anywhere in {address.country}.
+          </p>
+        </div>
+      </section>
 
       {/* SELECT YOUR VEHICLE fitment finder */}
       <VehicleSocketFinderHero />
@@ -131,6 +148,32 @@ export default function HomePage() {
 
       {/* Walk in Today */}
       <ContactSection />
+
+      {/* Questions (well): the same Q&As as the FAQPage JSON-LD above */}
+      <section className="ns-well" aria-labelledby="faqTitle">
+        <div className="ns-wrap">
+          <header className="ns-sec-hd">
+            <div>
+              <p className="ns-eyebrow">
+                <i className="ns-slashes" aria-hidden="true" />
+                {HOME_FAQ.length} questions
+              </p>
+              <h2 className="ns-h2" id="faqTitle">
+                Common <em>Questions</em>
+              </h2>
+              <i className="ns-drl" aria-hidden="true" />
+            </div>
+          </header>
+          <div className="ns-desc">
+            {HOME_FAQ.map(({ q, a }) => (
+              <React.Fragment key={q}>
+                <h3>{q}</h3>
+                <p>{a}</p>
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

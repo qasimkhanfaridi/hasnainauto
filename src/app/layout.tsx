@@ -4,6 +4,20 @@ import "./showroom.css";
 import { barlow, barlowCondensed } from "./fonts";
 import { Providers } from "@/components/Providers";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { ACTIVE_PRODUCTS_DATA, SEAT_COVER_QUALITIES } from "@/data/products";
+
+// LocalBusiness priceRange from the live catalogue (cheapest item to the dearest
+// poshish set), so it never drifts from products.ts again (SEO audit 8 Dec 2026, HA-16).
+const CATALOGUE_PRICES = [
+  ...ACTIVE_PRODUCTS_DATA.filter((p) => !p.isSeatCover).map((p) => p.salePrice || p.price),
+  ...SEAT_COVER_QUALITIES.flatMap((q) => [q.hatchbackPrice, q.sedanPrice]),
+];
+const rs = (n: number) => `Rs. ${n.toLocaleString("en-PK")}`;
+const PRICE_RANGE = `${rs(Math.min(...CATALOGUE_PRICES))} - ${rs(Math.max(...CATALOGUE_PRICES))}`;
+
+const SITE_TITLE = "Car Poshish, Seat Covers & Car Accessories | Hasnain Auto";
+const SITE_DESCRIPTION =
+  "Custom car poshish (seat covers) with 5-year stitching warranty, car top covers, LED headlights & floor mats. Fitting in Saddar, Rawalpindi. COD Pakistan.";
 
 export const viewport: Viewport = {
   themeColor: "#0B0D11",
@@ -14,11 +28,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Custom Car Poshish, Seat Covers & Auto Accessories Pakistan | Hasnain Auto",
-    template: "%s | Hasnain Auto Decoration",
+    default: SITE_TITLE,
+    template: "%s | Hasnain Auto",
   },
-  description:
-    "Pakistan's trusted custom car poshish & seat covers with 5-year stitching warranty. Hand-fitted leather poshish, 5D/7D floor mats, car covers & copper LED headlights. Walk-in Rawalpindi or COD delivery all Pakistan. Call 0312-5127096.",
+  description: SITE_DESCRIPTION,
   keywords: BUSINESS_CONFIG.meta.keywords,
   applicationName: "Hasnain Auto Decoration",
   appleWebApp: {
@@ -43,9 +56,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_PK",
     url: `${BUSINESS_CONFIG.meta.siteUrl}/`,
-    title: "Custom Car Poshish, Seat Covers & Auto Accessories Pakistan | Hasnain Auto",
-    description:
-      "Pakistan's trusted custom car poshish & seat covers with 5-year stitching warranty. Hand-fitted leather poshish, floor mats, car covers & copper LED headlights. COD delivery all Pakistan.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     siteName: "Hasnain Auto Decoration",
     images: [
       {
@@ -58,9 +70,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom Car Poshish & Auto Accessories Pakistan | Hasnain Auto",
-    description:
-      "Custom car poshish with 5-year warranty, copper LED headlights, floor mats & car covers. Walk-in Rawalpindi or COD delivery all Pakistan.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ["/images/products/rego-racing-led-01.jpg"],
   },
   robots: {
@@ -104,7 +115,7 @@ export default function RootLayout({
         "disambiguatingDescription":
           "Hasnain Auto Decoration & Accessories is a well-known automotive aftermarket retail store, car lighting specialist, and custom upholstery poshish workshop established in Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi, Pakistan.",
         "description":
-          "Pakistan's trusted custom car poshish & auto accessories shop. Hand-stitched leather seat covers with 5-year warranty, custom-fit car top covers, copper LED headlights, 5D/TP floor mats, dashboard mats & airpress. Walk-in workshop Rawalpindi or COD delivery across Pakistan.",
+          "Pakistan's trusted custom car poshish & auto accessories shop. Hand-stitched leather seat covers with 5-year warranty, custom-fit car top covers, copper LED headlights, 5D/TPE floor mats, dashboard mats & airpress. Walk-in workshop Rawalpindi or COD delivery across Pakistan.",
         "url": BUSINESS_CONFIG.meta.siteUrl,
         "logo": {
           "@type": "ImageObject",
@@ -117,7 +128,7 @@ export default function RootLayout({
           `${BUSINESS_CONFIG.meta.siteUrl}/images/hasnain-auto-logo-lockup.jpg`,
         ],
         "telephone": BUSINESS_CONFIG.phone,
-        "priceRange": "Rs. 1,000 - Rs. 50,000",
+        "priceRange": PRICE_RANGE,
         "currenciesAccepted": "PKR",
         "paymentAccepted": [
           "Cash",
@@ -152,7 +163,7 @@ export default function RootLayout({
           "Car LED Headlights",
           "Car Top Covers",
           "5D Floor Mats",
-          "TP Floor Mats",
+          "TPE Floor Mats",
           "Door Visors Airpress",
           "Custom Dashboard Mats",
           "Car Interior Accessories Pakistan",

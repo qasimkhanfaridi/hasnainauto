@@ -10,7 +10,7 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 const SERVICES: { value: string; label: string }[] = [
   { value: "LED Headlights & Fog Lights", label: "LED Headlights & Fog Lights" },
   { value: "Custom Leather Seat Covers", label: "Custom Leather Seat Covers" },
-  { value: "7D Luxury Floor Mats", label: "7D Luxury Floor Mats" },
+  { value: "5D & TPE Floor Mats", label: "5D & TPE Floor Mats" },
   { value: "Multimedia Android Panel & Camera", label: "Multimedia Android Panel & Camera" },
   { value: "Exterior Styling & Mud Flaps", label: "Exterior Styling & Mud Flaps" },
   { value: "General Consultation & Fitting", label: "General Consultation & Fitting" },

@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Hasnain Auto Decoration & Accessories",
     short_name: "Hasnain Auto",
     description:
-      "Hasnain Auto Decoration, Saddar Rawalpindi — waterproof car top covers, copper LED headlights, OEM airpress, laser-cut dashboard mats, 5D/TP floor mats & custom seat covers.",
+      "Hasnain Auto Decoration, Saddar Rawalpindi — waterproof car top covers, copper LED headlights, OEM airpress, laser-cut dashboard mats, 5D/TPE floor mats & custom seat covers.",
     start_url: "/",
     display: "standalone",
     background_color: "#0b0f19",

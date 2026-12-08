@@ -10,9 +10,9 @@ import { pageMeta } from "@/config/seo";
 import { BUSINESS_CONFIG } from "@/config/business";
 
 export const metadata: Metadata = pageMeta({
-  title: "Car Accessories, Top Covers, Mats & LED Departments",
+  title: "All Categories: Poshish, Covers, Mats & LEDs",
   description:
-    "Explore car accessory departments at Hasnain Auto Decoration, Saddar Rawalpindi: waterproof car top covers, airpress, dashboard mats, curtains, 5D/TP mats & copper LEDs.",
+    "Browse every department at Hasnain Auto, Saddar Rawalpindi: custom poshish, car top covers, airpress, dashboard mats, curtains, 5D/TPE mats and LED lights.",
   path: "/categories/",
 });
 

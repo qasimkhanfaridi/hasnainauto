@@ -78,6 +78,8 @@ export const Footer: React.FC = () => {
               {i === lastGroup && (
                 <>
                   <Link href="/shop">All Products</Link>
+                  <Link href="/categories">All Categories</Link>
+                  <Link href="/shop-by-car">Shop by Car</Link>
                   <Link href="/contact">About Us</Link>
                 </>
               )}

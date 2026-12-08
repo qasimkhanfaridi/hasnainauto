@@ -45,13 +45,13 @@ export const CATEGORIES_DATA: CategoryInfo[] = [
   {
     id: "floor-mats",
     slug: "floor-mats",
-    name: "Floor & TP Mats",
-    description: "5D molded, simple mats & full protection TP mats",
-    shortDesc: "5D deep-dish all-weather molded mats and indestructible TP floor liners.",
+    name: "Floor & TPE Mats",
+    description: "5D molded, simple mats & full protection TPE mats",
+    shortDesc: "5D deep-dish all-weather molded mats and indestructible TPE floor liners.",
     itemCount: "Complete Coverage",
     image: "/images/products/7d-floor-mats-premium.jpg",
     isHero: false,
-    subcategories: ["Floor Mats", "Trunk Mats", "All-Weather Mats", "5D Mats", "TP Mats"],
+    subcategories: ["Floor Mats", "All-Weather Mats", "5D Mats", "TPE Mats"],
   },
   {
     id: "exterior-accessories",
@@ -80,7 +80,7 @@ export const CATEGORIES_DATA: CategoryInfo[] = [
     slug: "combo-deals",
     name: "Combo Deals",
     description: "Bundle & save on complete car upgrades",
-    shortDesc: "Discounted interior upgrades pairing tailored seat covers with 7D mats.",
+    shortDesc: "Discounted interior upgrades pairing tailored seat covers with floor mats.",
     itemCount: "Special Value",
     image: "/images/products/seat-cover-floor-mat-combo.jpg",
     isHero: false,
@@ -629,7 +629,7 @@ Key Features & Specifications:
     shortDescription: "Premium ultra-bright T10 LED bulbs for automotive lighting.",
     description: `Crisp, High-Output White Brilliance! Upgrade Dull Factory Bulbs to Modern 12V LED Illumination in Seconds.
 
-Elevate your vehicle's exterior and interior styling with the Premium T10 W5W Ultra-Bright LED Bulbs. Encased in a crystal-clear, heat-resistant silicone sleeve for superior shock and moisture protection, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 6000K Crystal White glow on standard 12V automotive systems.
+Elevate your vehicle's exterior and interior styling with the T10 LED Bulbs (Premium Automotive Lighting). Encased in a crystal-clear, heat-resistant silicone sleeve for superior shock and moisture protection, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 6000K Crystal White glow on standard 12V automotive systems.
 
 Key Features & Specifications:
 - Ultra-Bright Multi-SMD Array: Delivers intense, crisp 6000K Crystal White illumination with zero dark spots, outshining standard halogen T10 bulbs.
@@ -690,14 +690,11 @@ Key Features & Specifications:
     shortDescription: "Premium festoon LED bulbs with one large COB chip each.",
     description: `Upgrade Dull Yellow Cabin Lights to Crisp, Luxury White Brilliance!
 
-Give your car's interior a clean, modern, and luxury feel with the 31MM-21LED Premium Series Festoon Bulb. Designed to replace dim, factory-installed yellowish halogen bulbs, this compact powerhouse packs 21 high-intensity SMD LED chips into a standard 31mm frame. Whether you are looking for something in your cabin at night, lighting up your trunk, or illuminating your license plate, it delivers bright, uniform, crystal-white illumination without draining your car's battery.
+Give your car's interior a clean, modern, and luxury feel with the Premium LED Festoon Bulbs (COB). Designed to replace dim, factory-installed yellowish halogen bulbs, each bulb carries one large COB (chip-on-board) LED chip for a wide, bright spread of light in your cabin, trunk or license plate light.
 
 Key Features & Specifications:
-- 21x High-Brightness SMD LED Chips: Engineered with a dense 3x7 LED array that provides 300% brighter, wider, and shadow-free illumination compared to stock bulbs.
-- Standard 31mm Festoon Fitment (DE3175 / DE3022): Universal 31mm length fits directly into most car dome lights, map/reading lights, door courtesy lights, trunk/boot lights, and license plate housings.
-- Gold-Plated Conductive Terminals: Precision-crafted metallic end caps ensure a tight, rust-free connection with zero flickering over bumpy roads.
-- Built-In Aluminum Heat Dissipation: Features an integrated metallic heatsink backing to prevent overheating and ensure a long, reliable lifespan.
-- Energy Efficient & Low Power Draw: Operates on standard 12V DC automotive power while consuming minimal energy and generating very low heat.
+- One Large COB Chip per Bulb: A single wide chip-on-board LED gives a wide, bright spread of light.
+- Festoon Fitment: For festoon sockets in dome lights, map/reading lights, door courtesy lights, trunk/boot lights, and license plate housings.
 - Instant Plug-and-Play Installation: No wiring or modification required — simply remove your old bulb and snap this LED into place in seconds.`,
     category: "led-lights",
     subcategory: "Interior Lighting",
@@ -721,10 +718,10 @@ Key Features & Specifications:
     shortDescription: "Canbus error-free T10 LED bulbs, 8000K.",
     description: `Crisp, High-Output White Brilliance! Upgrade Dull Factory Bulbs to Modern 12V LED Illumination in Seconds.
 
-Elevate your vehicle's exterior and interior styling with the Premium T10 W5W Ultra-Bright LED Bulbs. Encased in a crystal-clear, heat-resistant silicone sleeve for superior shock and moisture protection, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 6000K Crystal White glow on standard 12V automotive systems.
+Elevate your vehicle's exterior and interior styling with the Premium T10 LED Canbus Bulbs (8000K). Encased in a crystal-clear, heat-resistant silicone sleeve for superior shock and moisture protection, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 8000K glow on standard 12V automotive systems and are Canbus error-free.
 
 Key Features & Specifications:
-- Ultra-Bright Multi-SMD Array: Delivers intense, crisp 6000K Crystal White illumination with zero dark spots, outshining standard halogen T10 bulbs.
+- Ultra-Bright Multi-SMD Array: Delivers intense, crisp 8000K illumination with zero dark spots, outshining standard halogen T10 bulbs.
 - Protective Clear Silicone Encapsulation: Fully sealed against water, humidity, dust, and road vibrations while resisting engine bay heat.
 - Universal T10 / W5W Fitment (194 / 168): Direct replacement for standard 12V wedge sockets across cars and motorcycles, including parking lights, number plate lights, speedometer clusters, and interior dome/map housings.
 - Low Power Draw & Cool Operation: Consumes minimal 12V DC current to protect your battery and prevent melting or yellowing of plastic light lenses.
@@ -751,11 +748,10 @@ Key Features & Specifications:
     shortDescription: "Premium ultra-bright T10 LED bulbs with a white ceramic body.",
     description: `Crisp, High-Output White Brilliance! Upgrade Dull Factory Bulbs to Modern 12V LED Illumination in Seconds.
 
-Elevate your vehicle's exterior and interior styling with the Premium T10 W5W Ultra-Bright LED Bulbs. Encased in a crystal-clear, heat-resistant silicone sleeve for superior shock and moisture protection, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 6000K Crystal White glow on standard 12V automotive systems.
+Elevate your vehicle's exterior and interior styling with the Premium T10 LED Bulbs (Ultra Bright, Ceramic). Built on a white ceramic body, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 6000K Crystal White glow on standard 12V automotive systems.
 
 Key Features & Specifications:
 - Ultra-Bright Multi-SMD Array: Delivers intense, crisp 6000K Crystal White illumination with zero dark spots, outshining standard halogen T10 bulbs.
-- Protective Clear Silicone Encapsulation: Fully sealed against water, humidity, dust, and road vibrations while resisting engine bay heat.
 - Universal T10 / W5W Fitment (194 / 168): Direct replacement for standard 12V wedge sockets across cars and motorcycles, including parking lights, number plate lights, speedometer clusters, and interior dome/map housings.
 - Low Power Draw & Cool Operation: Consumes minimal 12V DC current to protect your battery and prevent melting or yellowing of plastic light lenses.
 - Instant Plug-and-Play Installation: Simple direct-fit base allows effortless installation in seconds with zero wire cutting or modifications.`,
@@ -781,10 +777,10 @@ Key Features & Specifications:
     shortDescription: "Super bright T10 LED bulbs, 12V.",
     description: `Crisp, High-Output White Brilliance! Upgrade Dull Factory Bulbs to Modern 12V LED Illumination in Seconds.
 
-Elevate your vehicle's exterior and interior styling with the Premium T10 W5W Ultra-Bright LED Bulbs. Encased in a crystal-clear, heat-resistant silicone sleeve for superior shock and moisture protection, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 6000K Crystal White glow on standard 12V automotive systems.
+Elevate your vehicle's exterior and interior styling with the T10 LED Bulbs (Super Bright). Encased in a crystal-clear, heat-resistant silicone sleeve for superior shock and moisture protection, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 6000K Crystal White glow on standard 12V automotive systems.
 
 Key Features & Specifications:
-- Ultra-Bright Multi-SMD Array: Delivers intense, crisp 6000K Crystal White illumination with zero dark spots, outshining standard halogen T10 bulbs.
+- Super Bright Multi-SMD Array: Delivers intense, crisp 6000K Crystal White illumination with zero dark spots, outshining standard halogen T10 bulbs.
 - Protective Clear Silicone Encapsulation: Fully sealed against water, humidity, dust, and road vibrations while resisting engine bay heat.
 - Universal T10 / W5W Fitment (194 / 168): Direct replacement for standard 12V wedge sockets across cars and motorcycles, including parking lights, number plate lights, speedometer clusters, and interior dome/map housings.
 - Low Power Draw & Cool Operation: Consumes minimal 12V DC current to protect your battery and prevent melting or yellowing of plastic light lenses.
@@ -1595,15 +1591,15 @@ Key Features & Specifications:
   {
     id: "tp-all-weather-floor-mats",
     productNumber: 35,
-    name: "TP Extreme Protection All-Weather Floor Mats",
+    name: "TPE Extreme Protection All-Weather Floor Mats",
     slug: "tp-all-weather-floor-mats",
-    shortDescription: "Heavy-duty TP injection molded 3D all-weather full protection floor mats.",
+    shortDescription: "Heavy-duty TPE (TP) injection molded 3D all-weather full protection floor mats.",
     description: `The Toughest Floor Protection Ever Made! 100% Heavy-Duty Thermoplastic Injection Molded.
 
-For drivers who demand indestructible floor protection that handles heavy mud, gravel, water, and daily abuse without deforming or cracking, TP Floor Mats deliver unparalleled performance. Injection-molded from heavy-duty Thermoplastic (TP) elastomer, these mats offer maximum deep-dish wall height, zero toxic chemical odor, and 100% laser-scanned vehicle floor coverage.
+For drivers who demand indestructible floor protection that handles heavy mud, gravel, water, and daily abuse without deforming or cracking, TPE (TP) Floor Mats deliver unparalleled performance. Injection-molded from heavy-duty thermoplastic elastomer (TPE), these mats offer maximum deep-dish wall height, zero toxic chemical odor, and 100% laser-scanned vehicle floor coverage.
 
 Key Features & Extreme Durability:
-- Heavy-Duty TP Elastomer: Extremely durable thermoplastic that will not deform, crack, or curl even under extreme 50°C summer heat or freezing winter temperatures.
+- Heavy-Duty TPE (Thermoplastic Elastomer): Extremely durable thermoplastic that will not deform, crack, or curl even under extreme 50°C summer heat or freezing winter temperatures.
 - Ultra-Deep Spill Channels: Channels and reservoirs trap liters of spilled liquids, mud, and sand away from your footwear and carpet.
 - Direct OEM Snap-Lock Holes: Retains factory floor anchor hooks for zero sliding under pedals, ensuring total driving safety.
 - Quick Jet-Wash Cleaning: Mud and grime rinse off instantly with high-pressure water.`,
@@ -1621,13 +1617,13 @@ Key Features & Extreme Durability:
       "/images/products/floor-mats-5d-studio.jpg"
     ],
     features: [
-      "Heavy-duty thermoplastic (TP) injection molded",
+      "Heavy-duty thermoplastic elastomer (TPE) injection molded",
       "Extra deep dish spill-containment reservoirs",
       "Zero toxic odor, eco-friendly automotive grade",
       "OEM anchor lock compatibility for pedal safety"
     ],
     specifications: {
-      "Material": "Heavy-Duty Thermoplastic Elastomer (TP)",
+      "Material": "Heavy-Duty Thermoplastic Elastomer (TPE)",
       "Cleaning": "Pressure Wash Safe",
       "Coverage": "Complete Laser-Scanned Floor Fit"
     },
@@ -1853,7 +1849,7 @@ export const COLLECTIONS_LIST: CollectionInfo[] = [
   { id: "seat-covers", name: "Custom Poshish" },
   { id: "car-covers", name: "Car Top Covers" },
   { id: "air-press", name: "Door Visors & Air Press" },
-  { id: "floor-mats", name: "Floor & TP Mats" },
+  { id: "floor-mats", name: "Floor & TPE Mats" },
   { id: "sunshades-curtains", name: "Sunshades & Curtains" },
   { id: "dashboard-mats", name: "Dashboard Mats" },
   { id: "car-perfumes", name: "Car Perfumes" },

@@ -32,8 +32,12 @@ import {
   PoshishPricedSize,
   poshishPrice,
   poshishSizeForModel,
+  poshishGradeFor,
 } from "@/data/products";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { categoryHref } from "@/config/navigation";
+import { collectionSlugForId } from "@/app/collections/collection-urls";
+import { getCollectionPage } from "@/data/collections-seo";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
@@ -428,40 +432,97 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     return () => document.body.classList.remove("ha-stickybar-visible");
   }, [barVisible]);
 
-  // Breadcrumb: the shop collection this product is in, when there is one.
-  const collection = COLLECTIONS_LIST.find((c) => (COLLECTION_PRODUCT_SLUGS[c.id] ?? []).includes(product.slug));
+  // Breadcrumb: the collection page this product is on, when there is one. The visible
+  // breadcrumb and the BreadcrumbList JSON-LD below are built from these same names and
+  // URLs, so they always match (SEO audit 8 Dec 2026, HA-06). The name is the collection
+  // page's own short name (CollectionPage.name, also its BreadcrumbList name), not the old
+  // COLLECTIONS_LIST name: merged pages ("Low Beam" -> LED Headlights) keep one name.
+  const inCollection = (id: string) => (COLLECTION_PRODUCT_SLUGS[id] ?? []).includes(product.slug);
+  const collectionPage = COLLECTIONS_LIST.filter((c) => inCollection(c.id))
+    .map((c) => collectionSlugForId(c.id))
+    .map((s) => (s ? getCollectionPage(s) : undefined))
+    .find((p) => p !== undefined);
+  const oldCollection = collectionPage ? undefined : COLLECTIONS_LIST.find((c) => inCollection(c.id));
+  const collectionCrumb = collectionPage
+    ? { name: collectionPage.name, href: collectionPage.path }
+    : oldCollection
+      ? { name: oldCollection.name, href: categoryHref(oldCollection.id) }
+      : undefined;
+  const collectionUrl = collectionCrumb?.href;
   const catLabel = product.subcategory || product.category.replace(/-/g, " ");
   const specEntries = Object.entries(product.specifications || {}).filter(([, v]) => v);
 
-  // Related products from the same category or recommendations
-  const relatedProducts = PRODUCTS_DATA.filter((p) => {
-    if (p.id === product.id) return false;
-    if (product.relatedSlugs?.includes(p.slug)) return true;
-    return p.category === product.category;
-  }).slice(0, 4);
+  // Related products (SEO audit 8 Dec 2026, HA-08). Order: this product's relatedSlugs,
+  // products that list this one in theirs, then the rest of its collection(s), then its
+  // category. Each collection / category list starts right AFTER this product and wraps
+  // around, so every product is linked from its neighbours (before, every LED page showed
+  // the first four headlight kits in the data and relatedSlugs never showed).
+  const liveProducts = PRODUCTS_DATA.filter((p) => !p.hidden);
+  const startAfterThis = (list: typeof PRODUCTS_DATA) => {
+    const i = list.findIndex((p) => p.slug === product.slug);
+    return i < 0 ? list : [...list.slice(i + 1), ...list.slice(0, i)];
+  };
+  const myCollectionIds = COLLECTIONS_LIST.filter((c) => (COLLECTION_PRODUCT_SLUGS[c.id] ?? []).includes(product.slug)).map(
+    (c) => c.id
+  );
+  const relatedCandidates = [
+    ...(product.relatedSlugs ?? []).map((s) => liveProducts.find((p) => p.slug === s)),
+    ...liveProducts.filter((p) => p.relatedSlugs?.includes(product.slug)),
+    ...startAfterThis(
+      liveProducts.filter((p) => myCollectionIds.some((id) => (COLLECTION_PRODUCT_SLUGS[id] ?? []).includes(p.slug)))
+    ),
+    ...startAfterThis(liveProducts.filter((p) => p.category === product.category)),
+  ];
+  const relatedProducts: typeof PRODUCTS_DATA = [];
+  for (const p of relatedCandidates) {
+    if (relatedProducts.length === 4) break;
+    if (!p || p.slug === product.slug || relatedProducts.some((r) => r.slug === p.slug)) continue;
+    relatedProducts.push(p);
+  }
 
   const absUrl = (src: string) =>
     src.startsWith("http") ? src : `${BUSINESS_CONFIG.meta.siteUrl}${src.startsWith("/") ? src : `/${src}`}`;
+  // Site-relative href -> absolute URL with the trailing slash Next adds ("/shop?category=x" -> ".../shop/?category=x").
+  const absHref = (href: string) => {
+    const [path, query] = href.split("?");
+    return `${BUSINESS_CONFIG.meta.siteUrl}${path.endsWith("/") ? path : `${path}/`}${query ? `?${query}` : ""}`;
+  };
+
+  // Brand (SEO audit 8 Dec 2026, HA-16): only a real brand. The product's own brand from the data;
+  // poshish is made in the shop's own workshop, so it carries the shop's short name (the same
+  // name the 6 own-label products use and the label above the title shows). Unbranded
+  // third-party goods get no brand rather than the shop's name.
+  const jsonLdBrand = product.brand || (isPoshish ? BUSINESS_CONFIG.shortName : undefined);
+  // Poshish (HA-16): two real prices per set, hatchback and sedan, so an AggregateOffer from the
+  // grade's own prices, not the configurator's current choice. SUV / 4x4 has no price (WhatsApp quote).
+  const poshGrade = product.isSeatCover ? poshishGradeFor(product.slug) : undefined;
+  const offerPrice = poshGrade
+    ? {
+        "@type": "AggregateOffer",
+        "lowPrice": Math.min(poshGrade.hatchbackPrice, poshGrade.sedanPrice),
+        "highPrice": Math.max(poshGrade.hatchbackPrice, poshGrade.sedanPrice),
+        "offerCount": 2,
+      }
+    : { "@type": "Offer", "price": baseUnitPrice };
+  // Unchanged delivery-fee rule (owner decision pending), applied to the lowest price on offer.
+  const shippingBasePrice = poshGrade ? Math.min(poshGrade.hatchbackPrice, poshGrade.sedanPrice) : baseUnitPrice;
 
   // Product JSON-LD Structured Data (absolute image URLs, SKU, Seller & PK Shipping)
   const productJsonLd = {
     "@context": "https://schema.org/",
     "@type": "Product",
     "name": product.name,
-    "sku": product.slug,
-    ...(product.productNumber ? { "mpn": `HA-${String(product.productNumber).padStart(3, "0")}` } : {}),
+    // The shop's own catalogue number (shown as the #NN plate on the photo) is a SKU, not a
+    // manufacturer part number, so no mpn (HA-16).
+    "sku": product.productNumber ? `HA-${String(product.productNumber).padStart(3, "0")}` : product.slug,
     "category": product.subcategory || product.category.replace(/-/g, " "),
     "image": product.images.map(absUrl),
     "description": product.shortDescription,
-    "brand": {
-      "@type": "Brand",
-      "name": product.brand || BUSINESS_CONFIG.name,
-    },
+    ...(jsonLdBrand ? { "brand": { "@type": "Brand", "name": jsonLdBrand } } : {}),
     "offers": {
-      "@type": "Offer",
+      ...offerPrice,
       "url": `${BUSINESS_CONFIG.meta.siteUrl}/product/${product.slug}/`,
       "priceCurrency": "PKR",
-      "price": baseUnitPrice,
       "priceValidUntil": "2027-12-31",
       "availability": product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       "itemCondition": "https://schema.org/NewCondition",
@@ -472,7 +533,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         "@type": "OfferShippingDetails",
         "shippingRate": {
           "@type": "MonetaryAmount",
-          "value": baseUnitPrice >= BUSINESS_CONFIG.delivery.freeDeliveryThreshold ? 0 : BUSINESS_CONFIG.delivery.standardFee,
+          "value": shippingBasePrice >= BUSINESS_CONFIG.delivery.freeDeliveryThreshold ? 0 : BUSINESS_CONFIG.delivery.standardFee,
           "currency": "PKR",
         },
         "shippingDestination": {
@@ -506,35 +567,22 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       : {}),
   };
 
+  // One list for the visible breadcrumb and its JSON-LD: Home / Shop / <Collection> / Product.
+  const crumbs: { name: string; href: string }[] = [
+    { name: "Home", href: "/" },
+    { name: "Shop", href: "/shop" },
+    ...(collectionCrumb ? [collectionCrumb] : []),
+    { name: product.name, href: `/product/${product.slug}/` },
+  ];
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${BUSINESS_CONFIG.meta.siteUrl}/`,
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Shop",
-        "item": `${BUSINESS_CONFIG.meta.siteUrl}/shop/`,
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": product.subcategory || product.category.replace(/-/g, " "),
-        "item": `${BUSINESS_CONFIG.meta.siteUrl}/categories/`,
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": product.name,
-        "item": `${BUSINESS_CONFIG.meta.siteUrl}/product/${product.slug}/`,
-      },
-    ],
+    "itemListElement": crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      "position": i + 1,
+      "name": c.name,
+      "item": absHref(c.href),
+    })),
   };
 
   return (
@@ -547,17 +595,16 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         <nav className="ns-crumbbar" aria-label="Breadcrumb">
           <div className="ns-wrap">
             <ol className="ns-crumbs">
-              <li><Link href="/">Home</Link></li>
-              <li aria-hidden="true">/</li>
-              <li><Link href="/shop">Shop</Link></li>
-              <li aria-hidden="true">/</li>
-              {collection ? (
-                <li><Link href={`/shop?category=${collection.id}`}>{collection.name}</Link></li>
-              ) : (
-                <li><Link href="/shop">{catLabel}</Link></li>
+              {crumbs.map((c, i) =>
+                i === crumbs.length - 1 ? (
+                  <li key={c.href}><span aria-current="page">{c.name}</span></li>
+                ) : (
+                  <React.Fragment key={c.href}>
+                    <li><Link href={c.href}>{c.name}</Link></li>
+                    <li aria-hidden="true">/</li>
+                  </React.Fragment>
+                )
               )}
-              <li aria-hidden="true">/</li>
-              <li><span aria-current="page">{product.name}</span></li>
             </ol>
           </div>
         </nav>
@@ -655,8 +702,9 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               {/* Buy column */}
               <div className="ns-pdp__buy" ref={buyRef} style={buyTop !== undefined ? { top: buyTop } : undefined}>
                 <div className="ns-pdp__head">
+                  {/* Same brand as the Product JSON-LD: none for unbranded third-party goods. */}
                   <p className="ns-cat">
-                    {product.brand || "Hasnain Auto"} · {catLabel}
+                    {jsonLdBrand ? `${jsonLdBrand} · ${catLabel}` : catLabel}
                   </p>
                   <h1 className="ns-pdp__title">{product.name}</h1>
                   {product.reviewCount > 0 && (
@@ -1091,7 +1139,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       </h2>
                       <i className="ns-drl" aria-hidden="true" />
                     </div>
-                    <Link className="ns-more" href={collection ? `/shop?category=${collection.id}` : "/shop"}>
+                    <Link className="ns-more" href={collectionUrl ?? "/shop"}>
                       View all <ArrowRight className="ns-i" aria-hidden="true" />
                     </Link>
                   </header>

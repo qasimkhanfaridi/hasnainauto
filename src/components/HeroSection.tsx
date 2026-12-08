@@ -9,6 +9,7 @@ import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createConsultationWhatsAppUrl, createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons";
+import { categoryHref } from "@/config/navigation";
 
 interface HeroSectionProps {
   onOpenQuickOrder?: () => void;
@@ -41,7 +42,8 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     text: "Powerful LED headlights: brighter road, sharper cutoff, zero glare. Fitted free at our Saddar Rawalpindi workshop.",
     image: "/images/hero-civic-x-red.jpg",
     imageAlt: "Red Honda Civic with LED headlights switched on inside the Hasnain Auto showroom",
-    ctaHref: "/shop?category=low-beam",
+    // Same URL as the header / footer link for this collection (src/config/navigation.ts).
+    ctaHref: categoryHref("low-beam"),
     ctaText: "Shop LED Lights",
     flares: true,
   },
@@ -295,7 +297,6 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
         <div className="ns-hero__slides">
           {HERO_SLIDES.map((slide, i) => {
             const on = i === index;
-            const Heading = i === 0 ? "h1" : "h2";
             return (
               <div
                 key={slide.image}
@@ -317,15 +318,12 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
                   <p className="ns-hero__tag">
                     <span>{slide.tag}</span>
                   </p>
-                  <Heading className="ns-display">
-                    {i === 0 && (
-                      <span className="sr-only">
-                        Hasnain Auto Decoration &amp; Accessories Saddar Rawalpindi: Car Top Covers, Copper LED Headlights, Airpress &amp; Floor Mats.{" "}
-                      </span>
-                    )}
+                  {/* The slogan is a styled line, not a heading: the homepage's one H1 states the
+                      business in the intro band below the hero (SEO audit 8 Dec 2026, HA-02). */}
+                  <p className="ns-display">
                     <span className="ns-chrome">{slide.line1}</span>
                     <span className="ns-hot">{slide.line2}</span>
-                  </Heading>
+                  </p>
                   <i className="ns-drl" aria-hidden="true" />
                   <p className="ns-hero__text">{slide.text}</p>
                   <div className="ns-hero__cta">

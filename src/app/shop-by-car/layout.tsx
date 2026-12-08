@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/config/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Car Accessories & LED Fitment by Make & Model",
+  title: "Shop by Car: Accessories & LEDs by Model",
   description:
-    "Select your Toyota, Honda, Suzuki, Kia, Hyundai, Changan or Haval to find custom car top covers, airpress, dashboard mats, floor mats & LED headlight kits in Pakistan.",
+    "Pick your Toyota, Honda, Suzuki, Kia, Hyundai, Changan or Haval to see the LED headlights, top covers, airpress, floor mats and dashboard mats that fit it.",
   path: "/shop-by-car/",
 });
 

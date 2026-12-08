@@ -144,7 +144,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   meta: {
     title: "Custom Car Poshish, Seat Covers & Auto Accessories Pakistan | Hasnain Auto Rawalpindi",
     description:
-      "Pakistan's trusted custom car poshish & seat covers with 5-year stitching warranty. Hand-fitted leather seat covers, 5D/7D floor mats, car covers & copper LED headlights. Walk-in Rawalpindi or COD delivery Lahore, Karachi, Islamabad & all Pakistan. Call 0312-5127096.",
+      "Pakistan's trusted custom car poshish & seat covers with 5-year stitching warranty. Hand-fitted leather seat covers, 5D/TPE floor mats, car covers & copper LED headlights. Walk-in Rawalpindi or COD delivery Lahore, Karachi, Islamabad & all Pakistan. Call 0312-5127096.",
     keywords: [
       "Hasnain Auto",
       "Hasnain Auto Decoration",
@@ -173,8 +173,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
       "car accessories Rawalpindi",
       "auto accessories Saddar Rawalpindi",
       "5D floor mats Pakistan",
-      "7D floor mats Pakistan",
-      "TP floor mats Pakistan",
+      "TPE floor mats Pakistan",
       "all weather car mats Pakistan",
       "LED headlights Pakistan",
       "copper LED headlights Pakistan",

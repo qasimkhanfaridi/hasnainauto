@@ -1,0 +1,672 @@
+import {
+  ACTIVE_PRODUCTS_DATA,
+  COLLECTION_PRODUCT_SLUGS,
+  COVER_COLORS,
+  POSHISH_CAR_SIZES,
+  SEAT_COVER_QUALITIES,
+  type Product,
+} from "@/data/products";
+import { BUSINESS_CONFIG } from "@/config/business";
+import {
+  COLLECTION_SLUGS,
+  collectionIdsForSlug,
+  collectionPath,
+  type CollectionSlug,
+} from "@/app/collections/collection-urls";
+
+/**
+ * Copy for the static collection pages, /collections/<slug>/ (SEO audit 8 Dec 2026, HA-01,
+ * HA-02 part 2). Every sentence comes from the site's own data: product names, prices,
+ * specs and size lists from src/data/products.ts, and the shop facts from
+ * src/config/business.ts. Prices, counts and car lists are computed, never typed in, so the
+ * copy follows the catalogue. Do not add claims the data does not hold (delivery times or
+ * fees, warranties beyond the product data, "best", ratings).
+ *
+ * Titles: "<what people search> Price in Pakistan | Hasnain Auto", 60 characters or less.
+ * Meta descriptions: 120-155 characters. Intro (lead + body): 150-300 words.
+ * URLs and the old ?category= ids live in src/app/collections/collection-urls.ts.
+ */
+
+/** Date the collection copy last changed (sitemap lastmod). Update it when you edit the copy. */
+export const COLLECTIONS_COPY_UPDATED = "2026-12-08";
+
+export interface CollectionFaq {
+  q: string;
+  /** May hold inline links, "[text](/path/)": render with textParts(), use plainText() for JSON-LD. */
+  a: string;
+}
+
+export interface CollectionPage {
+  slug: CollectionSlug;
+  path: string;
+  /** Short name: breadcrumb, sibling links. */
+  name: string;
+  h1: string;
+  /** H2 of the section under the products (intro body, FAQ lead-in). */
+  aboutTitle: string;
+  /** Full <title>, brand included. */
+  title: string;
+  description: string;
+  /** First paragraph, shown in the title bar. */
+  lead: string;
+  /** The rest of the intro, shown under the products. May hold inline links, "[text](/path/)" (see textParts()). */
+  body: string[];
+  faqs: CollectionFaq[];
+  products: Product[];
+  minPrice: number;
+  maxPrice: number;
+  /** "Rs 650 to Rs 1,250", or one price when they are all the same. */
+  priceRange: string;
+  image: { url: string; alt: string };
+}
+
+/* ------------------------------------------------------------------ helpers */
+
+const TITLE_BRAND = " | Hasnain Auto";
+const { address, openingHours, whatsapp } = BUSINESS_CONFIG;
+const SHOP = `our shop in ${address.area}, ${address.city}`;
+const SHOP_ADDRESS = address.full.replace(/, Pakistan$/, "");
+const HOURS = `${openingHours.weekdays.replace(": ", " ")}, ${openingHours.sunday.replace(": ", " ")}`;
+const COD_LINE = "Cash on delivery is available across Pakistan by courier, and our dispatch team calls to confirm the order before dispatch.";
+
+export const rs = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;
+
+/** "a", "a and b", "a, b and c". */
+const listText = (items: readonly string[]) =>
+  items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
+const unique = <T,>(items: readonly T[]) => Array.from(new Set(items));
+
+const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+/** 2 -> "two" (up to ten), then digits. */
+const num = (n: number) => WORDS[n] ?? String(n);
+
+/** Headlight sockets in the order people know them; anything else after, as found. */
+const SOCKET_ORDER = ["H4", "H11", "9005", "9006"];
+const socketRank = (s: string) => (SOCKET_ORDER.includes(s) ? SOCKET_ORDER.indexOf(s) : SOCKET_ORDER.length);
+
+/** Joins the sentences that apply into one paragraph. */
+const para = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(" ");
+
+const poshishGrade = (p: Product) => (p.isSeatCover ? SEAT_COVER_QUALITIES.find((q) => q.productSlug === p.slug) : undefined);
+
+/** The prices a buyer can pay for a product: both set prices for poshish, else the shelf price. */
+const pricesOf = (p: Product): number[] => {
+  const grade = poshishGrade(p);
+  return grade ? [grade.hatchbackPrice, grade.sedanPrice] : [p.salePrice || p.price];
+};
+const priceText = (p: Product) => {
+  const grade = poshishGrade(p);
+  return grade ? `${rs(grade.hatchbackPrice)} (hatchback) or ${rs(grade.sedanPrice)} (sedan)` : rs(p.salePrice || p.price);
+};
+
+/** Live products of a page: the products of every collection it merges, in catalogue-list order, no duplicates. */
+export const collectionPageProducts = (slug: CollectionSlug): Product[] => {
+  const slugs = unique(collectionIdsForSlug(slug).flatMap((id) => COLLECTION_PRODUCT_SLUGS[id] ?? []));
+  return slugs
+    .map((s) => ACTIVE_PRODUCTS_DATA.find((p) => p.slug === s))
+    .filter((p): p is Product => Boolean(p));
+};
+
+/* ------------------------------------------------------------------ inline links */
+
+/**
+ * Body and FAQ text may link to another page of this site, written "[link text](/path/)".
+ * The page renders the parts from textParts() (links as <Link>); plainText() drops the
+ * markup for word counts and the FAQPage JSON-LD, so that matches the visible answer.
+ * Site paths only (they start with "/").
+ */
+const LINK_SPLIT = /(\[[^\][]+\]\(\/[^\s()]*\))/;
+const LINK_ONE = /^\[([^\][]+)\]\((\/[^\s()]*)\)$/;
+const LINK_ALL = /\[([^\][]+)\]\((\/[^\s()]*)\)/g;
+
+export type TextPart = string | { text: string; href: string };
+
+export const textParts = (text: string): TextPart[] =>
+  text
+    .split(LINK_SPLIT)
+    .filter(Boolean)
+    .map((seg) => {
+      const m = LINK_ONE.exec(seg);
+      return m ? { text: m[1], href: m[2] } : seg;
+    });
+
+export const plainText = (text: string) => text.replace(LINK_ALL, "$1");
+
+const link = (text: string, path: string) => `[${text}](${path})`;
+
+/** Link to another collection page, or plain text when that page has no live products (never a link to a 404). */
+const pageLink = (slug: CollectionSlug, text: string) =>
+  collectionPageProducts(slug).length > 0 ? link(text, collectionPath(slug)) : text;
+
+const SHOP_BY_CAR = link("Shop by car", "/shop-by-car/");
+
+/** What the copy may use about a page's products. */
+interface Ctx {
+  products: Product[];
+  count: number;
+  min: number;
+  max: number;
+  range: string;
+  has: (productSlug: string) => Product | undefined;
+  /** Options of a product's variant group (e.g. its "Vehicle Sizing" list), [] if none. */
+  options: (productSlug: string, variantName: string) => string[];
+  /** Sockets from the products' "Socket" specs, first-seen order. */
+  sockets: string[];
+  brands: string[];
+  /** One sentence with every product and its price (or the range and the two ends for long lists). */
+  priceAnswer: (noun: string) => string;
+}
+
+const makeCtx = (products: Product[]): Ctx => {
+  const prices = products.flatMap(pricesOf);
+  const min = Math.min(...prices);
+  const max = Math.max(...prices);
+  const range = min === max ? rs(min) : `${rs(min)} to ${rs(max)}`;
+  const has = (s: string) => products.find((p) => p.slug === s);
+  return {
+    products,
+    count: products.length,
+    min,
+    max,
+    range,
+    has,
+    options: (s, v) => has(s)?.variants?.find((g) => g.name === v)?.options ?? [],
+    sockets: unique(
+      products.flatMap((p) => (p.specifications?.Socket ?? "").split("/").map((x) => x.trim()).filter(Boolean))
+    ).sort((a, b) => socketRank(a) - socketRank(b)),
+    brands: unique(products.map((p) => p.brand?.trim()).filter((b): b is string => Boolean(b))),
+    priceAnswer: (noun) => {
+      if (products.length === 1) return `The ${products[0].name} is ${priceText(products[0])}.`;
+      if (products.length <= 6) {
+        return `The ${products.length} ${noun} here cost ${range}: ${listText(products.map((p) => `${p.name} ${priceText(p)}`))}.`;
+      }
+      const lowest = products.filter((p) => Math.min(...pricesOf(p)) === min).map((p) => p.name);
+      const highest = products.filter((p) => Math.max(...pricesOf(p)) === max).map((p) => p.name);
+      return `The ${products.length} ${noun} here cost ${range}. The lowest price is for ${listText(lowest)}; the highest is for ${listText(highest)}.`;
+    },
+  };
+};
+
+type Copy = {
+  name: string;
+  h1: string;
+  aboutTitle: string;
+  /** Title without the brand; with " | Hasnain Auto" it must stay <= 60 characters. */
+  titleStem: string;
+  description: string;
+  lead: string;
+  body: (string | false | undefined)[];
+  faqs: (CollectionFaq | false | undefined)[];
+};
+
+const shopFaq = (what: string): CollectionFaq => ({
+  q: `Can I buy ${what} at the shop or order online?`,
+  a: `Both. Visit ${SHOP_ADDRESS} (${HOURS}), or order on this site or WhatsApp (${whatsapp}). ${COD_LINE}`,
+});
+
+/* ------------------------------------------------------------------ copy */
+
+const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
+  "car-poshish-seat-covers": (c) => {
+    const grades = SEAT_COVER_QUALITIES.filter((q) => c.has(q.productSlug));
+    const hatch = grades.map((q) => q.hatchbackPrice);
+    const sedan = grades.map((q) => q.sedanPrice);
+    const size = (id: string) => POSHISH_CAR_SIZES.find((s) => s.id === id)?.examples ?? "";
+    const warranty = c.products.find((p) => p.warranty)?.warranty;
+    const plain = COVER_COLORS.filter((x) => x.surcharge === 0).map((x) => x.color);
+    const extra = COVER_COLORS.filter((x) => x.surcharge > 0);
+    return {
+      name: "Car Poshish & Seat Covers",
+      h1: "Car Poshish & Seat Covers",
+      aboutTitle: "Car poshish (custom seat covers)",
+      titleStem: "Car Poshish & Seat Covers Price in Pakistan",
+      description: `Custom car poshish (seat covers) in ${grades.length} grades, ${c.range} a set for hatchbacks and sedans. Fitted in ${address.area}, ${address.city}. COD Pakistan.`,
+      lead: `Custom car poshish (seat covers) from our own workshop, made for your exact car and fitted at ${SHOP}. Choose from ${num(grades.length)} grades, from plain leatherite to nappa-style leather, each with one price for a hatchback and one for a sedan: ${c.range} a set.`,
+      body: [
+        `Every set is measured, cut and hand-stitched for your car model with original fitting, so it is not a universal, off-the-shelf cover${warranty ? `, and every grade carries a ${warranty.toLowerCase()}` : ""}.`,
+        "PP is plain, smooth leatherite. LR9 has 9 panels with contrast piping. ST8 and ST27 are diamond-stitch designs with 8 and 27 panels. NS3 is nappa-style premium leather in a curved 3-panel design. The PP, LR9 and ST8 sets cover the front seats, the rear bench, the headrests and the armrest, and the ST27 diamond stitch wraps the seats, headrests and armrests.",
+        `Hatchback prices are for cars such as ${size("hatchback")}; sedan prices are for ${size("sedan")}. SUV and 4x4 sets (${size("suv")}) are quoted on WhatsApp. Walk in for fitting at the shop, or order with cash on delivery anywhere in Pakistan.`,
+      ],
+      faqs: [
+        {
+          q: "How much does car poshish cost?",
+          a: `A full set costs ${rs(Math.min(...hatch))} to ${rs(Math.max(...hatch))} for a hatchback and ${rs(Math.min(...sedan))} to ${rs(Math.max(...sedan))} for a sedan, depending on the grade. SUV and 4x4 sets are quoted on WhatsApp.`,
+        },
+        {
+          q: "Is the poshish made for my car model?",
+          a: "Yes. Every set is custom-made for your exact car model with original fitting: we measure, cut and hand-stitch each piece. It is not a universal, off-the-shelf cover.",
+        },
+        !!warranty && {
+          q: "What warranty does the poshish have?",
+          a: `Every grade carries a ${warranty.toLowerCase()}.`,
+        },
+        plain.length > 0 && {
+          q: "Which colours can I choose?",
+          a: `${listText(plain)} cost the listed price.${extra.length ? ` ${listText(extra.map((x) => x.color))} add ${listText(unique(extra.map((x) => rs(x.surcharge))))} to the set.` : ""}`,
+        },
+        {
+          q: "Do you make poshish for SUVs and 4x4s?",
+          a: `Yes. SUV and 4x4 sets (${size("suv")}) are quoted on WhatsApp: send your car model to ${whatsapp}.`,
+        },
+        {
+          q: "Can I get poshish if I live outside Rawalpindi?",
+          a: `Yes. Walk in for fitting at ${SHOP_ADDRESS}, or order on this site with cash on delivery anywhere in Pakistan. Our dispatch team calls to confirm the order before dispatch.`,
+        },
+      ],
+    };
+  },
+
+  "car-covers": (c) => {
+    const cover = c.has("waterproof-car-top-cover");
+    const sizes = c.options("waterproof-car-top-cover", "Vehicle Sizing");
+    return {
+      name: "Car Top Covers",
+      h1: "Car Top Covers",
+      aboutTitle: "Fabrics and sizes",
+      titleStem: "Car Top Cover (Parachute) Price in Pakistan",
+      description: `Car top cover (body cover) tailored to your car, ${c.range}. Parachute, microfiber and fleece-lined fabrics, mirror pockets, driver zip. COD Pakistan.`,
+      lead: `A car top cover (body cover) tailored to your car, with mirror pockets, a driver-side zip and elastic front and rear hems, from ${SHOP}. Price: ${c.range}.`,
+      body: [
+        cover &&
+          "Choose from five fabrics: Chinese Fur (imported, with a soft fleece lining), Japanese Rubber Coat (heavy duty, with parachute reinforcement), Microfiber (a parachute outer fabric with a scratch-free microfiber lining, made for black and dark cars), Silver (silver-coated parachute fabric for dust protection indoors or in shade) and Silver Fur (local, fleece lined).",
+        cover &&
+          "If your car stays parked outdoors in direct sun and rain, our advice is the Japanese Rubber Coat or the Microfiber fabric. The Chinese Fur lamination can break down when long monsoon rain is followed by strong summer sun.",
+        sizes.length > 0 && `Covers are cut in ${sizes.length} sizes: ${listText(sizes)}.`,
+        `Buy at ${SHOP} or order with cash on delivery anywhere in Pakistan.`,
+      ],
+      faqs: [
+        { q: "What is the price of a car top cover?", a: `${c.priceAnswer("covers")} Choose the fabric and your car size when you order.` },
+        cover && {
+          q: "Is it a parachute car cover?",
+          a: "Two of the five fabrics are parachute fabric: Microfiber has a Japanese parachute outer layer with a microfiber lining, and Silver is a silver-coated parachute fabric. The Japanese Rubber Coat has parachute reinforcement.",
+        },
+        cover && {
+          q: "Which fabric should I choose?",
+          a: "For a car parked outdoors in direct sun and rain, choose the Japanese Rubber Coat or the Microfiber. Microfiber has a scratch-free lining for black and dark cars, and Silver is for dust protection in covered or shaded parking.",
+        },
+        sizes.length > 0 && { q: "Will the cover fit my car?", a: `It is cut to your car's size: ${listText(sizes)}.` },
+        shopFaq("a car top cover"),
+      ],
+    };
+  },
+
+  "floor-mats": (c) => {
+    const d5 = c.has("5d-all-weather-floor-mats");
+    const tpe = c.has("tp-all-weather-floor-mats");
+    const d5Cars = c.options("5d-all-weather-floor-mats", "Car Model");
+    const tpeCars = c.options("tp-all-weather-floor-mats", "Vehicle Sizing");
+    return {
+      name: "5D & TPE Floor Mats",
+      h1: "5D & TPE Car Floor Mats",
+      aboutTitle: "5D or TPE mats",
+      titleStem: "TPE & 5D Car Floor Mats Price in Pakistan",
+      description: `5D molded and TPE (TP) car floor mats, ${c.range}. Deep-dish, washable, made for your car model. Cash on delivery across Pakistan.`,
+      lead: `All-weather car floor mats in two types, 5D molded mats and heavy-duty TPE mats (thermoplastic elastomer, also called TP mats), at ${c.range}, from ${SHOP}.`,
+      body: [
+        d5 &&
+          "The 5D mats are a multi-layer molded composite with high deep-dish edges that keep water and mud off the carpet, a driver heel pad and an anti-skid backing. They are washable and cover the full cabin, front and rear.",
+        tpe &&
+          "The TPE mats are injection-molded from heavy-duty thermoplastic elastomer, with deep spill channels and snap-lock holes for the factory floor hooks, so they do not slide under the pedals. They are safe to pressure wash.",
+        d5 && d5Cars.length > 0 && `The 5D mats are made for ${listText(d5Cars)}.`,
+        tpe && tpeCars.length > 0 && `The TPE mats come for ${listText(tpeCars)}.`,
+        `Buy at the shop or order with cash on delivery anywhere in Pakistan.`,
+      ],
+      faqs: [
+        { q: "What is the price of car floor mats?", a: c.priceAnswer("floor mats") },
+        !!(d5 && tpe) && {
+          q: "What is the difference between 5D and TPE mats?",
+          a: "5D mats are a molded multi-layer composite with deep-dish edges and a driver heel pad. TPE mats are injection-molded from thermoplastic elastomer, with deep spill channels and snap-lock holes for the factory floor hooks.",
+        },
+        tpe && {
+          q: "Are TP mats and TPE mats the same?",
+          a: "Yes. Our TP mats are made of thermoplastic elastomer, which is what TPE stands for.",
+        },
+        (d5Cars.length > 0 || tpeCars.length > 0) && {
+          q: "Which cars do you have mats for?",
+          a: [d5Cars.length > 0 && `5D mats: ${listText(d5Cars)}.`, tpeCars.length > 0 && `TPE mats: ${listText(tpeCars)}.`]
+            .filter(Boolean)
+            .join(" "),
+        },
+        shopFaq("floor mats"),
+      ],
+    };
+  },
+
+  "dashboard-mats": (c) => {
+    const mat = c.has("custom-dashboard-velvet-mat");
+    const cars = c.options("custom-dashboard-velvet-mat", "Vehicle Compatibility");
+    return {
+      name: "Dashboard Mats",
+      h1: "Dashboard Cover (Velvet Mat)",
+      aboutTitle: "Laser-cut velvet dashboard mat",
+      titleStem: "Dashboard Cover & Mat Price in Pakistan",
+      description: `Laser-cut black velvet dashboard cover (dashboard mat) made for your car model, ${c.range}. Anti-glare, anti-slip silicone backing. COD across Pakistan.`,
+      lead: `A dashboard cover (dashboard mat) in black velvet, laser cut for your car model: ${c.range}, from ${SHOP}.`,
+      body: [
+        mat &&
+          "The mat is high-density thermal velvet with computer laser-cut openings for the AC vents, defrosters and speakers, and an anti-slip silicone backing that holds it in place without adhesive.",
+        mat &&
+          "The black velvet cuts the sun glare that reflects off the dashboard into the windscreen, and it shields the dashboard from direct sun, which dries out, fades and cracks a bare dashboard over time.",
+        cars.length > 0 && `It is made for ${listText(cars)}.`,
+        `Buy it at the shop or order with cash on delivery anywhere in Pakistan. If your car is not listed, send the model and year on WhatsApp (${whatsapp}).`,
+      ],
+      faqs: [
+        { q: "What is the price of a dashboard cover?", a: c.priceAnswer("dashboard mats") },
+        cars.length > 0 && { q: "Which cars is the dashboard mat made for?", a: `${listText(cars)}.` },
+        mat && {
+          q: "Does it cover the AC vents or speakers?",
+          a: "No. It is laser cut with openings for the AC vents, defrosters and speakers.",
+        },
+        mat && { q: "Does it need glue?", a: "No. The anti-slip silicone backing holds it in place without adhesive." },
+        shopFaq("a dashboard mat"),
+      ],
+    };
+  },
+
+  "air-press": (c) => {
+    const oem = c.has("oem-clip-on-airpress");
+    const txr = c.has("txr-premium-airpress");
+    const oemCars = c.options("oem-clip-on-airpress", "Vehicle Category");
+    const txrCars = c.options("txr-premium-airpress", "Vehicle Sizing");
+    return {
+      name: "Airpress & Door Visors",
+      h1: "Airpress for Car (Door Visors)",
+      aboutTitle: "OEM clip-on or TXR airpress",
+      titleStem: "Car Airpress & Door Visors Price in Pakistan",
+      description: `Airpress for car (air press door visors): 4-piece sets for front and rear doors, ${c.range}. Smoke tint, hatchback to 4x4 sizes. COD Pakistan.`,
+      lead: `Airpress (air press, door visors or rain guards) for your car: ${c.count === 1 ? "a 4-piece set" : `${num(c.count)} 4-piece sets`} for the front and rear doors, ${c.range}, from ${SHOP}.`,
+      body: [
+        oem &&
+          `The OEM Clip-On Airpress is impact-resistant tinted acrylic in gloss dark smoke, held by stainless steel OEM clips plus 3M tape.${oemCars.length ? ` It comes for ${listText(oemCars)}.` : ""}`,
+        txr &&
+          `The TXR Premium Airpress is an injection-molded set in deep gloss smoke tint with pre-applied tape.${txrCars.length ? ` It comes for ${listText(txrCars)}.` : ""}`,
+        "With airpress fitted you can keep the windows slightly open in the rain.",
+        `Fitting is available at the shop, and you can also order with cash on delivery anywhere in Pakistan.`,
+      ],
+      faqs: [
+        { q: "What is the price of airpress for a car?", a: c.priceAnswer("airpress sets") },
+        !!(oem && txr) && {
+          q: "What is the difference between OEM clip-on and TXR airpress?",
+          a: "The OEM Clip-On set locks into the window channel with stainless steel clips plus 3M tape. The TXR set is injection-molded and fixed with pre-applied tape.",
+        },
+        { q: "Is it a full set for all four doors?", a: "Yes. Each airpress is a 4-piece set: 2 for the front doors and 2 for the rear." },
+        (oemCars.length > 0 || txrCars.length > 0) && {
+          q: "Which cars do you have airpress for?",
+          a: [oemCars.length > 0 && `OEM Clip-On: ${listText(oemCars)}.`, txrCars.length > 0 && `TXR: ${listText(txrCars)}.`]
+            .filter(Boolean)
+            .join(" "),
+        },
+        shopFaq("airpress"),
+      ],
+    };
+  },
+
+  "sunshades-curtains": (c) => {
+    const mesh = c.has("flexible-magnetic-window-curtains");
+    const aura = c.has("aura-retractable-roller-curtains");
+    const meshSizes = c.options("flexible-magnetic-window-curtains", "Vehicle Sizing");
+    const auraSets = c.options("aura-retractable-roller-curtains", "Set Package");
+    return {
+      name: "Car Curtains & Sunshades",
+      h1: "Car Curtains & Sunshades",
+      aboutTitle: "Mesh curtains or roller shades",
+      titleStem: "Car Curtains & Sunshades Price in Pakistan",
+      description: `Car window curtains and sunshades: 4-piece dark-mesh curtains and Aura roller shades, ${c.range}. Car and SUV sizes. COD across Pakistan.`,
+      lead: `Car curtains and window sunshades for heat, glare and privacy: ${c.count === 1 ? "one set" : `${num(c.count)} sets`} at ${c.range}, from ${SHOP}.`,
+      body: [
+        mesh &&
+          `The Flexible Dark-Mesh Window Sunshade Curtains are a 4-piece set (2 front, 2 rear) in breathable dark mesh, often called burqa fabric, on a flexible spring-steel frame.${meshSizes.length ? ` They come in ${num(meshSizes.length)} sizes: ${listText(meshSizes)}.` : ""} They keep direct sun off children, rear passengers and the upholstery.`,
+        aura &&
+          `The Aura Retractable Roller Window Sunshades have a slim anodized aluminium housing and a solar-reflective perforated screen that rolls back into the housing when you release it.${auraSets.length ? ` Sets: ${listText(auraSets)}.` : ""}`,
+        para(
+          mesh && aura ? "Both shade the cabin while you can still see out through them." : "You can still see out through the shade.",
+          "Buy at the shop or order with cash on delivery anywhere in Pakistan."
+        ),
+      ],
+      faqs: [
+        { q: "What is the price of car curtains?", a: c.priceAnswer("curtain sets") },
+        mesh && {
+          q: "Can I see out through the mesh curtains?",
+          a: "Yes. The dark mesh shades the cabin and gives privacy from outside, while you keep a clear view out.",
+        },
+        mesh && {
+          q: "Can I open the windows with the mesh curtains on?",
+          a: "Yes. You can roll the windows down when parked or driving slowly and get fresh air through the mesh.",
+        },
+        meshSizes.length > 0 && { q: "Will the curtains fit my car?", a: `The mesh curtains come in these sizes: ${listText(meshSizes)}.` },
+        shopFaq("car curtains"),
+      ],
+    };
+  },
+
+  "car-perfumes": (c) => {
+    const volcano = c.has("volcano-lava-car-aroma-diffuser");
+    return {
+      name: "Car Perfumes & Diffusers",
+      h1: "Car Perfume Diffusers",
+      aboutTitle: "How the diffuser works",
+      titleStem: "Car Perfume Diffuser Price in Pakistan",
+      description: `Car perfume diffuser: the Volcano Lava car aroma diffuser and ultrasonic humidifier, ${c.range}. USB powered, dual-colour LED light. COD across Pakistan.`,
+      lead: `Car perfume diffusers that fill the cabin with a light scented mist. ${c.count === 1 ? `This collection has one product, the ${c.products[0].name}, at ${c.range}.` : `${c.count} products at ${c.range}.`}`,
+      body: [
+        volcano &&
+          "The Volcano diffuser uses ultrasonic mist: it turns water and essential oil or car perfume into a cool mist that rises from a volcano-shaped core, lit by red and blue LED light.",
+        volcano &&
+          "It is USB powered, so it runs from your car's USB port, and it also works as a humidifier for a dry air-conditioned cabin. It sits on the dashboard, and the mist helps clear smoke, food and stale air smells.",
+        `Buy it at ${SHOP_ADDRESS} (${HOURS}), or order on this site or WhatsApp (${whatsapp}). ${COD_LINE}`,
+      ],
+      faqs: [
+        { q: "What is the price of a car perfume diffuser?", a: c.priceAnswer("diffusers") },
+        volcano && { q: "What do I put in the diffuser?", a: "Water with essential oil or your car perfume." },
+        volcano && { q: "How is it powered?", a: "From USB, so it runs from the car's USB port." },
+        volcano && { q: "Does it have a light?", a: "Yes. It has dual-colour LED light, red and blue." },
+      ],
+    };
+  },
+
+  "led-headlights": (c) => {
+    const projectors = c.products.filter((p) => /projector lens/i.test(p.name)).map((p) => p.name);
+    const copperBrands = unique(
+      c.products.filter((p) => /copper/i.test(p.name) && p.brand).map((p) => p.brand as string)
+    );
+    return {
+      name: "LED Headlights",
+      h1: "Car LED Headlights",
+      aboutTitle: "Sockets, brands and fitting",
+      titleStem: "Car LED Headlights Price in Pakistan",
+      description: `${c.count} car LED headlight kits and projector lens bulbs (${c.sockets.join(", ")}), ${c.range}. Free fitting in ${address.area}, ${address.city}. COD Pakistan.`,
+      lead: `LED headlight kits and mini projector lens (headlight) bulbs for cars, in ${listText(c.sockets)} sockets: ${c.count} kits at ${c.range}. Fitting and beam calibration are free at our ${address.area} workshop.`,
+      body: [
+        para(
+          c.brands.length > 0 && `Brands here: ${listText(c.brands)}.`,
+          c.sockets.includes("H4") && "H4 is a dual-beam socket, so one H4 bulb gives both the low and the high beam."
+        ),
+        para(
+          projectors.length > 0 &&
+            `Mini projector lens bulbs (${listText(projectors)}) put a small lens in front of the LED for a sharp cut-off line.`,
+          copperBrands.length > 0 && `Copper kits from ${listText(copperBrands)} have copper tubes or a copper body.`,
+          c.has("sh-pro-two-colour-led-headlight") && "The SH Pro gives white and warm yellow light from one light.",
+          c.has("ktm-ai-led-headlight") && "The KTM Ai kit has 4 bulbs with external drivers and is controlled from a mobile app."
+        ),
+        `All car headlight kits are Canbus error-free and plug and play. Not sure which socket your car takes? Pick your car in ${SHOP_BY_CAR} to see the kits that fit it, or send your car model and year on WhatsApp. You can order with cash on delivery anywhere in Pakistan.`,
+      ],
+      faqs: [
+        { q: "What is the price of LED headlights?", a: c.priceAnswer("kits") },
+        {
+          q: "Which socket does my car use?",
+          a: `The kits here come in ${listText(c.sockets)}. The socket depends on your car model and year: pick your car in ${SHOP_BY_CAR} on this site to see the kits that fit it, or send your model and year on WhatsApp (${whatsapp}).`,
+        },
+        {
+          q: "Is fitting included?",
+          a: `Yes. Fitting and beam calibration are free at our workshop: ${SHOP_ADDRESS}.`,
+        },
+        { q: "Will LED headlights show an error on my dashboard?", a: "The car headlight kits are Canbus error-free and plug and play." },
+        projectors.length > 0 && {
+          q: "What is a projector lens LED bulb?",
+          a: `A mini projector lens bulb has a small lens in front of the LED that gives a sharp cut-off line. Here: ${listText(projectors)}.`,
+        },
+      ],
+    };
+  },
+
+  "fog-lights-light-bars": (c) => {
+    const four = c.has("4x4-led-off-road-light-bar-4-lens");
+    const five = c.has("led-off-road-light-bar-5-lens");
+    return {
+      name: "Fog Lights & Light Bars",
+      h1: "LED Fog Lights & Light Bars",
+      aboutTitle: "White and yellow light",
+      titleStem: "LED Fog Lights & Light Bars Price in Pakistan",
+      description: `LED fog lights and off-road light bars in pairs, ${c.range}, brackets included. White and yellow light, 12V. Fitting in ${address.area}. COD Pakistan.`,
+      lead: `LED fog lights and off-road light bars, sold in pairs with brackets and hardware in the box: ${c.count === 1 ? "one model" : `${num(c.count)} models`} at ${c.range}, from ${SHOP}.`,
+      body: [
+        para(
+          `${four && five ? "Both bars use" : "The bar uses"} projector lenses and ${four && five ? "give" : "gives"} white (6000K) light for dark roads and yellow (3000K) light for fog, rain and dust.`,
+          "Yellow is the colour to switch to in fog: it cuts through fog, dust and heavy rain and reduces glare."
+        ),
+        para(
+          four && "The 4-lens bar has four modes: white, yellow, a white and yellow mix, and a strobe mode for emergencies and off-road convoys.",
+          five && "The 5-lens bar has five lenses in a die-cast aluminium housing with red accents and switches between white and yellow."
+        ),
+        "They run on 12V and mount on a bull bar, the bumper or the roof, so they suit pickups, 4x4s and SUVs as well as cars. Fitting is available at the shop, and you can order with cash on delivery anywhere in Pakistan.",
+      ],
+      faqs: [
+        { q: "What is the price of LED fog lights?", a: `${c.priceAnswer("light bars")} Each is a pair.` },
+        {
+          q: "Which light colour should I use in fog?",
+          a: `Yellow (3000K) is the setting for fog, rain and dust; white (6000K) is for clear roads at night. ${four && five ? "Both bars have" : "The bar has"} both colours.`,
+        },
+        {
+          q: "Will the light bars fit my car?",
+          a: `They are 12V and come with brackets for a bull bar, bumper or roof mount. Fitting is available at ${SHOP}.`,
+        },
+        shopFaq("fog lights"),
+      ],
+    };
+  },
+
+  "t10-parking-lights": (c) => {
+    const canbus = c.products.filter((p) => /canbus/i.test(p.name)).map((p) => p.name);
+    return {
+      name: "T10 Parking Lights",
+      h1: "T10 LED Parking Light Bulbs",
+      aboutTitle: "Where T10 bulbs fit",
+      titleStem: "T10 LED Parking Light Bulbs Price in Pakistan",
+      description: `T10 (W5W / 194) LED bulbs for parking lights, number plates and cabin lights, ${c.range}. 12V plug and play, Canbus option. COD across Pakistan.`,
+      lead: `T10 LED bulbs for parking (pilot) lights, number plate lights and cabin, map and trunk lights: ${num(c.count)} types at ${c.range}, from ${SHOP}.`,
+      body: [
+        "T10 is the small push-in wedge bulb, also sold as W5W or 194. Cars and motorcycles use it in parking lights, speedometers, door courtesy lights, cabin and map lights, trunk lights and number plate lights.",
+        "Every bulb here is 12V and plug and play: pull out the old glass bulb and push the LED in, with no wiring. The LEDs replace the yellowish factory bulbs with white light and draw little power.",
+        `The range covers super bright and ultra-bright bulbs, a bulb with a white ceramic body${canbus.length ? `, and the ${listText(canbus)}, which are Canbus error-free` : ""}.`,
+        `For bigger roof and dome lights, see the ${pageLink("interior-led-lights", "interior LED lights")}: festoon bulbs and LED panels. Fitting is available at the shop, and you can order with cash on delivery anywhere in Pakistan.`,
+      ],
+      faqs: [
+        { q: "What is the price of T10 LED bulbs?", a: c.priceAnswer("T10 bulbs") },
+        {
+          q: "Where do T10 bulbs fit?",
+          a: "In parking (pilot) lights, number plate lights, door courtesy lights, and cabin, map and trunk lights that take a T10 (W5W / 194) wedge bulb.",
+        },
+        { q: "Do I need any wiring?", a: "No. They are 12V plug and play: the LED pushes into the T10 holder in place of the old bulb." },
+        canbus.length > 0 && { q: "Which T10 bulb is Canbus?", a: `The ${listText(canbus)} ${canbus.length > 1 ? "are each" : "are"} Canbus error-free.` },
+        shopFaq("T10 bulbs"),
+      ],
+    };
+  },
+
+  "interior-led-lights": (c) => {
+    const dome = c.has("super-bright-led-interior-dome-lights");
+    const kit = c.has("premium-auto-led-interior-light-kit");
+    const festoons = c.products.filter((p) => /festoon/i.test(p.name)).map((p) => p.name);
+    return {
+      name: "Interior LED Lights",
+      h1: "Car Interior LED Lights",
+      aboutTitle: "Cabin LED panels and festoon bulbs",
+      titleStem: "Car Interior LED Lights Price in Pakistan",
+      description: `Car interior LED lights: LED panels with adapters and festoon bulbs for roof, map and trunk lights, ${c.range}. No soldering. COD Pakistan.`,
+      lead: `LED panels and festoon bulbs that replace dim yellow cabin bulbs: ${num(c.count)} items at ${c.range}, from ${SHOP}.`,
+      body: [
+        para(
+          dome && "The Super Bright LED Interior Dome Lights are 4 round LED panels in bright white.",
+          kit && "The Premium Auto LED Interior Light Kit has 2 rectangular LED panels with T10 and festoon adapters.",
+          (dome || kit) &&
+            "The panels fit inside roof (dome), map and trunk light covers, have a peel-and-stick backing and plug in with the connectors supplied, so no soldering is needed. They light the whole cabin in white (6000K), which helps when you are reading, looking for something at night or loading the boot."
+        ),
+        festoons.length > 0 && `Festoon bulbs replace the bulb in dome, map, door and number plate lights: ${listText(festoons)}.`,
+        `For the small wedge bulbs in parking and number plate lights, see the ${pageLink("t10-parking-lights", "T10 parking lights")}. Fitting is available at the shop, and you can order with cash on delivery anywhere in Pakistan.`,
+      ],
+      faqs: [
+        { q: "What is the price of car interior LED lights?", a: c.priceAnswer("items") },
+        (dome || kit) && {
+          q: "Will the LED panels fit my car's roof light?",
+          a: "They are made to fit inside roof (dome), map and trunk light covers and connect with the adapters in the box. The light kit includes T10 and festoon adapters.",
+        },
+        { q: "Do I need any wiring?", a: "No soldering. The panels stick on with their peel-and-stick backing and plug in with the connectors supplied; the bulbs simply replace the old ones." },
+        shopFaq("interior LED lights"),
+      ],
+    };
+  },
+
+  "motorcycle-led-headlights": (c) => {
+    const rego = c.has("rego-motorcycle-led-headlight");
+    return {
+      name: "Motorcycle LED Headlights",
+      h1: "Motorcycle LED Headlights",
+      aboutTitle: "Light, voltage and fitting",
+      titleStem: "Motorcycle LED Headlight Price in Pakistan",
+      description: `REGO motorcycle LED headlight: dual-pod projector, white and yellow light, ${c.range}. Wide voltage, 70cc to heavy bikes. Cash on delivery across Pakistan.`,
+      lead: `LED headlights for motorcycles: ${c.count === 1 ? `the ${c.products[0].name}, a small dual-pod projector light,` : `${num(c.count)} lights`} at ${c.range}, from ${SHOP}.`,
+      body: [
+        rego &&
+          "It gives white (6000K) light for night riding and yellow (3000K) light for fog and rain, through projector lenses in a red and black aluminium housing. The lenses focus the light into a sharp beam that does not blind oncoming traffic.",
+        rego &&
+          "It is a wide-voltage light made for motorcycles from 70cc, 125cc and 150cc to heavy bikes, and it also works on cars, rickshaws and e-bikes.",
+        `For car headlights, see the ${pageLink("led-headlights", "car LED headlights")} and the ${pageLink("fog-lights-light-bars", "fog lights and light bars")}.`,
+        `Fitting is available at ${SHOP_ADDRESS} (${HOURS}). You can also order on this site or WhatsApp (${whatsapp}). ${COD_LINE}`,
+      ],
+      faqs: [
+        { q: "What is the price of a motorcycle LED headlight?", a: c.priceAnswer("lights") },
+        rego && {
+          q: "Will it work on my 70cc or 125cc bike?",
+          a: "It is a wide-voltage light made for motorcycles from 70cc, 125cc and 150cc to heavy bikes.",
+        },
+        rego && { q: "Which light colours does it have?", a: "White (6000K) for night riding and yellow (3000K) for fog and rain." },
+        shopFaq("a motorcycle LED headlight"),
+      ],
+    };
+  },
+};
+
+/* ------------------------------------------------------------------ pages */
+
+const buildPage = (slug: CollectionSlug): CollectionPage | null => {
+  const products = collectionPageProducts(slug);
+  if (products.length === 0) return null;
+  const ctx = makeCtx(products);
+  const copy = COPY[slug](ctx);
+  const first = products[0];
+  return {
+    slug,
+    path: collectionPath(slug),
+    name: copy.name,
+    h1: copy.h1,
+    aboutTitle: copy.aboutTitle,
+    title: `${copy.titleStem}${TITLE_BRAND}`,
+    description: copy.description,
+    lead: copy.lead,
+    body: copy.body.filter((p): p is string => typeof p === "string" && p.length > 0),
+    faqs: copy.faqs.filter((f): f is CollectionFaq => Boolean(f) && typeof f === "object"),
+    products,
+    minPrice: ctx.min,
+    maxPrice: ctx.max,
+    priceRange: ctx.range,
+    image: { url: first.images[0], alt: `${copy.h1} at Hasnain Auto, ${address.area}, ${address.city}` },
+  };
+};
+
+/** Collection pages that have live products, in menu order. A collection with none gets no page. */
+export const COLLECTION_PAGES: CollectionPage[] = COLLECTION_SLUGS.map(buildPage).filter(
+  (p): p is CollectionPage => p !== null
+);
+
+export const getCollectionPage = (slug: string): CollectionPage | undefined => COLLECTION_PAGES.find((p) => p.slug === slug);

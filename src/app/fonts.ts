@@ -10,8 +10,16 @@ import { Barlow, Barlow_Condensed } from "next/font/google";
  *
  * They are exposed as CSS variables on <html> (see layout.tsx) and read by
  * src/app/showroom.css (--ns-fd / --ns-fb) and tailwind.config.ts
- * (font-display / font-sans). The browser only downloads the weights a page
- * actually uses.
+ * (font-display / font-sans).
+ *
+ * Preloading (SEO audit 8 Dec 2026, HA-12): a preloaded file is ALWAYS
+ * downloaded, used or not, so only the display face is preloaded: the header,
+ * nav, hero headline and buttons above the fold are all Barlow Condensed.
+ * next/font preloads per family, not per weight, so its six files (600/700/800,
+ * normal and italic) stay preloaded. Barlow is not preloaded: the browser
+ * fetches only the weights a page really uses, and until then shows the
+ * size-matched fallback next/font generates (adjustFontFallback), so text does
+ * not jump.
  */
 export const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -19,6 +27,7 @@ export const barlowCondensed = Barlow_Condensed({
   style: ["normal", "italic"],
   variable: "--font-barlow-condensed",
   display: "swap",
+  preload: true,
 });
 
 export const barlow = Barlow({
@@ -26,4 +35,5 @@ export const barlow = Barlow({
   weight: ["400", "500", "600", "700"],
   variable: "--font-barlow",
   display: "swap",
+  preload: false,
 });

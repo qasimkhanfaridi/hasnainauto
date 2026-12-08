@@ -7,6 +7,11 @@ export const DEFAULT_OG_IMAGE = {
   alt: "Rego Racing LED headlights at Hasnain Auto Saddar Rawalpindi",
 };
 
+/** Appended to every page title by the root layout template ("%s | Hasnain Auto").
+ *  Keep "<page title> | Hasnain Auto" at 60 characters or less, so the page part
+ *  gets at most 45 (SEO audit 8 Dec 2026, HA-10). */
+export const TITLE_SUFFIX = " | Hasnain Auto";
+
 type PageMetaInput = {
   /** Page title without the brand suffix (the root layout template adds it). */
   title: string;
@@ -24,7 +29,7 @@ type PageMetaInput = {
  * object replaces the root one in Next.js, so every field is set here).
  */
 export function pageMeta({ title, description, path, absoluteTitle, image }: PageMetaInput): Metadata {
-  const fullTitle = absoluteTitle ?? `${title} | Hasnain Auto Decoration`;
+  const fullTitle = absoluteTitle ?? `${title}${TITLE_SUFFIX}`;
   const images = [image ? { url: image.url, alt: image.alt } : DEFAULT_OG_IMAGE];
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
