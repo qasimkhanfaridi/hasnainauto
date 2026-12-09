@@ -1464,3 +1464,20 @@ html.ns-lock-all body{overflow:hidden}
 }
 
 .ns-pdp__acts .col-span-full{grid-column:1/-1!important}
+
+/* Smaller price font (2026-12-09, sumair) */
+.ns-price__rs{font-size:13px}
+.ns-price__now{font-size:22px}
+.ns-price__was{font-size:12.5px}
+@media(min-width:1024px){.ns-price__now{font-size:25px}}
+.ns-pcard--compact .ns-price__now{font-size:19px}
+.ns-pcard--compact .ns-price__rs{font-size:12px}
+.ns-pdp__price .ns-price__rs{font-size:15px}
+.ns-pdp__price .ns-price__now{font-size:30px}
+.ns-qv .ns-pdp__price .ns-price__now{font-size:26px}
+.ns-buybar .ns-price__now{font-size:19px}
+@media(max-width:767px){
+ .ns-price__now{font-size:20px}
+ .ns-pcard--compact .ns-price__now{font-size:18px}
+ .ns-pdp__price .ns-price__now{font-size:27px}
+}
