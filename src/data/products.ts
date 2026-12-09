@@ -885,7 +885,7 @@ Key Features & Specifications:
     brand: "SH Pro",
     rating: 0,
     reviewCount: 0,
-    images: ["/images/products/sh-pro-two-colour-led-headlight-1.jpg", "/images/products/sh-pro-two-colour-led-headlight-2.jpg", "/images/products/sh-pro-two-colour-led-headlight-3.jpg", "/images/products/sh-pro-two-colour-led-headlight-4.jpg"],
+    images: ["/images/products/sh-pro-two-colour-led-headlight-1.jpg", "/images/products/sh-pro-two-colour-led-headlight-2.jpg", "/images/products/sh-pro-two-colour-led-headlight-3-new.jpg", "/images/products/sh-pro-two-colour-led-headlight-4.jpg"],
     features: ["Two colours: white + warm yellow", "600W", "2-year warranty", "H4 / 9005 / H11"],
     specifications: {"Socket": "H4 / 9005 / H11", "Power": "600W", "Warranty": "2 years"},
     vehicleCompatibility: { universal: true },
