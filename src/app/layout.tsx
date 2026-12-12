@@ -123,8 +123,10 @@ export default function RootLayout({
           "width": 512,
           "height": 512,
         },
+        // Must be files that exist in public/images: the first entry used to name
+        // top-cover-marketing-01.jpg, which was never in the repo, so search engines got a 404.
         "image": [
-          `${BUSINESS_CONFIG.meta.siteUrl}/images/products/top-cover-marketing-01.jpg`,
+          `${BUSINESS_CONFIG.meta.siteUrl}/images/hero-civic-x-red.jpg`,
           `${BUSINESS_CONFIG.meta.siteUrl}/images/hasnain-auto-logo-lockup.jpg`,
         ],
         "telephone": BUSINESS_CONFIG.phone,
