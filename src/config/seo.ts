@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 
+/** The picture WhatsApp, Facebook and other apps show for a link to the site, on every page
+ *  that does not set its own (home, shop, contact...). It is a 1200x630 crop of the hero
+ *  photo: the old one was a rough bulb cut-out, 2560x2560 although declared 1200x630.
+ *  The centre square (WhatsApp's small thumbnail) still shows both headlights and the plate.
+ *  The file sits in public/ outside /images so the photo resize script leaves it alone.
+ *  When replacing it: keep 1200x630 and well under 300 KB. Apps cache previews, so an
+ *  already-shared link keeps its old picture for a while. */
 export const DEFAULT_OG_IMAGE = {
-  url: "/images/products/rego-racing-led-01.jpg",
+  url: "/og-image.jpg",
   width: 1200,
   height: 630,
-  alt: "Rego Racing LED headlights at Hasnain Auto Saddar Rawalpindi",
+  alt: "Red Honda Civic with LED headlights on in the Hasnain Auto showroom, Saddar Rawalpindi",
 };
 
 /** Appended to every page title by the root layout template ("%s | Hasnain Auto").

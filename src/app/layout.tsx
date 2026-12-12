@@ -4,6 +4,7 @@ import "./showroom.css";
 import { barlow, barlowCondensed } from "./fonts";
 import { Providers } from "@/components/Providers";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { DEFAULT_OG_IMAGE } from "@/config/seo";
 import { ACTIVE_PRODUCTS_DATA, SEAT_COVER_QUALITIES } from "@/data/products";
 
 // LocalBusiness priceRange from the live catalogue (cheapest item to the dearest
@@ -59,20 +60,13 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     siteName: "Hasnain Auto Decoration",
-    images: [
-      {
-        url: "/images/products/rego-racing-led-01.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Hasnain Auto Decoration & Accessories Saddar Rawalpindi",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/images/products/rego-racing-led-01.jpg"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: true,
