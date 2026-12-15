@@ -122,6 +122,40 @@ export default function CategoriesPage() {
           </div>
         </section>
       )}
+
+      {/* Every live product as a plain link (SEO audit 16 Dec 2026): Google had found 24 product
+          pages but not crawled them. Every page links here, so each product is two steps from any page. */}
+      <section className="ns-well" aria-labelledby="allProductsTitle">
+        <div className="ns-wrap">
+          <header className="ns-sec-hd">
+            <div>
+              <h2 className="ns-h2" id="allProductsTitle">
+                All <em>products</em>
+              </h2>
+              <i className="ns-drl" aria-hidden="true" />
+            </div>
+          </header>
+          <ul className="ns-lines">
+            {NAV_CATEGORIES.map((c) => (
+              <li key={c.id} className="ns-card">
+                <h3>
+                  <Link href={c.href} className="ns-lines__hd">
+                    <span>{c.name}</span>
+                    <ChevronRight className="ns-i" aria-hidden="true" />
+                  </Link>
+                </h3>
+                <ul className="ns-lines__items">
+                  {collectionProducts(c.id).map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/product/${p.slug}/`}>{p.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </div>
   );
 }

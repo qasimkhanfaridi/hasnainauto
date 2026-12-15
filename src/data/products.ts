@@ -596,17 +596,21 @@ Key Features & Specifications:
     productNumber: 13,
     name: "Premium T10 LED Bulbs (Ultra-Bright)",
     slug: "premium-t10-led-bulbs-ultra-bright",
-    shortDescription: "Premium ultra-bright T10 LED wedge bulbs, 12V.",
-    description: `Crisp, High-Output White Brilliance! Upgrade Dull Factory Bulbs to Modern 12V LED Illumination in Seconds.
+    shortDescription: "T10 / W5W LED wedge bulbs in a clear silicone sleeve, 6000K white, 12V.",
+    description: `T10 / W5W LED Bulbs for Parking and Number Plate Lights
 
-Elevate your vehicle's exterior and interior styling with the Premium T10 W5W Ultra-Bright LED Bulbs. Encased in a crystal-clear, heat-resistant silicone sleeve for superior shock and moisture protection, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 6000K Crystal White glow on standard 12V automotive systems.
+The box says W5W because that is the name many car handbooks use for the same small push-in bulb. If your old bulb is marked W5W, 194 or 168, this is the size that replaces it.
 
-Key Features & Specifications:
-- Ultra-Bright Multi-SMD Array: Delivers intense, crisp 6000K Crystal White illumination with zero dark spots, outshining standard halogen T10 bulbs.
-- Protective Clear Silicone Encapsulation: Fully sealed against water, humidity, dust, and road vibrations while resisting engine bay heat.
-- Universal T10 / W5W Fitment (194 / 168): Direct replacement for standard 12V wedge sockets across cars and motorcycles, including parking lights, number plate lights, speedometer clusters, and interior dome/map housings.
-- Low Power Draw & Cool Operation: Consumes minimal 12V DC current to protect your battery and prevent melting or yellowing of plastic light lenses.
-- Instant Plug-and-Play Installation: Simple direct-fit base allows effortless installation in seconds with zero wire cutting or modifications.`,
+The LED chips sit on all sides of the bulb inside a clear silicone sleeve, so light spreads around the lamp instead of only forward. That suits parking (pilot) lights and number plate lights, where the bulb sits sideways in its housing. The sleeve also keeps out damp and dust.
+
+Good to know:
+- Colour: 6000K white, in place of the yellow of a factory bulb
+- Fit: T10 / W5W / 194 / 168 wedge holders, 12V cars and motorcycles
+- Fitting: pull out the old bulb and push this one in, no wiring
+- Bulb does not light? Turn it around in the holder: LEDs work one way round only
+
+Which T10 should I pick?
+Choose this one for outside lights on a car without bulb warnings. If your dashboard shows a bulb-out warning with LEDs, take the Canbus 8000K bulb instead.`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 1000,
@@ -626,17 +630,21 @@ Key Features & Specifications:
     productNumber: 14,
     name: "T10 LED Bulbs (Premium Automotive Lighting)",
     slug: "t10-led-bulbs-premium",
-    shortDescription: "Premium ultra-bright T10 LED bulbs for automotive lighting.",
-    description: `Crisp, High-Output White Brilliance! Upgrade Dull Factory Bulbs to Modern 12V LED Illumination in Seconds.
+    shortDescription: "T10 LED bulbs for cabin, map, door and trunk lights, 6000K white, 12V.",
+    description: `T10 LED Bulbs for the Cabin, Doors and Trunk
 
-Elevate your vehicle's exterior and interior styling with the T10 LED Bulbs (Premium Automotive Lighting). Encased in a crystal-clear, heat-resistant silicone sleeve for superior shock and moisture protection, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 6000K Crystal White glow on standard 12V automotive systems.
+Map lights, door courtesy lights and the trunk lamp often use the same small T10 bulb, and they are the ones you notice most at night. These LEDs change that dim yellow light to a clean 6000K white.
 
-Key Features & Specifications:
-- Ultra-Bright Multi-SMD Array: Delivers intense, crisp 6000K Crystal White illumination with zero dark spots, outshining standard halogen T10 bulbs.
-- Protective Clear Silicone Encapsulation: Fully sealed against water, humidity, dust, and road vibrations while resisting engine bay heat.
-- Universal T10 / W5W Fitment (194 / 168): Direct replacement for standard 12V wedge sockets across cars and motorcycles, including parking lights, number plate lights, speedometer clusters, and interior dome/map housings.
-- Low Power Draw & Cool Operation: Consumes minimal 12V DC current to protect your battery and prevent melting or yellowing of plastic light lenses.
-- Instant Plug-and-Play Installation: Simple direct-fit base allows effortless installation in seconds with zero wire cutting or modifications.`,
+They draw little power and run cooler than a glass bulb, which helps in small cabin lamps where the bulb sits close to a plastic cover. A clear silicone sleeve protects the chips from knocks when you push the bulb into a tight holder.
+
+Good to know:
+- Colour: 6000K white
+- Fit: T10 wedge holders (also sold as W5W, 194 or 168), 12V
+- Fitting: unclip the lamp cover, swap the bulb, clip it back
+- Before you order: count the lamps you want to change and check each old bulb is the push-in wedge type
+
+Not a wedge bulb?
+Many roof lights use a long festoon bulb with a metal cap at each end. For those, see our 31mm festoon LED bulbs.`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 1000,
@@ -715,17 +723,21 @@ Key Features & Specifications:
     productNumber: 17,
     name: "Premium T10 LED Canbus Bulbs (8000K)",
     slug: "premium-t10-led-canbus-bulbs-8000k",
-    shortDescription: "Canbus error-free T10 LED bulbs, 8000K.",
-    description: `Crisp, High-Output White Brilliance! Upgrade Dull Factory Bulbs to Modern 12V LED Illumination in Seconds.
+    shortDescription: "Canbus error-free T10 LED bulbs, cool white 8000K, 12V.",
+    description: `Canbus T10 LED Bulbs, 8000K Cool White
 
-Elevate your vehicle's exterior and interior styling with the Premium T10 LED Canbus Bulbs (8000K). Encased in a crystal-clear, heat-resistant silicone sleeve for superior shock and moisture protection, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 8000K glow on standard 12V automotive systems and are Canbus error-free.
+Some cars check every bulb. When a normal LED draws less power than the old glass bulb, the car reads it as a blown bulb and shows a warning on the dashboard. Canbus bulbs are made to avoid that warning.
 
-Key Features & Specifications:
-- Ultra-Bright Multi-SMD Array: Delivers intense, crisp 8000K illumination with zero dark spots, outshining standard halogen T10 bulbs.
-- Protective Clear Silicone Encapsulation: Fully sealed against water, humidity, dust, and road vibrations while resisting engine bay heat.
-- Universal T10 / W5W Fitment (194 / 168): Direct replacement for standard 12V wedge sockets across cars and motorcycles, including parking lights, number plate lights, speedometer clusters, and interior dome/map housings.
-- Low Power Draw & Cool Operation: Consumes minimal 12V DC current to protect your battery and prevent melting or yellowing of plastic light lenses.
-- Instant Plug-and-Play Installation: Simple direct-fit base allows effortless installation in seconds with zero wire cutting or modifications.`,
+This is also the coolest colour in our T10 range. At 8000K the light has a blue tint, while our other T10 bulbs are a plain 6000K white. Pick it when you want that icy look in the parking lights, or to sit next to cool white headlights.
+
+Good to know:
+- Canbus error-free
+- Colour: 8000K cool white with a blue tint
+- Fit: T10 / W5W / 194 / 168 wedge holders, 12V
+- Fitting: push-in, no wiring
+
+Do I need Canbus?
+If your car has never shown a bulb warning, a standard T10 bulb will do. If it has, or you are not sure, send us your car model and year on WhatsApp before you order.`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 1250,
@@ -745,16 +757,21 @@ Key Features & Specifications:
     productNumber: 18,
     name: "Premium T10 LED Bulbs (Ultra Bright, Ceramic)",
     slug: "premium-t10-led-bulbs-ultra-bright-ceramic",
-    shortDescription: "Premium ultra-bright T10 LED bulbs with a white ceramic body.",
-    description: `Crisp, High-Output White Brilliance! Upgrade Dull Factory Bulbs to Modern 12V LED Illumination in Seconds.
+    shortDescription: "T10 LED bulbs with a white ceramic body instead of silicone, 12V.",
+    description: `T10 LED Bulbs with a Ceramic Body
 
-Elevate your vehicle's exterior and interior styling with the Premium T10 LED Bulbs (Ultra Bright, Ceramic). Built on a white ceramic body, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 6000K Crystal White glow on standard 12V automotive systems.
+Heat is what wears out a small LED bulb. This one is built on a solid white ceramic body in place of the soft silicone sleeve used on our other T10 bulbs. Ceramic does not soften or turn yellow with heat, so it suits lamps that stay on for a long time, such as parking lights.
 
-Key Features & Specifications:
-- Ultra-Bright Multi-SMD Array: Delivers intense, crisp 6000K Crystal White illumination with zero dark spots, outshining standard halogen T10 bulbs.
-- Universal T10 / W5W Fitment (194 / 168): Direct replacement for standard 12V wedge sockets across cars and motorcycles, including parking lights, number plate lights, speedometer clusters, and interior dome/map housings.
-- Low Power Draw & Cool Operation: Consumes minimal 12V DC current to protect your battery and prevent melting or yellowing of plastic light lenses.
-- Instant Plug-and-Play Installation: Simple direct-fit base allows effortless installation in seconds with zero wire cutting or modifications.`,
+It is also the lowest priced T10 in our range, which makes it an easy choice when you are changing several lamps at once.
+
+Good to know:
+- Body: white ceramic
+- Colour: 6000K white
+- Fit: T10 / W5W / 194 / 168 wedge holders, 12V
+- Fitting: push-in, no wiring
+
+Is there enough space?
+The ceramic body is thicker and stiffer than a silicone bulb. If the lamp opening is narrow, compare it with your old bulb, or bring the car to our Saddar shop and we will check the size with you.`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 650,
@@ -774,17 +791,21 @@ Key Features & Specifications:
     productNumber: 19,
     name: "T10 LED Bulbs (Super Bright)",
     slug: "t10-led-bulbs-super-bright",
-    shortDescription: "Super bright T10 LED bulbs, 12V.",
-    description: `Crisp, High-Output White Brilliance! Upgrade Dull Factory Bulbs to Modern 12V LED Illumination in Seconds.
+    shortDescription: "Multi-chip T10 LED bulbs for a stronger 6000K white light, 12V.",
+    description: `Super Bright T10 LED Bulbs with More Chips per Bulb
 
-Elevate your vehicle's exterior and interior styling with the T10 LED Bulbs (Super Bright). Encased in a crystal-clear, heat-resistant silicone sleeve for superior shock and moisture protection, these compact wedge bulbs feature high-intensity SMD LED chips arranged on all sides for true 360-degree uniform light distribution. Ideal for front parking/pilot lights, license plate lights, cabin map lights, door courtesy lights, and trunk compartments, they deliver a clean, modern 6000K Crystal White glow on standard 12V automotive systems.
+If a standard T10 LED still looks weak in your parking lights, this is the step up. The board carries rows of LED chips on its faces and more at the tip, so light goes forward as well as to the sides.
 
-Key Features & Specifications:
-- Super Bright Multi-SMD Array: Delivers intense, crisp 6000K Crystal White illumination with zero dark spots, outshining standard halogen T10 bulbs.
-- Protective Clear Silicone Encapsulation: Fully sealed against water, humidity, dust, and road vibrations while resisting engine bay heat.
-- Universal T10 / W5W Fitment (194 / 168): Direct replacement for standard 12V wedge sockets across cars and motorcycles, including parking lights, number plate lights, speedometer clusters, and interior dome/map housings.
-- Low Power Draw & Cool Operation: Consumes minimal 12V DC current to protect your battery and prevent melting or yellowing of plastic light lenses.
-- Instant Plug-and-Play Installation: Simple direct-fit base allows effortless installation in seconds with zero wire cutting or modifications.`,
+The forward light matters in parking (pilot) lamps that have a reflector or a clear lens in front of the bulb. In a small cabin lamp it can be more light than you need, and one of our standard T10 bulbs is the better buy there.
+
+Good to know:
+- Colour: 6000K white
+- Fit: T10 / W5W / 194 / 168 wedge holders, 12V
+- Fitting: push-in, no wiring
+- Change both sides together so the left and right parking lights match
+
+Dashboard warning after fitting?
+Your car is checking its bulbs. Ask us about the Canbus 8000K version, which is made for those cars.`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 1250,
