@@ -11,7 +11,7 @@ import { ACTIVE_PRODUCTS_DATA, COLLECTION_PRODUCT_SLUGS, SEAT_COVER_QUALITIES } 
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { useTheme } from "@/context/ThemeContext";
-import { BeamIcon, Slashes, WhatsAppIcon } from "@/components/ui/icons";
+import { Slashes, WhatsAppIcon } from "@/components/ui/icons";
 
 /*
  * Site header, Night Showroom (2026-12-07). Spec: docs/design-system.md
@@ -224,7 +224,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
   const megaZoneRef = useRef<HTMLDivElement>(null);
   const megaRef = useRef<HTMLDivElement>(null);
   const allBtnRef = useRef<HTMLButtonElement>(null);
-  const afterTriggersRef = useRef<HTMLAnchorElement>(null);
+  const afterTriggersRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<number | null>(null);
   const suppressFocusOpen = useRef(false);
 
@@ -486,14 +486,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                 className="ns-nav__link"
                 type="button"
                 aria-current={pathname === "/contact" ? "page" : undefined}
+                ref={afterTriggersRef}
                 {...triggerProps("about")}
               >
                 About Us
               </button>
-              <Link ref={afterTriggersRef} className="ns-nav__link ns-nav__finder" href="/#finder">
-                <BeamIcon />
-                Find LEDs for my car
-              </Link>
             </div>
           </nav>
 
