@@ -42,7 +42,6 @@ const ANN_FACTS = [
   "1-Year Replacement Warranty on LED lights",
   `Free fitting at the ${BUSINESS_CONFIG.address.area} workshop`,
 ];
-const ANN_PHONE = `WhatsApp / Call ${PHONE_LOCAL}`;
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const catCount = (n: number) => `${n} ${n === 1 ? "category" : "categories"}`;
@@ -355,7 +354,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
               {ANN_FACTS.map((fact) => (
                 <span key={fact}>{fact}</span>
               ))}
-              <span>{ANN_PHONE}</span>
             </div>
           ))}
         </div>
@@ -367,10 +365,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
           </div>
           <div className="ns-ann__contact">
             {HOURS_SHORT}
-            <a href={WA_URL} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon className="ns-i ns-i--f" />
-              {ANN_PHONE}
-            </a>
           </div>
         </div>
       </div>
