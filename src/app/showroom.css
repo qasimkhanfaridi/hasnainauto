@@ -1483,3 +1483,22 @@ html.ns-lock-all body{overflow:hidden}
  .ns-pcard--compact .ns-price__now{font-size:18px}
  .ns-pdp__price .ns-price__now{font-size:27px}
 }
+
+/* Homepage opening animation (2026-12-18, sumair) */
+.ns-opening{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 40%,#3a0505,#050505 68%);color:#fff;pointer-events:none;animation:nsOpeningOut .55s ease 1.95s forwards}
+.ns-opening__mark{width:132px;height:132px;border:3px solid #e32222;border-radius:26px;display:grid;place-items:center;transform:rotate(45deg);box-shadow:0 0 55px rgba(227,34,34,.35);animation:nsOpeningMark .9s cubic-bezier(.2,1.4,.3,1) both}
+.ns-opening__mark span{transform:rotate(-45deg);font:900 50px/1 var(--ns-fd,Arial,sans-serif);letter-spacing:.02em}
+.ns-opening__mark b,.ns-opening__name b{color:#e32222}
+.ns-opening__name{display:flex;align-items:baseline;justify-content:center;margin-top:38px;font:900 clamp(30px,7vw,54px)/1 var(--ns-fd,Arial,sans-serif);letter-spacing:.14em;text-align:center}
+.ns-opening__name i{width:.45em}
+.ns-opening__name span,.ns-opening__name b{display:inline-block;opacity:0;animation:nsOpeningLetter .55s cubic-bezier(.2,1.3,.3,1) forwards}
+.ns-opening__tag{margin-top:12px;color:#d8d8d8;font:700 12px/1.4 var(--ns-fb,Arial,sans-serif);letter-spacing:.34em;text-align:center;text-transform:uppercase;opacity:0;animation:nsOpeningRise .6s ease 1.15s forwards}
+.ns-opening__line{width:min(240px,70vw);height:3px;margin-top:28px;overflow:hidden;background:rgba(255,255,255,.14)}
+.ns-opening__line i{display:block;width:0;height:100%;background:#e32222;animation:nsOpeningLoad 1.65s ease .25s forwards}
+@keyframes nsOpeningMark{from{transform:rotate(0) scale(.3);opacity:0}to{transform:rotate(45deg) scale(1);opacity:1}}
+@keyframes nsOpeningLetter{from{transform:translateY(28px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes nsOpeningRise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes nsOpeningLoad{to{width:100%}}
+@keyframes nsOpeningOut{to{opacity:0;visibility:hidden;transform:scale(1.05)}}
+@media(max-width:600px){.ns-opening__mark{width:112px;height:112px}.ns-opening__mark span{font-size:42px}.ns-opening__name{letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.ns-opening{display:none}}

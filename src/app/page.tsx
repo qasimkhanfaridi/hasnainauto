@@ -99,6 +99,20 @@ const HOMEPAGE_FAQ_JSONLD = {
 export default function HomePage() {
   return (
     <div className="ns-page w-full">
+      <div className="ns-opening" aria-hidden="true">
+        <div className="ns-opening__mark"><span>H<b>A</b></span></div>
+        <div className="ns-opening__name">
+          {"HASNAIN".split("").map((letter, index) => (
+            <span key={`h-${index}`} style={{ animationDelay: `${0.35 + index * 0.07}s` }}>{letter}</span>
+          ))}
+          <i />
+          {"AUTO".split("").map((letter, index) => (
+            <b key={`a-${index}`} style={{ animationDelay: `${0.9 + index * 0.07}s` }}>{letter}</b>
+          ))}
+        </div>
+        <div className="ns-opening__tag">Decoration &amp; Accessories</div>
+        <div className="ns-opening__line"><i /></div>
+      </div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SITE_NAME_JSONLD) }}
