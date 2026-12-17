@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Zap, ShieldCheck, ChevronRight, Sparkles } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { WhatsAppIcon } from "@/components/ui/icons";
 
 interface SocketOption {
   socket: string;
@@ -172,8 +173,9 @@ export const SocketFinderBar: React.FC = () => {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white text-xs font-bold transition-all shadow-sm shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-whatsapp hover:bg-whatsapp-hover text-white text-xs font-bold transition-all shadow-sm shrink-0"
           >
+            <WhatsAppIcon className="w-4 h-4" />
             Ask Socket Expert on WhatsApp
           </a>
         </div>

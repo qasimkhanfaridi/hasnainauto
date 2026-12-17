@@ -592,7 +592,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                       </Link>
                     ))}
                     <a className="ns-mega__item" href={WA_URL} target="_blank" rel="noopener noreferrer" onClick={closeMega}>
-                      <span><b>WhatsApp</b><small>{PHONE_LOCAL}</small></span>
+                      <WhatsAppIcon className="ns-i ns-i--f" /><span><b>WhatsApp</b><small>{PHONE_LOCAL}</small></span>
                     </a>
                   </div>
                 </div>

@@ -74,7 +74,7 @@ export const ContactSection: React.FC = () => {
               </div>
             </li>
             <li>
-              <Phone className="ns-i" aria-hidden="true" />
+              <WhatsAppIcon className="ns-i ns-i--f" />
               <div>
                 <b>WhatsApp / Call</b>
                 <span>

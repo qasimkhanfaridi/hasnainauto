@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Send, CheckCircle2, Phone, MapPin } from "lucide-react";
+import { CheckCircle2, Phone, MapPin } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { ContactSection } from "@/components/ContactSection";
 import { WhatsAppIcon } from "@/components/ui/icons";
@@ -180,8 +180,8 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <button type="submit" className="ns-btn ns-btn--primary">
-                    <Send className="ns-i" aria-hidden="true" />
+                  <button type="submit" className="ns-btn ns-btn--wa">
+                    <WhatsAppIcon className="ns-i ns-i--f" />
                     Send inquiry via WhatsApp
                   </button>
                 </div>
