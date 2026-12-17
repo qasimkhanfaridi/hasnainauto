@@ -100,14 +100,19 @@ export default function HomePage() {
   return (
     <div className="ns-page w-full">
       <div className="ns-opening" aria-hidden="true">
+        <span className="ns-opening__shape ns-opening__shape--a" />
+        <span className="ns-opening__shape ns-opening__shape--b" />
+        <span className="ns-opening__shape ns-opening__shape--c" />
+        <span className="ns-opening__shape ns-opening__shape--d" />
+        <span className="ns-opening__ghost">HA</span>
         <div className="ns-opening__mark"><span>H<b>A</b></span></div>
         <div className="ns-opening__name">
           {"HASNAIN".split("").map((letter, index) => (
-            <span key={`h-${index}`} style={{ animationDelay: `${0.35 + index * 0.07}s` }}>{letter}</span>
+            <span key={`h-${index}`} style={{ animationDelay: `${1.55 + index * 0.08}s` }}>{letter}</span>
           ))}
           <i />
           {"AUTO".split("").map((letter, index) => (
-            <b key={`a-${index}`} style={{ animationDelay: `${0.9 + index * 0.07}s` }}>{letter}</b>
+            <b key={`a-${index}`} style={{ animationDelay: `${2.2 + index * 0.08}s` }}>{letter}</b>
           ))}
         </div>
         <div className="ns-opening__tag">Decoration &amp; Accessories</div>
