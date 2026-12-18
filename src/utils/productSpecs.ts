@@ -19,7 +19,7 @@ export function getProductSpecChips(product: Product, max = 3): string[] {
 }
 
 export function productMatchesSocket(product: Product, socket: string): boolean {
-  if (product.category !== "led-lights") return false;
+  if (!["led-lights", "Headlight LEDs", "Fog Lights"].includes(product.category)) return false;
   const q = socket.toUpperCase();
   const haystack = [
     product.name,

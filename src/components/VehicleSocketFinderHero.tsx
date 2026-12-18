@@ -140,12 +140,30 @@ export const FITMENT_DATABASE: VehicleSpec[] = [
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 /** Match a repo Make/Model pick to the fitment database (fuzzy: "Alto" matches "Alto (660cc)", "Fortuner" matches "Hilux Revo / Fortuner"). */
-export function findFitment(make: string, model: string): VehicleSpec | undefined {
-  const m = norm(make);
+const MODEL_ALIASES: Record<string, string> = {
+  "new alto 660cc": "alto 660cc", "cultus": "cultus new shape", "new cultus": "cultus new shape",
+  "old cultus": "mehran bolan ravi", "khyber": "mehran bolan ravi", "every": "mehran bolan ravi",
+  "bolan": "mehran bolan ravi", "mehran": "mehran bolan ravi", "swift": "swift old shape",
+  "wagon r": "wagon r pkdm", "corolla": "corolla gli xli altis 1 6", "grande": "corolla grande",
+  "yaris": "yaris base ativ", "fortuner": "hilux revo fortuner", "hilux revo": "hilux revo fortuner",
+  "sportage": "kia sportage alpha", "tucson": "hyundai tucson gl",
+};
+export function findFitment(make: string, model: string, year?: number): VehicleSpec | undefined {
   const mo = norm(model);
-  return FITMENT_DATABASE.find(
-    (v) => norm(v.make).includes(m) && norm(v.model).includes(mo)
-  );
+  // Year decides the generation for Civic / City (same dropdown name, different sockets).
+  if (mo === "civic" && year) {
+    if (year >= 2016 && year <= 2021) return FITMENT_DATABASE.find((v) => v.model.includes("Civic X"));
+    if (year >= 2012 && year <= 2015) return FITMENT_DATABASE.find((v) => v.model.includes("Rebirth"));
+    return undefined;
+  }
+  if (mo === "city" && year) {
+    return FITMENT_DATABASE.find((v) => v.model.includes(year >= 2021 ? "New Shape" : "i-DSI"));
+  }
+  const target = MODEL_ALIASES[mo] ?? mo;
+  return FITMENT_DATABASE.find((v) => norm(v.model) === target || norm(v.model).includes(target) || target.includes(norm(v.model)));
+}
+export function firstSocket(spec?: VehicleSpec): string | undefined {
+  return spec?.headlight.match(/H4|H11|9005|9006|H7/)?.[0];
 }
 
 const SOCKETS = ["H4", "H11", "9005", "9006", "H7"] as const;
@@ -210,7 +228,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!canSearch) return;
-    setMatch(findFitment(selectedMake, selectedModel));
+    setMatch(findFitment(selectedMake, selectedModel, Number(selectedYear)));
     setSearched(true);
     setSelectedVehicle({ make: selectedMake, model: selectedModel, year: Number(selectedYear) });
   };
@@ -223,6 +241,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
     setSearched(false);
     setMatch(undefined);
     clearVehicle();
+    prefilled.current = true;
   };
 
   const vehicleLabel = `${selectedMake} ${selectedModel}${selectedYear ? ` (${selectedYear})` : ""}`;
@@ -366,6 +385,12 @@ export const VehicleSocketFinderHero: React.FC = () => {
                 </>
               )}
               <div className="ns-finder__acts">
+                <Link
+                  className="ns-btn ns-btn--primary"
+                  href={firstSocket(match) ? `/shop?socket=${firstSocket(match)}` : `/shop?make=${encodeURIComponent(selectedMake)}&model=${encodeURIComponent(selectedModel)}&year=${selectedYear}&compatible=true`}
+                >
+                  View matching LEDs
+                </Link>
                 <a className="ns-btn ns-btn--wa" href={whatsappAskUrl} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className="ns-i ns-i--f" />
                   {match ? `Order for ${match.model}` : "Confirm fitment"}
