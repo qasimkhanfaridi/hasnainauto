@@ -1530,3 +1530,13 @@ html.ns-lock-all body{overflow:hidden}
 @keyframes nsGhost{0%{transform:scale(.7);opacity:0}35%{opacity:1}72%{transform:scale(1.08);opacity:.85}100%{transform:scale(1.22);opacity:0}}
 @keyframes nsOpeningMarkZoom{0%{transform:rotate(0) scale(.25);opacity:0}45%{transform:rotate(58deg) scale(1.22);opacity:1}72%{transform:rotate(38deg) scale(.94)}100%{transform:rotate(45deg) scale(1);opacity:1}}
 @media(max-width:600px){.ns-opening__shape{width:84px;height:84px}.ns-opening__shape--b{width:64px;height:64px}.ns-opening__shape--c{width:48px;height:48px}}
+
+/* Finder result special appear (2026-12-19, sumair) */
+.ns-finder__result--pop{animation:nsFinderPop .9s cubic-bezier(.2,1.25,.3,1) both;transform-origin:top center}
+.ns-finder__result--pop::before{content:"";position:absolute;inset:-1px;border-radius:14px;pointer-events:none;border:1px solid rgba(255,59,59,.85);box-shadow:0 0 0 0 rgba(227,34,34,.45),0 18px 44px rgba(227,34,34,.22);animation:nsFinderGlow 1.6s ease .15s both}
+.ns-finder__result--pop .ns-finder__sockets div{animation:nsFinderCard .7s cubic-bezier(.2,1.2,.3,1) both}
+.ns-finder__result--pop .ns-finder__sockets div:nth-child(2){animation-delay:.14s}
+@keyframes nsFinderPop{0%{opacity:0;transform:translateY(34px) scale(.96)}55%{opacity:1;transform:translateY(-6px) scale(1.012)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nsFinderGlow{0%{opacity:0;box-shadow:0 0 0 0 rgba(227,34,34,.5)}45%{opacity:1;box-shadow:0 0 0 10px rgba(227,34,34,0),0 18px 44px rgba(227,34,34,.28)}100%{opacity:.55;box-shadow:0 0 0 0 rgba(227,34,34,0),0 12px 30px rgba(227,34,34,.14)}}
+@keyframes nsFinderCard{0%{opacity:0;transform:translateY(18px) rotate(-1deg)}100%{opacity:1;transform:translateY(0) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.ns-finder__result--pop,.ns-finder__result--pop::before,.ns-finder__result--pop .ns-finder__sockets div{animation:none}}

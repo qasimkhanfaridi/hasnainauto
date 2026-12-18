@@ -185,6 +185,8 @@ export const VehicleSocketFinderHero: React.FC = () => {
   const [open, setOpen] = useState(false);
   const [match, setMatch] = useState<VehicleSpec | undefined>(undefined);
   const prefilled = useRef(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const makes = VEHICLE_MAKES.map((v) => v.name);
   const selectedMakeData = VEHICLE_MAKES.find((v) => v.name === selectedMake);
@@ -204,6 +206,13 @@ export const VehicleSocketFinderHero: React.FC = () => {
       if (selectedVehicle.year) setSelectedYear(String(selectedVehicle.year));
     }
   }, [selectedVehicle]);
+
+  // Search: glide down to the result dropdown; Clear glides back to the box.
+  useEffect(() => {
+    if (!searched) return;
+    const t = setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+    return () => clearTimeout(t);
+  }, [searched, match]);
 
   const handleMakeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedMake(e.target.value);
@@ -242,6 +251,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
     setMatch(undefined);
     clearVehicle();
     prefilled.current = true;
+    setTimeout(() => panelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
   };
 
   const vehicleLabel = `${selectedMake} ${selectedModel}${selectedYear ? ` (${selectedYear})` : ""}`;
@@ -255,7 +265,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
   return (
     <section className={`ns-finder${open ? " is-open" : ""}`} id="finder" aria-labelledby="finderTitle">
       <div className="ns-wrap">
-        <div className="ns-finder__panel">
+        <div className="ns-finder__panel" ref={panelRef}>
           <div className="ns-finder__hd">
             <span className="ns-trust__ic">
               <BeamIcon />
@@ -343,7 +353,7 @@ export const VehicleSocketFinderHero: React.FC = () => {
 
           {/* Result: socket match, or "no record yet" with a WhatsApp ask. */}
           {searched && (
-            <div className="ns-finder__result" aria-live="polite">
+            <div className="ns-finder__result ns-finder__result--pop" ref={resultRef} aria-live="polite">
               {match ? (
                 <>
                   <p className="ns-label">Socket match</p>
