@@ -1540,3 +1540,16 @@ html.ns-lock-all body{overflow:hidden}
 @keyframes nsFinderGlow{0%{opacity:0;box-shadow:0 0 0 0 rgba(227,34,34,.5)}45%{opacity:1;box-shadow:0 0 0 10px rgba(227,34,34,0),0 18px 44px rgba(227,34,34,.28)}100%{opacity:.55;box-shadow:0 0 0 0 rgba(227,34,34,0),0 12px 30px rgba(227,34,34,.14)}}
 @keyframes nsFinderCard{0%{opacity:0;transform:translateY(18px) rotate(-1deg)}100%{opacity:1;transform:translateY(0) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.ns-finder__result--pop,.ns-finder__result--pop::before,.ns-finder__result--pop .ns-finder__sockets div{animation:none}}
+
+/* Walk in Today photo animation (2026-12-20, sumair) */
+.ns-walkin__photo{transition:transform .6s ease,box-shadow .6s ease}
+.ns-walkin__photo img{animation:nsWalkinZoom 14s ease-in-out infinite alternate;transition:filter .6s ease;will-change:transform}
+.ns-walkin__photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);transform:translateX(-130%);animation:nsWalkinShine 5.5s ease-in-out infinite}
+.ns-walkin__photo:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(225,6,0,.28)}
+.ns-walkin__photo:hover img{filter:brightness(1.1) saturate(1.12)}
+.ns-walkin__photo:active{transform:scale(.99)}
+.ns-walkin__sign{animation:nsWalkinSign 4s ease-in-out infinite alternate}
+@keyframes nsWalkinZoom{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-2%)}}
+@keyframes nsWalkinShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+@keyframes nsWalkinSign{from{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}to{box-shadow:inset 0 0 0 1px rgba(255,70,60,.55),0 0 22px rgba(225,6,0,.35)}}
+@media (prefers-reduced-motion:reduce){.ns-walkin__photo img,.ns-walkin__photo::after,.ns-walkin__sign{animation:none}}
