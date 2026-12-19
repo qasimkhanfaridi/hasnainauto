@@ -27,7 +27,7 @@ export const CATEGORIES_DATA: CategoryInfo[] = [
     description: "Custom-made seat covers with original fitting – 5-year warranty",
     shortDesc: "Hand-stitched custom seat covers for any car. Original fitting, 5-year warranty on stitching.",
     itemCount: "5 Tiers",
-    image: "/images/poshish/ai_stitching-closeup-detail.jpg",
+    image: "/images/poshish/real-stitching-closeup.jpg",
     isHero: true,
     subcategories: ["Plain Premium", "Leatherite 9-Panel", "Diamond Stitch", "Nappa Style"],
   },
@@ -60,7 +60,7 @@ export const CATEGORIES_DATA: CategoryInfo[] = [
     description: "Car top covers, air press & sun protection",
     shortDesc: "Waterproof car top covers, aerodynamic air press visors, dashboard mats & sunshades.",
     itemCount: "Road Protection",
-    image: "/images/products/top-cover-poster-why-civic.jpg",
+    image: "/images/products/top-cover-real-civic.jpg",
     isHero: false,
     subcategories: ["Car Top Covers", "Air Press", "Dashboard Mats", "Sunshades & Curtains", "Exterior Protection", "Mud Flaps"],
   },
@@ -261,7 +261,7 @@ Key Features & Engineering:
     brand: "REGO Racing",
     rating: 0,
     reviewCount: 0,
-    images: ["/images/products/rego-racing-h4-led-headlights-1.jpg", "/images/products/rego-racing-h4-led-headlights-2.jpg", "/images/products/rego-racing-h4-led-headlights-3.jpg", "/images/products/rego-racing-h4-led-headlights-4.jpg", "/images/products/rego-racing-h4-led-headlights-5.jpg", "/images/products/rego-racing-h4-led-headlights-6.jpg"],
+    images: ["/images/products/rego-racing-h4-led-headlights-1-new2026.jpg", "/images/products/rego-racing-h4-led-headlights-2-new2026.jpg", "/images/products/rego-racing-h4-led-headlights-3-new2026.jpg", "/images/products/rego-racing-h4-led-headlights-4-new2026.jpg", "/images/products/rego-racing-h4-led-headlights-5-new2026.jpg", "/images/products/rego-racing-h4-led-headlights-6-new2026.jpg"],
     features: ["6500K white light", "External drivers", "Plug-and-play H4"],
     specifications: {"Socket": "H4", "Colour Temperature": "6500K"},
     vehicleCompatibility: { universal: true },
@@ -970,7 +970,7 @@ Key Features & Engineering:
     brand: "MOTHER",
     rating: 0,
     reviewCount: 0,
-    images: ["/images/products/mother-6-copper-led-headlights-1.jpg", "/images/products/mother-6-copper-led-headlights-2.jpg", "/images/products/mother-6-copper-led-headlights-3.jpg", "/images/products/mother-6-copper-led-headlights-4.jpg", "/images/products/mother-6-copper-led-headlights-5.jpg"],
+    images: ["/images/products/mother-6-copper-led-headlights-1-new2026.jpg", "/images/products/mother-6-copper-led-headlights-2-new2026.jpg", "/images/products/mother-6-copper-led-headlights-3-new2026.jpg", "/images/products/mother-6-copper-led-headlights-4-new2026.jpg", "/images/products/mother-6-copper-led-headlights-5-new2026.jpg"],
     features: ["6 copper tubes", "6500K white light", "High-range brightness", "Professional edition"],
     specifications: {"Socket": "H4", "Colour Temperature": "6500K"},
     vehicleCompatibility: { universal: true },
@@ -1228,7 +1228,7 @@ Chinese Fur covers provide exceptional scratch protection and water repellency; 
     rating: 4.9,
     reviewCount: 38,
     images: [
-      "/images/products/top-cover-poster-why-civic.jpg",
+      "/images/products/top-cover-real-civic.jpg",
       "/images/products/top-cover-poster-beat-heat-corolla.jpg",
       "/images/products/top-cover-poster-beat-heat-civic.jpg",
       "/images/products/top-cover-poster-supreme-shield.jpg"
@@ -1302,7 +1302,7 @@ Key Features & Benefits:
       "/images/products/airpress-clip-on-01.jpg",
       "/images/products/airpress-clip-on-02.jpg",
       "/images/products/airpress-clip-on-03.jpg",
-      "/images/products/airpress-txr-clean-studio.jpg"
+      "/images/products/airpress-txr-real.jpg"
     ],
     features: [
       "Stainless steel OEM locking clips + automotive tape",
@@ -1355,7 +1355,7 @@ Key Features & Specifications:
     rating: 4.9,
     reviewCount: 19,
     images: [
-      "/images/products/airpress-txr-clean-studio.jpg",
+      "/images/products/airpress-txr-real.jpg",
       "/images/products/airpress-txr-installed.jpg",
       "/images/products/airpress-txr-01.jpg",
       "/images/products/airpress-txr-02.jpg"
@@ -1582,7 +1582,7 @@ Key Features & Specifications:
     rating: 4.8,
     reviewCount: 51,
     images: [
-      "/images/products/floor-mats-5d-studio.jpg",
+      "/images/products/floor-mats-5d-real.jpg",
       "/images/products/7d-floor-mats-premium.jpg"
     ],
     features: [
@@ -1637,7 +1637,7 @@ Key Features & Extreme Durability:
     reviewCount: 23,
     images: [
       "/images/products/tp-full-protection-mats.jpg",
-      "/images/products/floor-mats-5d-studio.jpg"
+      "/images/products/floor-mats-5d-real.jpg"
     ],
     features: [
       "Heavy-duty thermoplastic elastomer (TPE) injection molded",
@@ -1693,7 +1693,7 @@ Highlights:
     inStock: true,
     rating: 0,
     reviewCount: 0,
-    images: ["/images/poshish/ai_pp-plain-beige-sedan.jpg", "/images/poshish/ai_pp-plain-beige-alto.jpg", "/images/poshish/ai_stitching-closeup-detail.jpg"],
+    images: ["/images/poshish/real-pp-plain-beige-sedan.jpg", "/images/poshish/real-pp-plain-beige-alto.jpg", "/images/poshish/real-stitching-closeup.jpg"],
     features: ["Custom-fitted to your exact car", "Smooth plain leatherite", "5-year warranty", "Complete set including headrests"],
     specifications: { "Material": "Premium PU Leatherite", "Pattern": "Plain smooth panels", "Warranty": "5 years on stitching & fitting", "Alto/Hatchback": "Rs 9,000", "Sedan": "Rs 10,000", "Fitting": "Walk-in or delivery" },
     vehicleCompatibility: { universal: true, note: "Custom-made for any car model" },
@@ -1728,7 +1728,7 @@ Highlights:
     inStock: true,
     rating: 0,
     reviewCount: 0,
-    images: ["/images/poshish/ai_corolla-tan-diamond.jpg", "/images/poshish/ai_pp-plain-beige-sedan.jpg", "/images/poshish/ai_stitching-closeup-detail.jpg"],
+    images: ["/images/poshish/real-corolla-tan-diamond.jpg", "/images/poshish/real-pp-plain-beige-sedan.jpg", "/images/poshish/real-stitching-closeup.jpg"],
     features: ["9-panel design with contrast piping", "Two-tone color combos", "5-year warranty", "Custom-fitted original fitting"],
     specifications: { "Material": "Premium PU Leatherite", "Pattern": "9-panel with piping", "Warranty": "5 years on stitching & fitting", "Alto/Hatchback": "Rs 10,500", "Sedan": "Rs 14,500", "Fitting": "Walk-in or delivery" },
     vehicleCompatibility: { universal: true, note: "Custom-made for any car model" },
@@ -1764,7 +1764,7 @@ Highlights:
     inStock: true,
     rating: 0,
     reviewCount: 0,
-    images: ["/images/poshish/ai_st8-red-black-swift.jpg", "/images/poshish/ai_civic-red-black-vsitch.jpg", "/images/poshish/ai_stitching-closeup-detail.jpg"],
+    images: ["/images/poshish/real-st8-red-black-swift.jpg", "/images/poshish/real-civic-red-black.jpg", "/images/poshish/real-stitching-closeup.jpg"],
     features: ["Diamond quilted 8-panel design", "Sporty two-tone colors", "5-year warranty", "Custom-fitted original fitting"],
     specifications: { "Material": "Premium PU Leatherite", "Pattern": "Diamond stitch, 8 panels", "Warranty": "5 years on stitching & fitting", "Alto/Hatchback": "Rs 13,000", "Sedan": "Rs 18,500", "Fitting": "Walk-in or delivery" },
     vehicleCompatibility: { universal: true, note: "Custom-made for any car model" },
@@ -1800,7 +1800,7 @@ Highlights:
     inStock: true,
     rating: 0,
     reviewCount: 0,
-    images: ["/images/poshish/ai_st27-black-diamond-full.jpg", "/images/poshish/ai_corolla-tan-diamond.jpg", "/images/poshish/ai_stitching-closeup-detail.jpg"],
+    images: ["/images/poshish/real-st27-black-diamond.jpg", "/images/poshish/real-corolla-tan-diamond.jpg", "/images/poshish/real-stitching-closeup.jpg"],
     features: ["Full 27-panel diamond stitch", "Every surface covered", "5-year warranty", "Most popular premium tier"],
     specifications: { "Material": "Premium PU Leatherite", "Pattern": "Diamond stitch, 27 panels", "Warranty": "5 years on stitching & fitting", "Alto/Hatchback": "Rs 14,500", "Sedan": "Rs 21,500", "Fitting": "Walk-in or delivery" },
     vehicleCompatibility: { universal: true, note: "Custom-made for any car model" },
@@ -1836,7 +1836,7 @@ Highlights:
     inStock: true,
     rating: 0,
     reviewCount: 0,
-    images: ["/images/poshish/ai_ns3-nappa-cream-rear.jpg", "/images/poshish/ai_yaris-white-black-rear.jpg", "/images/poshish/ai_stitching-closeup-detail.jpg"],
+    images: ["/images/poshish/real-ns3-cream-rear.jpg", "/images/poshish/ai_yaris-white-black-rear.jpg", "/images/poshish/real-stitching-closeup.jpg"],
     features: ["Nappa-style leather", "Curved flowing panel design", "5-year warranty", "Flagship premium tier"],
     specifications: { "Material": "Nappa-style Premium Leather", "Pattern": "Curved 3-panel flowing design", "Warranty": "5 years on stitching & fitting", "Alto/Hatchback": "Rs 16,500", "Sedan": "Rs 25,000", "Fitting": "Walk-in or delivery" },
     vehicleCompatibility: { universal: true, note: "Custom-made for any car model" },
