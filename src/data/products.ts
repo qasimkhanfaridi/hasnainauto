@@ -852,37 +852,6 @@ Key Features & Specifications:
     warranty: "1-Year Replacement Warranty",
   },
   {
-    id: "lenso-led-headlight-bulbs",
-    productNumber: 21,
-    name: "LENSO LED Headlight Bulbs (3000W Performance)",
-    slug: "lenso-led-headlight-bulbs",
-    shortDescription: "LENSO performance-upgrade LED headlight bulbs.",
-    description: `Performance-Grade Road Illumination! Intense 6000K–6500K White Beam, Red Anodized Turbo Cooling & External CANBUS Driver.
-
-Transform your night driving experience with the LENSO 3000W Performance Upgrades LED Headlight Kit. Engineered for drivers seeking high-output visibility and modern styling, these bulbs feature precision-aligned high-intensity LED chips that project a wide, razor-sharp pure white beam across dark highways and city roads. Built with a striking red-anodized finned aluminum heatsink, a silent high-speed cooling fan, and an external control driver, this performance upgrade delivers consistent brightness without overheating or flickering.
-
-Key Features & Specifications:
-- 3000W Performance-Grade Output: High-intensity automotive LED chips produce a dense, far-reaching 6000K–6500K crystal-white beam with zero dark spots.
-- Red-Anodized Aluminum Heatsink & Turbo Fan: Heavy-duty finned aluminum body with a red metallic finish rapidly dissipates heat to protect the LED chips and extend bulb lifespan.
-- External Intelligent Control Driver: Dedicated inline driver box stabilizes voltage fluctuations, prevents flickering, and ensures error-free operation on modern vehicles.
-- Focused Beam Pattern: Replicates halogen filament geometry to maximize down-road visibility while minimizing glare for oncoming drivers.
-- True Plug-and-Play Installation: Direct OEM socket fitment allows quick, hassle-free installation in minutes with zero wire cutting or modifications.`,
-    category: "led-lights",
-    subcategory: "Headlight LEDs",
-    basePrice: 13500,
-    price: 13500,
-    inStock: true,
-    brand: "LENSO",
-    rating: 0,
-    reviewCount: 0,
-    images: ["/images/products/lenso-led-headlight-bulbs-1.jpg", "/images/products/lenso-led-headlight-bulbs-2.jpg", "/images/products/lenso-led-headlight-bulbs-3.jpg", "/images/products/lenso-led-headlight-bulbs-4.jpg"],
-    features: ["Performance upgrades line", "Fan-cooled", "External drivers"],
-    specifications: {"Socket": "H4", "Brand": "LENSO"},
-    vehicleCompatibility: { universal: true },
-    relatedSlugs: [],
-    warranty: "1-Year Replacement Warranty",
-  },
-  {
     id: "sh-pro-two-colour-led-headlight",
     productNumber: 22,
     name: "SH Pro Two-Colour LED Headlight",
@@ -1917,7 +1886,6 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
     "rego-4-copper-h4-golden-box",
     "copper-led-headlights-h4-wooden-box",
     "led-headlight-auto-intelligent-system-v150",
-    "lenso-led-headlight-bulbs",
     "rego-racing-copper-led-headlights-6500k",
     "mother-6-copper-led-headlights",
     "b-pro-8-copper-led-headlights",
@@ -1931,7 +1899,6 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
     "rego-4-copper-h4-golden-box",
     "copper-led-headlights-h4-wooden-box",
     "led-headlight-auto-intelligent-system-v150",
-    "lenso-led-headlight-bulbs",
     "rego-racing-copper-led-headlights-6500k",
     "mother-6-copper-led-headlights",
     "b-pro-8-copper-led-headlights",
