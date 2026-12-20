@@ -338,6 +338,10 @@ export const VehicleSocketFinderHero: React.FC = () => {
               Search
               <Search className="ns-i" aria-hidden="true" />
             </button>
+            <button className="ns-btn ns-btn--chrome ns-finder__clear" type="button" onClick={handleClear} disabled={!hasSelection}>
+              <RotateCcw className="ns-i" aria-hidden="true" />
+              Clear
+            </button>
           </form>
 
           <div className="ns-sockets">
