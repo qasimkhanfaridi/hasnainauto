@@ -16,7 +16,7 @@ import { ProductQuickViewModal } from "./ProductQuickViewModal";
  */
 const BEST_SELLER_SLUGS: readonly string[] = [
   "y6-h4-mini-projector-lens",
-  "lenso-led-headlight-bulbs",
+  "rego-racing-h4-led-headlights",
   "sh-pro-two-colour-led-headlight",
   "led-headlight-auto-intelligent-system-v150",
   "premium-auto-led-interior-light-kit",

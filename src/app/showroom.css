@@ -1561,3 +1561,16 @@ html.ns-lock-all body{overflow:hidden}
 .ns-finder__clear:active:not(:disabled){transform:scale(.97)}
 .ns-finder__clear:disabled{opacity:.45}
 @media (max-width:767px){.ns-finder__clear{min-height:48px;width:100%}}
+
+
+/* All boxes/cards transitions sweep (2026-12-21, sumair) */
+.ns-pcard,.ns-tile,.ns-card,.ns-well,.ns-deal,.ns-info,.ns-brands,.ns-finder__panel,.ns-socket,.ns-chip,.ns-tag{transition:transform .45s ease,box-shadow .45s ease,border-color .45s ease}
+.ns-pcard:hover,.ns-tile:hover,.ns-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px -18px rgba(225,6,0,.35);border-color:rgba(225,6,0,.45)}
+.ns-pcard:active,.ns-tile:active,.ns-card:active{transform:scale(.985)}
+.ns-pcard img,.ns-tile img{transition:transform .6s ease,filter .6s ease}
+.ns-pcard:hover img,.ns-tile:hover img{transform:scale(1.06);filter:brightness(1.06)}
+.ns-socket:hover,.ns-chip:hover{transform:translateY(-2px);border-color:rgba(225,6,0,.6)}
+.ns-btn{transition:transform .35s ease,box-shadow .35s ease,filter .35s ease}
+.ns-btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.ns-btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.ns-pcard,.ns-tile,.ns-card,.ns-well,.ns-deal,.ns-info,.ns-brands,.ns-finder__panel,.ns-socket,.ns-chip,.ns-tag,.ns-btn{transition:none}}
