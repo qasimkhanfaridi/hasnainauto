@@ -1574,3 +1574,16 @@ html.ns-lock-all body{overflow:hidden}
 .ns-btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
 .ns-btn:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){.ns-pcard,.ns-tile,.ns-card,.ns-well,.ns-deal,.ns-info,.ns-brands,.ns-finder__panel,.ns-socket,.ns-chip,.ns-tag,.ns-btn{transition:none}}
+
+
+/* Quick View smart carousel slider (2026-12-22, sumair) */
+.ns-qv__main .ns-gal__nav{opacity:1;pointer-events:auto;transition:opacity .25s ease,transform .25s ease,box-shadow .25s ease,background .25s ease}
+.ns-qv__main .ns-gal__nav:hover{transform:scale(1.08);box-shadow:0 12px 30px rgba(225,6,0,.35)}
+.ns-qv__main .ns-gal__nav:active{transform:scale(.95)}
+@media (min-width:1024px){
+ .ns-qv__main .ns-gal__nav{opacity:0;pointer-events:none;transform:translateY(4px)}
+ .ns-qv__main:hover .ns-gal__nav,.ns-qv__main:focus-within .ns-gal__nav{opacity:1;pointer-events:auto;transform:none}
+}
+.ns-qv__main img{animation:nsQvSlide .45s ease}
+@keyframes nsQvSlide{from{opacity:.35;transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.ns-qv__main img{animation:none}.ns-qv__main .ns-gal__nav{transition:none}}
