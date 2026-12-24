@@ -34,6 +34,9 @@ const nextConfig = {
           return [
             { source: '/products', destination: '/shop/', permanent: true },
             { source: '/products/:path*', destination: '/shop/', permanent: true },
+            // LENSO was taken off sale (owner, 25 Dec 2026). Its page still got visits from Google,
+            // so the old address leads to the LED headlights page instead of "not found".
+            { source: '/product/lenso-led-headlight-bulbs', destination: '/collections/led-headlights/', permanent: true },
           ];
         },
       }),

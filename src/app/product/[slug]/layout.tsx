@@ -101,10 +101,6 @@ const SEO_COPY: Record<string, { name: string; lead: string }> = {
     name: "V-150 LED Headlights",
     lead: "V-150 LED headlight kit, H4 / H11 / 9005 / 9006, external drivers.",
   },
-  "lenso-led-headlight-bulbs": {
-    name: "LENSO LED Headlights",
-    lead: "LENSO performance LED headlight bulbs, H4, fan-cooled.",
-  },
   "sh-pro-two-colour-led-headlight": {
     name: "SH Pro Two-Colour LED",
     lead: "SH Pro two-colour LED headlight, white + warm yellow, 600W.",

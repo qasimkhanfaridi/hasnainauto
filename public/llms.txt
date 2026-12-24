@@ -41,7 +41,7 @@
 ## Major Product Categories & Specifications
 
 ### 1. High-Power LED Headlights & Projector Lenses
-- **Brands:** REGO Racing, MOTHER, KTM Ai, B-Pro 8-Copper, Lenso, Y6 Mini Projectors.
+- **Brands:** REGO Racing, MOTHER, KTM Ai, B-Pro 8-Copper, Y6 Mini Projectors.
 - **Cooling Tech:** Aviation aluminum finned heatsinks with internal copper heat pipes and silent turbo fans.
 - **Sockets:** H4 (dual beam High/Low), H11 (fog and low beam), 9005/HB3, 9006/HB4, H7, T10 pilot bulbs, Festoon cabin LEDs.
 - **Smart Features:** App-controlled dual-color temperature dimming (6000K pure white to 3000K warm yellow for fog/rain).
@@ -92,7 +92,6 @@
 - [#18 Premium T10 LED Bulbs (Ultra Bright, Ceramic)](https://hasnainauto.com/product/premium-t10-led-bulbs-ultra-bright-ceramic/): Rs. 650
 - [#19 T10 LED Bulbs (Super Bright)](https://hasnainauto.com/product/t10-led-bulbs-super-bright/): Rs. 1,250
 - [#20 LED Headlight Auto Intelligent System (V-150)](https://hasnainauto.com/product/led-headlight-auto-intelligent-system-v150/): Rs. 9,500
-- [#21 LENSO LED Headlight Bulbs (3000W Performance)](https://hasnainauto.com/product/lenso-led-headlight-bulbs/): Rs. 13,500
 - [#22 SH Pro Two-Colour LED Headlight](https://hasnainauto.com/product/sh-pro-two-colour-led-headlight/): Rs. 7,500
 - [#23 REGO Racing LED Headlights (Copper, 6500K)](https://hasnainauto.com/product/rego-racing-copper-led-headlights-6500k/): Rs. 14,500
 - [#24 Mother 6 Copper LED Headlights (Professional)](https://hasnainauto.com/product/mother-6-copper-led-headlights/): Rs. 15,500

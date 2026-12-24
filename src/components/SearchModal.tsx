@@ -150,7 +150,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
     "Y6 H4 Mini Projector",
     "Mother 6 Copper LED",
     "KTM Ai LED Headlight",
-    "LENSO LED Headlight",
     "SH Pro LED Headlight",
     "T10 LED Bulbs",
     "LED Off-Road Light Bar",

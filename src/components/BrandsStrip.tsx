@@ -7,7 +7,7 @@ import { ACTIVE_PRODUCTS_DATA } from "@/data/products";
  * mockup's order. Our own label ("Hasnain Auto") is left out, and "REGO" is
  * the same maker as "REGO Racing". Static and wrapped under reduced motion.
  */
-const ORDER = ["REGO Racing", "MOTHER", "LENSO", "KTM", "B PRO", "SH Pro", "Y6", "TXR", "Aura"];
+const ORDER = ["REGO Racing", "MOTHER", "KTM", "B PRO", "SH Pro", "Y6", "TXR", "Aura"];
 const SKIP = new Set(["Hasnain Auto", "REGO"]);
 
 const live = ACTIVE_PRODUCTS_DATA.map((p) => p.brand)
