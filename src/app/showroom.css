@@ -1587,3 +1587,24 @@ html.ns-lock-all body{overflow:hidden}
 .ns-qv__main img{animation:nsQvSlide .45s ease}
 @keyframes nsQvSlide{from{opacity:.35;transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.ns-qv__main img{animation:none}.ns-qv__main .ns-gal__nav{transition:none}}
+
+/* ---- product card: one button, two label lengths (22 Dec 2026) ----
+   "Choose socket" does not fit the narrow two-per-row phone card, so that card shows
+   the short label. The link's aria-label carries the full wording either way. */
+.ns-pcard__lbl--short{display:none}
+@media (max-width:767.98px){
+  .ns-pcard--compact .ns-pcard__lbl{display:none}
+  .ns-pcard--compact .ns-pcard__lbl.ns-pcard__lbl--short{display:inline}
+}
+
+/* ---- delivery charge rows (22 Dec 2026): checkout summary and Cash on Delivery box ---- */
+.ns-co__totals dt small,.ns-mini__sum dt small{display:block;margin-top:2px;font:500 12px/1.3 var(--ns-fb);opacity:.75}
+.ns-mini__sum{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--ns-line)}
+.ns-mini__sum>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:3px 0;font:500 13px/1.3 var(--ns-fb);color:var(--ns-ink2)}
+.ns-mini__sum dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ns-ink)}
+.ns-mini__sum>.ns-mini__pay{padding-top:6px;font-weight:700;color:var(--ns-ink)}
+.ns-mini__sum>.ns-mini__pay dd{font:700 20px/1 var(--ns-fd)}
+/* Smallest phones (320px): "COD · Delivery Rs 250" is 7px too wide for the two-per-row card at 12px. */
+@media (max-width:349.98px){
+  .ns-pcard--compact .ns-cod{font-size:11px;gap:5px}
+}

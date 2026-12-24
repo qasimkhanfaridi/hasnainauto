@@ -10,6 +10,8 @@ import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { inertOutside, lockScroll, trapTab } from "@/utils/dialog";
+import { needsSocketChoice } from "@/utils/productSpecs";
+import { codLine } from "@/utils/delivery";
 
 interface ProductQuickViewModalProps {
   product: Product | null;
@@ -191,7 +193,7 @@ const QuickView: React.FC<{ product: Product; onClose: () => void }> = ({ produc
                     {oldPrice > 0 && <s className="ns-price__was">Rs {fmt(oldPrice)}</s>}
                   </p>
                 )}
-                <p className="ns-cod">COD Free Delivery</p>
+                <p className="ns-cod">{codLine(poshish ? Math.min(poshish.hatchbackPrice, poshish.sedanPrice) : currentPrice)}</p>
               </div>
 
               {product.variants && product.variants.length > 0 && (
@@ -220,6 +222,11 @@ const QuickView: React.FC<{ product: Product; onClose: () => void }> = ({ produc
                 {poshish ? (
                   <Link className="ns-btn ns-btn--primary" href={`/product/${product.slug}`} onClick={onClose}>
                     Choose car size
+                  </Link>
+                ) : needsSocketChoice(product) ? (
+                  // Several sockets: chosen on the product page, so the order carries one.
+                  <Link className="ns-btn ns-btn--primary" href={`/product/${product.slug}`} onClick={onClose}>
+                    Choose socket
                   </Link>
                 ) : (
                   <button type="button" className="ns-btn ns-btn--primary" onClick={handleAddToCart}>

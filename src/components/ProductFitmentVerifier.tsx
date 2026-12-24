@@ -10,7 +10,8 @@ import { findFitment, type VehicleSpec } from "@/components/VehicleSocketFinderH
 import { BeamIcon, WhatsAppIcon } from "@/components/ui/icons";
 
 const HEADLIGHT_SOCKETS = ["H4", "H11", "9005", "9006", "H7"];
-const ALL_SOCKETS = ["9005", "9006", "H11", "H4", "H7", "T10"];
+// Order = display order of "Product socket" (same as the socket choices on the page).
+const ALL_SOCKETS = ["H4", "H11", "9005", "9006", "H7", "T10"];
 
 /** Extract standard socket tokens (H4, H11, 9005...) from a spec string. */
 function socketsOf(text?: string): string[] {

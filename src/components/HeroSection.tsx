@@ -8,6 +8,8 @@ import { PRODUCTS_DATA, HOT_DEAL_SLUGS, Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createConsultationWhatsAppUrl, createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
+import { needsSocketChoice } from "@/utils/productSpecs";
+import { codLine } from "@/utils/delivery";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { categoryHref } from "@/config/navigation";
 
@@ -70,11 +72,10 @@ const HOT_DEALS: Product[] = HOT_DEAL_SLUGS.map((slug) => PRODUCTS_DATA.find((p)
 
 const formatNumber = (value: number) => value.toLocaleString("en-PK");
 
-/* A deal whose Socket spec lists more than one socket (KTM Ai: "H4 / H11 / 9005 / 9006")
-   must not be ordered from here: the cart and the COD order would carry no socket. Its
-   button opens the product page, where the customer picks one. */
-const needsSocketChoice = (deal: Product) =>
-  (deal.specifications?.Socket || "").split("/").filter((s) => s.trim()).length > 1;
+/* A deal whose kit comes in more than one socket (KTM Ai: "H4 / H11 / 9005 / 9006") must
+   not be ordered from here: the cart and the COD order would carry no socket. Its button
+   opens the product page, where the customer picks one. The rule itself (needsSocketChoice)
+   is shared with the product card and the quick view: src/utils/productSpecs.ts. */
 
 /** true when the visitor asked for reduced motion (carousels then never auto-advance). */
 function useReducedMotion(): boolean {
@@ -201,7 +202,7 @@ function HotDeals() {
                   <span className="ns-price__now">{formatNumber(now)}</span>
                   {was > 0 && <s className="ns-price__was">Rs {formatNumber(was)}</s>}
                 </p>
-                <p className="ns-cod">COD Free Delivery</p>
+                <p className="ns-cod">{codLine(now)}</p>
                 <div className="ns-actions">
                   {needsSocketChoice(deal) ? (
                     <Link

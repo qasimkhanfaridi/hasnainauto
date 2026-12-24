@@ -24,8 +24,14 @@ export interface BusinessConfig {
   googleMapsUrl: string;
   googleMapsEmbed: string;
   openingHours: {
-    weekdays: string;
-    sunday: string;
+    /** The days the hours apply to, as shown to visitors. */
+    days: string;
+    /** The hours as shown to visitors. */
+    hours: string;
+    /** The same days and hours for the structured data Google reads (layout.tsx). 24-hour times. */
+    daysOfWeek: string[];
+    opens: string;
+    closes: string;
   };
   currency: {
     symbol: string;
@@ -101,9 +107,16 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   },
   googleMapsUrl: "https://maps.google.com/?q=Azhar+Shaheed+Auto+Market+Kashmir+Road+Saddar+Rawalpindi",
   googleMapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.518607148123!2d73.0514102!3d33.5920197!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38df937b2ec1e737%3A0x6b8bc6ff64149955!2sKashmir%20Rd%2C%20Saddar%2C%20Rawalpindi!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s",
+  // Owner, 22 Dec 2026: open every day, 10 AM to 8 PM (the site said Mon–Sat 10:30 AM–10 PM
+  // and Sun 1–8 PM before). Change all five lines together: days/hours are what visitors
+  // read, daysOfWeek/opens/closes are what Google reads. public/llms.txt repeats the hours
+  // by hand: change it too. Keep the Google Business Profile on the same hours.
   openingHours: {
-    weekdays: "Monday – Saturday: 10:30 AM – 10:00 PM",
-    sunday: "Sunday: 1:00 PM – 8:00 PM",
+    days: "Every day",
+    hours: "10:00 AM – 8:00 PM",
+    daysOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "10:00",
+    closes: "20:00",
   },
   currency: {
     symbol: "Rs.",
@@ -137,8 +150,11 @@ export const BUSINESS_CONFIG: BusinessConfig = {
     },
   },
   delivery: {
+    // Owner, 22 Dec 2026: delivery is free from Rs 3,000, otherwise Rs 250. The site reads
+    // both numbers through src/utils/delivery.ts. Two files repeat them by hand: change
+    // public/llms.txt and docs/design-system.md too.
     standardFee: 250,
-    freeDeliveryThreshold: 5000,
+    freeDeliveryThreshold: 3000,
     storePickupAddress: "1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi",
   },
   meta: {

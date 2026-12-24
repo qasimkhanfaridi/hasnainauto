@@ -73,7 +73,7 @@ CSS variables on `:root`, overridden on `html.dark` (the mockup uses `html[data-
 | `--ink3` | `#5F6773` | `#8A93A1` | labels, counts, old price |
 | `--line` | `#DDE1E7` | `#2A303B` | 1px borders in wells |
 | `--price` | `#C80500` | `#FF4A3D` | "Rs", red heading word, red links in wells |
-| `--cod` | `#0B7A3A` | `#4ADE80` | "COD Free Delivery" |
+| `--cod` | `#0B7A3A` | `#4ADE80` | the COD line ("COD · Free Delivery" / "COD · Delivery Rs 250") |
 | `--spot` | `rgba(255,255,255,.95)` | `rgba(156,203,255,.10)` | spotlight gradient at the top of a well |
 
 ### 1.3 Theme strategy
@@ -276,7 +276,7 @@ Every photo fills the same 4:3 plate edge to edge (studio shots, table shots and
 .pcard__name{font:600 15px/1.27 Barlow;color:var(--ink);min-height:2.54em;-webkit-line-clamp:2}
 .actions{display:flex;gap:8px;margin-top:auto;padding-top:5px}             /* Order = .btn--primary.btn--sm flex:1, WhatsApp = .btn--wa.btn--sm.btn--sq */
 ```
-Order of content: plate, category label, name (2 lines reserved), price block, "COD Free Delivery", actions. Hover (pointer devices only): card `translateY(-4px)`, photo `scale(1.045)`. Width: 232-264px in rails; fluid in grids. Homepage rail: `min(62vw,250px)` cards on phones; from 1024px exactly 4 whole cards per view, from 1280px exactly 5, with prev/next buttons in the section header.
+Order of content: plate, category label, name (2 lines reserved), price block, the COD line (`codLine(price)` from `src/utils/delivery.ts`: "COD · Free Delivery" from Rs 3,000, otherwise "COD · Delivery Rs 250"), actions. Hover (pointer devices only): card `translateY(-4px)`, photo `scale(1.045)`. Width: 232-264px in rails; fluid in grids. Homepage rail: `min(62vw,250px)` cards on phones; from 1024px exactly 4 whole cards per view, from 1280px exactly 5, with prev/next buttons in the section header.
 
 ### 4.8 Compact product card (two per row on phones, shop grid)
 Same card with: `border-radius:12px`; plate margin 4px, radius 8px; body padding 10px, gap 6px; name 14px / 1.25; price now 24px; "Rs" 13px; old price on its own line; the eye button stays (44px tap, 30px circle); spec/socket chips hidden; actions row: Order (`min-height:44px;font-size:15px;padding:0 8px`, cart icon hidden when the card is narrower than 165px) + 44px WhatsApp square. Number plate and discount badges 22px tall. Narrowest card: 157px on a 360px screen (6px well margin, 12px well padding, 10px gap).
@@ -293,7 +293,7 @@ Phone: 2 columns. 768-1099: 4 columns. From 1100: the two groups sit side by sid
 ### 4.10 Price block
 ```html
 <p class="price"><span class="price__rs">Rs</span><span class="price__now">3,850</span><s class="price__was">Rs 4,800</s></p>
-<p class="cod">COD Free Delivery</p>
+<p class="cod">COD · Free Delivery</p>
 ```
 `.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;color:var(--ink)}` · "Rs" in `var(--price)` · number in ink · old price struck through in `var(--ink3)` and present only when the product has one · `.cod` is Barlow 600 12px in `var(--cod)` with a 6px dot. Always format with thousands separators. Use `font-variant-numeric:tabular-nums` in cart and checkout totals.
 

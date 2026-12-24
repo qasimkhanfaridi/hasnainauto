@@ -1,6 +1,7 @@
 import { BUSINESS_CONFIG } from "@/config/business";
 import { Product, SEAT_COVER_QUALITIES } from "@/data/products";
 import { SelectedVehicle } from "@/data/vehicles";
+import { deliveryFeeFor } from "@/utils/delivery";
 
 export interface CustomBreakdown {
   quality?: string;
@@ -130,6 +131,16 @@ export function createCartWhatsAppUrl(details: CartOrderDetails): string {
     ? "🏬 Store Pickup (Saddar, Rawalpindi)"
     : city ? `🚚 Courier Delivery to ${city}` : "🚚 Cash on Delivery (COD)";
 
+  // Delivery charge (free from Rs 3,000, otherwise Rs 250), stated only for a delivered order.
+  const deliveryFee = deliveryFeeFor(grandTotal, deliveryMethod === "pickup" ? "pickup" : "delivery");
+  const sym = BUSINESS_CONFIG.currency.symbol;
+  const deliveryLines =
+    deliveryMethod === "pickup"
+      ? ""
+      : deliveryFee > 0
+        ? `\n*Delivery Charge:* ${sym} ${deliveryFee.toLocaleString()}\n*Total Payable:* ${sym} ${(grandTotal + deliveryFee).toLocaleString()}`
+        : "\n*Delivery Charge:* FREE";
+
   const text = `Assalam-o-Alaikum ${BUSINESS_CONFIG.name},
 
 I want to place an order for the following items:
@@ -137,7 +148,7 @@ I want to place an order for the following items:
 ------------------------------------
 ${itemsList}
 ------------------------------------
-*Total Calculated Price:* ${BUSINESS_CONFIG.currency.symbol} ${grandTotal.toLocaleString()}
+*Total Calculated Price:* ${BUSINESS_CONFIG.currency.symbol} ${grandTotal.toLocaleString()}${deliveryLines}
 *Delivery Preference:* ${deliveryStr}
 ${vehicleStr ? `*My Car:* ${vehicleStr}\n` : ""}${notes ? `*Notes:* ${notes}\n` : ""}
 Please confirm availability and dispatch details.

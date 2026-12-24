@@ -99,9 +99,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Clock className="ns-i" aria-hidden="true" />
                 <span>
-                  {openingHours.weekdays}
-                  <br />
-                  {openingHours.sunday}
+                  {`${openingHours.days}: ${openingHours.hours}`}
                 </span>
               </li>
               <li>

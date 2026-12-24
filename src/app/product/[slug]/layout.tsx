@@ -99,7 +99,7 @@ const SEO_COPY: Record<string, { name: string; lead: string }> = {
   },
   "led-headlight-auto-intelligent-system-v150": {
     name: "V-150 LED Headlights",
-    lead: "V-150 high-power H4 LED headlight kit, external drivers, fan-cooled.",
+    lead: "V-150 LED headlight kit, H4 / H11 / 9005 / 9006, external drivers.",
   },
   "lenso-led-headlight-bulbs": {
     name: "LENSO LED Headlights",
@@ -115,15 +115,15 @@ const SEO_COPY: Record<string, { name: string; lead: string }> = {
   },
   "mother-6-copper-led-headlights": {
     name: "Mother 6 Copper LED Lights",
-    lead: "Mother 6-copper LED headlights, professional edition, 6500K, H4.",
+    lead: "Mother 6-copper LED headlights, 6000K, H4 / H11 / 9005 / 9006.",
   },
   "b-pro-8-copper-led-headlights": {
     name: "B PRO 8 Copper LED",
-    lead: "B PRO 8-copper LED headlights, super focusing beam, H4.",
+    lead: "B PRO 8-copper LED headlights, H4 / H11 / 9005 / 9006.",
   },
   "mother-led-headlights-green": {
     name: "Mother LED Lights (Green)",
-    lead: "Mother green-edition LED headlights, 7500W drivers, H4.",
+    lead: "Mother green-edition LED headlights, H4 / H11 / 9005 / 9006.",
   },
   "volcano-lava-car-aroma-diffuser": {
     name: "Volcano Car Diffuser",

@@ -178,18 +178,13 @@ export default function RootLayout({
           "longitude": 73.0514102,
         },
         "hasMap": "https://maps.google.com/?q=Azhar+Shaheed+Auto+Market+Kashmir+Road+Saddar+Rawalpindi",
+        // Read from business.ts, like the hours printed on the page, so the two cannot drift apart.
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-            "opens": "10:30",
-            "closes": "22:00",
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Sunday",
-            "opens": "13:00",
-            "closes": "20:00",
+            "dayOfWeek": BUSINESS_CONFIG.openingHours.daysOfWeek,
+            "opens": BUSINESS_CONFIG.openingHours.opens,
+            "closes": BUSINESS_CONFIG.openingHours.closes,
           },
         ],
         "sameAs": [

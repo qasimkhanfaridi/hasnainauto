@@ -19,6 +19,7 @@ import { useVehicle } from "@/context/VehicleContext";
 import { createCartWhatsAppUrl } from "@/utils/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { formatRs } from "@/utils/dialog";
+import { deliveryFeeFor, deliveryFeeLabel, FREE_DELIVERY_NOTE } from "@/utils/delivery";
 
 const CITIES: { value: string; label: string }[] = [
   { value: "Rawalpindi", label: "Rawalpindi" },
@@ -142,6 +143,9 @@ export default function CheckoutPage() {
           beam: it.beam,
           socket: it.socket,
         })),
+        // The items total, as before: the delivery charge is NOT added here, so the order the
+        // shop receives is unchanged and the charge cannot be counted twice. The customer sees
+        // the charge and the total payable in the order summary on this page.
         totalPrice: cartSubtotal,
       };
 
@@ -169,7 +173,12 @@ export default function CheckoutPage() {
   const whatsappUrl = createCartWhatsAppUrl({
     items,
     selectedVehicle,
+    deliveryMethod,
   });
+
+  // Delivery charge (free from Rs 3,000, otherwise Rs 250; pickup is free) and what the customer pays.
+  const deliveryFee = deliveryFeeFor(cartSubtotal, deliveryMethod);
+  const totalPayable = cartSubtotal + deliveryFee;
 
   // Display only: which field the current message belongs to.
   const phoneError = errorMsg === PHONE_ERROR;
@@ -221,7 +230,7 @@ export default function CheckoutPage() {
               onClick={() => setSummaryOpen((o) => !o)}
             >
               <span className="ns-co__sumlabel">Order summary ({lineCount})</span>
-              <span className="ns-co__sumtotal">Rs {formatRs(cartSubtotal)}</span>
+              <span className="ns-co__sumtotal">Rs {formatRs(totalPayable)}</span>
               <ChevronDown className="ns-i" aria-hidden="true" />
             </button>
 
@@ -250,7 +259,7 @@ export default function CheckoutPage() {
                       <span className="ns-co__lname">
                         {item.product.name}
                         <small>
-                          {item.selectedVariant || "Standard"} · Qty {item.quantity}
+                          {[item.selectedVariant || "Standard", item.beam, item.socket].filter(Boolean).join(" · ")} · Qty {item.quantity}
                         </small>
                       </span>
                       <span className="ns-co__lprice">Rs {formatRs(totalPrice)}</span>
@@ -271,9 +280,18 @@ export default function CheckoutPage() {
                     <dd>Free</dd>
                   </div>
                 )}
+                {deliveryMethod === "delivery" && (
+                  <div>
+                    <dt>
+                      Delivery
+                      {deliveryFee > 0 && <small>{FREE_DELIVERY_NOTE}</small>}
+                    </dt>
+                    <dd>{deliveryFeeLabel(deliveryFee)}</dd>
+                  </div>
+                )}
                 <div className="ns-co__grand">
                   <dt>Total payable</dt>
-                  <dd>Rs {formatRs(cartSubtotal)}</dd>
+                  <dd>Rs {formatRs(totalPayable)}</dd>
                 </div>
               </dl>
 

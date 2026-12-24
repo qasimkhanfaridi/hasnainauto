@@ -9,13 +9,14 @@ import { BrandsStrip } from "@/components/BrandsStrip";
 import { ContactSection } from "@/components/ContactSection";
 import { pageMeta } from "@/config/seo";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { DELIVERY_RULE } from "@/utils/delivery";
 import { ACTIVE_PRODUCTS_DATA, SEAT_COVER_QUALITIES } from "@/data/products";
 
 /*
  * Homepage copy (SEO audit 8 Dec 2026, HA-02 / HA-06 / HA-10). Every fact below is read
  * from src/config/business.ts and src/data/products.ts (address, hours, poshish grades and
- * prices, warranties), so nothing here is typed twice. No delivery-fee wording on purpose:
- * the delivery rule is an open owner question.
+ * prices, warranties), so nothing here is typed twice. The delivery charge comes from
+ * src/utils/delivery.ts (owner's rule, 22 Dec 2026: free from Rs 3,000, otherwise Rs 250).
  */
 const { address, openingHours } = BUSINESS_CONFIG;
 /** "+923125127096" -> "0312-5127096" (same format as the footer). */
@@ -58,7 +59,7 @@ const WEBSITE_SITE_NAME_JSONLD = {
 const HOME_FAQ: { q: string; a: string }[] = [
   {
     q: "Where is Hasnain Auto Decoration in Rawalpindi?",
-    a: `${BUSINESS_CONFIG.name} is at ${SHOP_ADDRESS}. Opening hours: ${openingHours.weekdays}; ${openingHours.sunday}. Call or WhatsApp ${PHONE_LOCAL}.`,
+    a: `${BUSINESS_CONFIG.name} is at ${SHOP_ADDRESS}. Opening hours: ${openingHours.days.toLowerCase()}, ${openingHours.hours}. Call or WhatsApp ${PHONE_LOCAL}.`,
   },
   {
     q: "How much does car poshish cost?",
@@ -74,7 +75,7 @@ const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Do you deliver across Pakistan?",
-    a: `Yes. Order on this site or on WhatsApp and pay Cash on Delivery anywhere in ${address.country}. Our dispatch team calls your number to verify the order before dispatch.`,
+    a: `Yes. Order on this site or on WhatsApp and pay Cash on Delivery anywhere in ${address.country}. Our dispatch team calls your number to verify the order before dispatch. ${DELIVERY_RULE}`,
   },
   ...(LED_WARRANTY
     ? [

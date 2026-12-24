@@ -18,6 +18,33 @@ export function getProductSpecChips(product: Product, max = 3): string[] {
   return chips.slice(0, max);
 }
 
+/** The headlight sockets the shop sells kits in, in the order they are offered. */
+export const HEADLIGHT_SOCKETS = ["H4", "H11", "9005", "9006", "H7"] as const;
+
+/**
+ * The headlight sockets ONE kit is sold in, read from its "Socket" specification
+ * ("H4 / H11 / 9005 / 9006" gives four; "H4" gives one). Bulbs with no headlight
+ * socket (T10, festoon, light bars) give an empty list.
+ *
+ * One reading for the product page's socket choices, the product card, the quick
+ * view and the hot deals. Until 22 Dec 2026 the product page offered all five
+ * sockets on every kit, so an H4-only kit could be ordered in 9005; the owner's
+ * rule is that a kit is offered only in the sockets it really comes in. To change
+ * what a kit comes in, edit its "Socket" specification in src/data/products.ts.
+ */
+export function productHeadlightSockets(product: Product): string[] {
+  const spec = String(product.specifications?.Socket ?? "").toUpperCase();
+  // Whole words only: "H4 (Dual Beam)" and "H4/H11" count, "H41" does not.
+  return HEADLIGHT_SOCKETS.filter((socket) => new RegExp(`\\b${socket}\\b`).test(spec));
+}
+
+/**
+ * true when a kit comes in more than one socket, so it cannot be ordered from a
+ * card or a deal box (the order would carry no socket): the customer picks one
+ * on the product page first.
+ */
+export const needsSocketChoice = (product: Product): boolean => productHeadlightSockets(product).length > 1;
+
 export function productMatchesSocket(product: Product, socket: string): boolean {
   if (!["led-lights", "Headlight LEDs", "Fog Lights"].includes(product.category)) return false;
   const q = socket.toUpperCase();

@@ -67,9 +67,7 @@ export const ContactSection: React.FC = () => {
               <div>
                 <b>Opening hours</b>
                 <span>
-                  {openingHours.weekdays}
-                  <br />
-                  {openingHours.sunday}
+                  {`${openingHours.days}: ${openingHours.hours}`}
                 </span>
               </div>
             </li>

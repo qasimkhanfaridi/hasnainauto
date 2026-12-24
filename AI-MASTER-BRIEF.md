@@ -88,7 +88,7 @@ Video: `WhatsApp Video 2026-10-31 at 9.26.33 PM.mp4` (social only)
 | Field | Value |
 |--------|--------|
 | Cooling | 6 copper pipe tube |
-| Bases | H4, H11, 9005 |
+| Bases | H4, H11, 9005, 9006 (owner, 22 Dec 2026) |
 | Canbus | Compatible |
 | Power | 280W |
 | Lumens | 35,000 LM |
@@ -100,7 +100,7 @@ Video: `WhatsApp Video 2026-10-31 at 9.26.33 PM.mp4` (social only)
 | Field | Value |
 |--------|--------|
 | Cooling | 8 copper pipe tube |
-| Bases | H4, H11, 9005 |
+| Bases | H4, H11, 9005, 9006 (owner, 22 Dec 2026) |
 | Canbus | Compatible |
 | Power | 240W |
 | Lumens | 30,000 LM |

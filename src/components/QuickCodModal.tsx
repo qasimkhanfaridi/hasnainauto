@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useVehicle } from "@/context/VehicleContext";
 import { formatRs, inertOutside, lockScroll, trapTab } from "@/utils/dialog";
+import { deliveryFeeFor, deliveryFeeLabel, FREE_DELIVERY_NOTE } from "@/utils/delivery";
 
 export interface CodOrderItem {
   id: string;
@@ -99,6 +100,11 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
 
   if (!isOpen) return null;
 
+  // Delivery charge (free from Rs 3,000, otherwise Rs 250; pickup is free) and what the customer pays.
+  // totalPrice stays the items total: it is what the order sent to the shop carries.
+  const deliveryFee = deliveryFeeFor(totalPrice, deliveryMethod);
+  const totalPayable = totalPrice + deliveryFee;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
@@ -136,6 +142,9 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
           beam: it.beam,
           socket: it.socket,
         })),
+        // The items total, as before: the delivery charge is NOT added here, so the order the
+        // shop receives is unchanged and the charge cannot be counted twice. The customer sees
+        // the charge and the total payable in this box.
         totalPrice,
       };
 
@@ -211,8 +220,8 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
 
               <dl className="ns-kv ns-card">
                 <div>
-                  <dt>Total payable on delivery</dt>
-                  <dd className="ns-num">Rs {formatRs(totalPrice)}</dd>
+                  <dt>{deliveryMethod === "pickup" ? "Total payable at the showroom" : "Total payable on delivery"}</dt>
+                  <dd className="ns-num">Rs {formatRs(totalPayable)}</dd>
                 </div>
                 <div>
                   <dt>Contact number</dt>
@@ -238,7 +247,9 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
                     <li key={idx}>
                       <span className="ns-mini__name">
                         {it.name}
-                        {it.variant && <small> ({it.variant})</small>}
+                        {(it.variant || it.beam || it.socket) && (
+                          <small> ({[it.variant, it.beam, it.socket].filter(Boolean).join(" · ")})</small>
+                        )}
                       </span>
                       <span className="ns-mini__qty">Qty {it.quantity}</span>
                     </li>
@@ -252,6 +263,20 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
                     </span>
                   </p>
                 )}
+                {/* Delivery charge and the amount to pay; both follow the Delivery choice below. */}
+                <dl className="ns-mini__sum">
+                  <div>
+                    <dt>
+                      {deliveryMethod === "pickup" ? "Store pickup" : "Delivery"}
+                      {deliveryFee > 0 && <small>{FREE_DELIVERY_NOTE}</small>}
+                    </dt>
+                    <dd>{deliveryFeeLabel(deliveryFee)}</dd>
+                  </div>
+                  <div className="ns-mini__pay">
+                    <dt>Total payable</dt>
+                    <dd>Rs {formatRs(totalPayable)}</dd>
+                  </div>
+                </dl>
               </div>
 
               {/* Delivery Choice */}

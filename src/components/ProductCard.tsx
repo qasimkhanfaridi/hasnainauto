@@ -8,7 +8,8 @@ import { Product, SEAT_COVER_QUALITIES } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
-import { getProductSpecChips } from "@/utils/productSpecs";
+import { getProductSpecChips, needsSocketChoice } from "@/utils/productSpecs";
+import { codLine } from "@/utils/delivery";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
 interface ProductCardProps {
@@ -143,12 +144,25 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
             {oldPrice > 0 && <s className="ns-price__was">Rs {fmt(oldPrice)}</s>}
           </p>
         )}
-        <p className="ns-cod">COD Free Delivery</p>
+        <p className="ns-cod">{codLine(poshish ? Math.min(poshish.hatchbackPrice, poshish.sedanPrice) : currentPrice)}</p>
 
         <div className="ns-actions">
           {poshish ? (
             <Link className="ns-btn ns-btn--primary ns-btn--sm" href={href} aria-label={`Choose car size for ${product.name}`}>
-              Choose size
+              <span className="ns-pcard__lbl">Choose size</span>
+              <span className="ns-pcard__lbl ns-pcard__lbl--short" aria-hidden="true">
+                Choose
+              </span>
+            </Link>
+          ) : needsSocketChoice(product) ? (
+            // A kit sold in several sockets is not added from the card: the cart and the
+            // COD order would carry no socket. The customer picks one on the product page
+            // (same rule as the hot deals). No icon, so the label fits the narrow phone card.
+            <Link className="ns-btn ns-btn--primary ns-btn--sm" href={href} aria-label={`Choose socket for ${product.name}`}>
+              <span className="ns-pcard__lbl">Choose socket</span>
+              <span className="ns-pcard__lbl ns-pcard__lbl--short" aria-hidden="true">
+                Choose
+              </span>
             </Link>
           ) : (
             <button

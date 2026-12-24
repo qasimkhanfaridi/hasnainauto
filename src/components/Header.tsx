@@ -32,11 +32,8 @@ interface HeaderProps {
 const WA_URL = `https://wa.me/${BUSINESS_CONFIG.whatsappRaw}`;
 /** "+923125127096" -> "0312-5127096" */
 const PHONE_LOCAL = `0${BUSINESS_CONFIG.phoneRaw.slice(3, 6)}-${BUSINESS_CONFIG.phoneRaw.slice(6)}`;
-/** "Monday – Saturday: 10:30 AM – 10:00 PM" -> "10:30 AM – 10:00 PM" */
-const hoursOnly = (s: string) => s.slice(s.indexOf(":") + 1).trim();
-const HOURS_SHORT = `Mon–Sat ${hoursOnly(BUSINESS_CONFIG.openingHours.weekdays)} · Sun ${hoursOnly(
-  BUSINESS_CONFIG.openingHours.sunday
-)}`;
+/** "Open every day 10:00 AM – 8:00 PM" */
+const HOURS_SHORT = `Open ${BUSINESS_CONFIG.openingHours.days.toLowerCase()} ${BUSINESS_CONFIG.openingHours.hours}`;
 const ANN_FACTS = [
   "Cash on Delivery all over Pakistan",
   "1-Year Replacement Warranty on LED lights",

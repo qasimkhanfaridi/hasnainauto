@@ -41,6 +41,8 @@ import { getCollectionPage } from "@/data/collections-seo";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
+import { productHeadlightSockets } from "@/utils/productSpecs";
+import { codLine, deliveryFeeFor, FREE_DELIVERY_NOTE } from "@/utils/delivery";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductFitmentVerifier } from "@/components/ProductFitmentVerifier";
 import { QuickCodModal } from "@/components/QuickCodModal";
@@ -194,14 +196,21 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const [selectedVariant, setSelectedVariant] = useState<string>(product.variants?.[0]?.options?.[0] || "");
 
   // Beam position + direct socket (2026-11-20, sumair): two extra order
-  // options on headlight-socket products (H4 / H11 / 9005 / 9006 / H7). Both
-  // ride into the cart item, the COD order and the WhatsApp message.
-  const productSocketSpec = product.specifications?.Socket || "";
-  const SOCKET_OPTIONS = ["H4", "H11", "9005", "9006", "H7"];
-  const defaultSocket = SOCKET_OPTIONS.find((sk) => productSocketSpec.toUpperCase().includes(sk)) || "";
+  // options on headlight-socket products. Both ride into the cart item, the
+  // COD order and the WhatsApp message. The socket choices are the kit's own
+  // (productHeadlightSockets reads its "Socket" specification): offering all
+  // five on every kit let an H4-only kit be ordered in 9005 (owner, 22 Dec 2026).
+  const socketOptions = productHeadlightSockets(product);
+  const hasSockets = socketOptions.length > 0;
   const [selectedBeam, setSelectedBeam] = useState<string>("");
-  const [selectedSocket, setSelectedSocket] = useState<string>(defaultSocket);
-  const fitment = defaultSocket ? { beam: selectedBeam || undefined, socket: selectedSocket || undefined } : undefined;
+  // A kit with one socket has it selected. A kit with several starts with none and the
+  // customer picks, so an order never carries a socket nobody chose (H4 used to be pre-selected,
+  // also for a car that takes 9005).
+  const [selectedSocket, setSelectedSocket] = useState<string>(socketOptions.length === 1 ? socketOptions[0] : "");
+  const socketMissing = socketOptions.length > 1 && !selectedSocket;
+  const [socketPrompt, setSocketPrompt] = useState(false);
+  const socketRef = useRef<HTMLDivElement>(null);
+  const fitment = hasSockets ? { beam: selectedBeam || undefined, socket: selectedSocket || undefined } : undefined;
 
   const [quantity, setQuantity] = useState(1);
   const [codOpen, setCodOpen] = useState(false);
@@ -303,10 +312,29 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     `Assalam-o-Alaikum ${BUSINESS_CONFIG.name},\n\nI want a price for:\n*Product:* ${product.name}\n*Quality Grade:* ${selectedQuality.label} (${selectedQuality.description})\n*Selected Color:* ${selectedColor.color}\n*Car Size:* SUV / 4x4 (price to confirm)\n*Vehicle:* ${suvVehicleStr}\n*Quantity:* ${quantity}\n\nPlease share the price and availability.\n\nThank you.`
   )}`;
 
+  /** Stops an order that needs a socket and has none: shows the prompt at the socket choices. */
+  const askForSocket = (): boolean => {
+    if (!socketMissing) return false;
+    setSocketPrompt(true);
+    const el = socketRef.current;
+    if (el) {
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+      el.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
+    }
+    return true;
+  };
+
   const handleAddToCart = () => {
     if (suvQuote) return; // no price to put in the cart; the buttons are not shown for SUV / 4x4
+    if (askForSocket()) return;
     addToCart(product, quantity, variantLabel, baseUnitPrice, fitment);
     openCart();
+  };
+
+  const handleOrderNow = () => {
+    if (askForSocket()) return;
+    setCodOpen(true);
   };
 
   // Gallery: first photo, then the video (when there is one), then the rest.
@@ -504,7 +532,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         "offerCount": 2,
       }
     : { "@type": "Offer", "price": baseUnitPrice };
-  // Unchanged delivery-fee rule (owner decision pending), applied to the lowest price on offer.
+  // Delivery rule (owner, 22 Dec 2026: free from Rs 3,000, otherwise Rs 250), applied to the lowest price on offer.
   const shippingBasePrice = poshGrade ? Math.min(poshGrade.hatchbackPrice, poshGrade.sedanPrice) : baseUnitPrice;
 
   // Product JSON-LD Structured Data (absolute image URLs, SKU, Seller & PK Shipping)
@@ -533,7 +561,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         "@type": "OfferShippingDetails",
         "shippingRate": {
           "@type": "MonetaryAmount",
-          "value": shippingBasePrice >= BUSINESS_CONFIG.delivery.freeDeliveryThreshold ? 0 : BUSINESS_CONFIG.delivery.standardFee,
+          "value": deliveryFeeFor(shippingBasePrice),
           "currency": "PKR",
         },
         "shippingDestination": {
@@ -735,7 +763,9 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     {oldPrice > 0 && <s className="ns-price__was">Rs {fmt(oldPrice)}</s>}
                     {discountPercent > 0 && <span className="ns-off">-{discountPercent}%</span>}
                   </p>
-                  <p className="ns-cod">COD Free Delivery</p>
+                  {/* The charge for this product at the chosen quantity (free from Rs 3,000). */}
+                  <p className="ns-cod">{codLine(baseUnitPrice * quantity)}</p>
+                  {deliveryFeeFor(baseUnitPrice * quantity) > 0 && <p className="ns-pdp__note">{FREE_DELIVERY_NOTE}.</p>}
                   {product.isSeatCover &&
                     (suvQuote ? (
                       <p className="ns-pdp__note">
@@ -865,7 +895,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 )}
 
                 {/* Beam position + socket (headlight-socket products) */}
-                {defaultSocket && (
+                {hasSockets && (
                   <>
                     <div className="ns-pdp__opt">
                       <span className="ns-label" id="beam-lbl">
@@ -885,24 +915,37 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                         ))}
                       </div>
                     </div>
-                    <div className="ns-pdp__opt">
+                    <div className="ns-pdp__opt" ref={socketRef}>
                       <span className="ns-label" id="socket-lbl">
-                        Socket
+                        {socketOptions.length > 1 ? "Socket (choose one)" : "Socket"}
                       </span>
-                      <div className="ns-pdp__chips" role="radiogroup" aria-labelledby="socket-lbl">
-                        {SOCKET_OPTIONS.map((sk) => (
+                      <div
+                        className="ns-pdp__chips"
+                        role="radiogroup"
+                        aria-labelledby="socket-lbl"
+                        aria-describedby={socketPrompt && socketMissing ? "socket-err" : undefined}
+                      >
+                        {socketOptions.map((sk) => (
                           <button
                             key={sk}
                             type="button"
                             role="radio"
                             aria-checked={selectedSocket === sk}
                             className="ns-opt"
-                            onClick={() => setSelectedSocket(sk)}
+                            onClick={() => {
+                              setSelectedSocket(sk);
+                              setSocketPrompt(false);
+                            }}
                           >
                             {sk}
                           </button>
                         ))}
                       </div>
+                      {socketPrompt && socketMissing && (
+                        <p className="ns-error" id="socket-err" role="alert">
+                          Choose the socket your car uses to continue. Not sure? Check &quot;Fits your car?&quot; on this page.
+                        </p>
+                      )}
                     </div>
                   </>
                 )}
@@ -938,7 +981,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     </a>
                   ) : (
                     <>
-                      <button type="button" className="ns-btn ns-btn--primary ns-btn--tail ns-btn--lg" onClick={() => setCodOpen(true)}>
+                      <button type="button" className="ns-btn ns-btn--primary ns-btn--tail ns-btn--lg" onClick={handleOrderNow}>
                         Order now
                         <ArrowRight className="ns-i" aria-hidden="true" />
                       </button>
@@ -1296,7 +1339,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <span className="ns-price__rs">Rs</span>
                 <span className="ns-price__now">{fmt(baseUnitPrice)}</span>
               </p>
-              <button type="button" className="ns-btn ns-btn--primary ns-btn--sm" onClick={() => setCodOpen(true)} tabIndex={barVisible ? 0 : -1}>
+              <button type="button" className="ns-btn ns-btn--primary ns-btn--sm" onClick={handleOrderNow} tabIndex={barVisible ? 0 : -1}>
                 Order now
               </button>
               <a

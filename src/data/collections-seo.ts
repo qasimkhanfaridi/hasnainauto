@@ -66,7 +66,8 @@ const TITLE_BRAND = " | Hasnain Auto";
 const { address, openingHours, whatsapp } = BUSINESS_CONFIG;
 const SHOP = `our shop in ${address.area}, ${address.city}`;
 const SHOP_ADDRESS = address.full.replace(/, Pakistan$/, "");
-const HOURS = `${openingHours.weekdays.replace(": ", " ")}, ${openingHours.sunday.replace(": ", " ")}`;
+/** "open every day, 10:00 AM – 8:00 PM" (reads inside brackets after the shop address). */
+const HOURS = `open ${openingHours.days.toLowerCase()}, ${openingHours.hours}`;
 const COD_LINE = "Cash on delivery is available across Pakistan by courier, and our dispatch team calls to confirm the order before dispatch.";
 
 export const rs = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;
