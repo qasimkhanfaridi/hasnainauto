@@ -25,7 +25,9 @@ const SITE_UPDATED = "2026-12-25";
 /** Date the product pages last changed (products.ts data or the product page). Bump it when you change products. */
 const PRODUCTS_UPDATED = "2026-12-25";
 /** A later date for a single product when only that product changes: slug -> "YYYY-MM-DD". */
-const PRODUCT_UPDATED: Readonly<Record<string, string>> = {};
+const PRODUCT_UPDATED: Readonly<Record<string, string>> = {
+  "liu-hjg-projector-fog-lights-4-lens": "2026-12-26",
+};
 
 /** Latest of some YYYY-MM-DD dates (they sort as text); undefined if there are none. */
 const latest = (...dates: (string | undefined)[]): string | undefined =>
@@ -33,15 +35,17 @@ const latest = (...dates: (string | undefined)[]): string | undefined =>
 
 const productUpdated = (slug: string) => latest(PRODUCTS_UPDATED, PRODUCT_UPDATED[slug]) ?? PRODUCTS_UPDATED;
 
+/** The home page (brands strip, category tiles), /shop/ and /categories/ (list of all products) change whenever a product does. */
+const CATALOGUE_UPDATED = latest(SITE_UPDATED, ...ACTIVE_PRODUCTS_DATA.map((p) => productUpdated(p.slug)));
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = BUSINESS_CONFIG.meta.siteUrl;
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, lastModified: SITE_UPDATED },
-    // The catalogue page changes whenever a product does.
-    { url: `${baseUrl}/shop/`, lastModified: latest(...ACTIVE_PRODUCTS_DATA.map((p) => productUpdated(p.slug))) },
+    { url: `${baseUrl}/`, lastModified: CATALOGUE_UPDATED },
+    { url: `${baseUrl}/shop/`, lastModified: CATALOGUE_UPDATED },
     { url: `${baseUrl}/shop-by-car/`, lastModified: SITE_UPDATED },
-    { url: `${baseUrl}/categories/`, lastModified: SITE_UPDATED },
+    { url: `${baseUrl}/categories/`, lastModified: CATALOGUE_UPDATED },
     { url: `${baseUrl}/contact/`, lastModified: SITE_UPDATED },
   ];
 

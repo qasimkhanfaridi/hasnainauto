@@ -45,6 +45,11 @@ const SEO_COPY: Record<string, { name: string; lead: string }> = {
     name: "Copper H4 LED Headlights",
     lead: "Copper-bodied, fan-cooled H4 LED headlights in a wooden box.",
   },
+  // "projector fog light price in pakistan" and "hjg fog light ..." are both searched (Google suggestions, 25 Dec 2026).
+  "liu-hjg-projector-fog-lights-4-lens": {
+    name: "LIU HJG Projector Fog Light",
+    lead: "LIU HJG 4-lens projector fog lights (pair), white and yellow light.",
+  },
   "4x4-led-off-road-light-bar-4-lens": {
     name: "4-Lens LED Light Bar",
     lead: "Pair of 4-lens LED off-road light bars for 4x4s, spot + flood, 12V.",

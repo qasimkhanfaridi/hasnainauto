@@ -513,6 +513,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
   },
 
   "fog-lights-light-bars": (c) => {
+    const hjg = c.has("liu-hjg-projector-fog-lights-4-lens");
     const four = c.has("4x4-led-off-road-light-bar-4-lens");
     const five = c.has("led-off-road-light-bar-5-lens");
     return {
@@ -520,28 +521,33 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       h1: "LED Fog Lights & Light Bars",
       aboutTitle: "White and yellow light",
       titleStem: "LED Fog Lights & Light Bars Price in Pakistan",
-      description: `LED fog lights and off-road light bars in pairs, ${c.range}, brackets included. White and yellow light, 12V. Fitting in ${address.area}. COD Pakistan.`,
+      description: `${hjg ? "LIU HJG projector fog lights" : "LED fog lights"} and off-road light bars in pairs, ${c.range}. White and yellow light. Fitting in ${address.area}, ${address.city}. COD Pakistan.`,
       lead: `LED fog lights and off-road light bars, sold in pairs with brackets and hardware in the box: ${c.count === 1 ? "one model" : `${num(c.count)} models`} at ${c.range}, from ${SHOP}.`,
       body: [
-        para(
-          `${four && five ? "Both bars use" : "The bar uses"} projector lenses and ${four && five ? "give" : "gives"} white (6000K) light for dark roads and yellow (3000K) light for fog, rain and dust.`,
-          "Yellow is the colour to switch to in fog: it cuts through fog, dust and heavy rain and reduces glare."
-        ),
+        hjg &&
+          `The ${link("LIU HJG projector fog lights", `/product/${hjg.slug}/`)} are our signature pair. Each light has four projector lenses and gives white light, yellow light or both together, with a high beam and a dipper. They sit behind the front grille, and the wiring is plug-in.`,
+        (four || five) &&
+          `${four && five ? "The two light bars use" : "The light bar uses"} projector lenses and ${four && five ? "give" : "gives"} white (6000K) light for dark roads and yellow (3000K) light for fog, rain and dust. Yellow is the colour to switch to in fog: it cuts through fog, dust and heavy rain and reduces glare.`,
         para(
           four && "The 4-lens bar has four modes: white, yellow, a white and yellow mix, and a strobe mode for emergencies and off-road convoys.",
           five && "The 5-lens bar has five lenses in a die-cast aluminium housing with red accents and switches between white and yellow."
         ),
-        "They run on 12V and mount on a bull bar, the bumper or the roof, so they suit pickups, 4x4s and SUVs as well as cars. Fitting is available at the shop, and you can order with cash on delivery anywhere in Pakistan.",
+        `${four || five ? "The light bars run on 12V and mount on a bull bar, the bumper or the roof, so they suit pickups, 4x4s and SUVs as well as cars. " : ""}Fitting is available at the shop, and you can order with cash on delivery anywhere in Pakistan.`,
       ],
       faqs: [
-        { q: "What is the price of LED fog lights?", a: `${c.priceAnswer("light bars")} Each is a pair.` },
+        { q: "What is the price of LED fog lights?", a: `${c.priceAnswer("fog lights and light bars")} Each is a pair.` },
+        hjg &&
+          (four || five) && {
+            q: "Fog lights or a light bar: which should I choose?",
+            a: `For a car, the LIU HJG pair hides behind the grille and has a dipper for oncoming traffic. For a pickup or 4x4 with a bull bar, a light bar costs less and bolts on outside.`,
+          },
         {
           q: "Which light colour should I use in fog?",
-          a: `Yellow (3000K) is the setting for fog, rain and dust; white (6000K) is for clear roads at night. ${four && five ? "Both bars have" : "The bar has"} both colours.`,
+          a: `Yellow is the setting for fog, rain and dust; white is for clear roads at night. ${c.count > 1 ? "All of our fog lights and light bars have" : "Ours has"} both colours.`,
         },
         {
-          q: "Will the light bars fit my car?",
-          a: `They are 12V and come with brackets for a bull bar, bumper or roof mount. Fitting is available at ${SHOP}.`,
+          q: "Will they fit my car?",
+          a: `${hjg ? "The LIU HJG pair goes behind the front grille of almost any car with enough room there. " : ""}${four || five ? "The light bars are 12V and come with brackets for a bull bar, bumper or roof mount. " : ""}Fitting is available at ${SHOP}.`,
         },
         shopFaq("fog lights"),
       ],

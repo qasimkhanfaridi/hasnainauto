@@ -62,8 +62,8 @@ const RAW_GROUPS: readonly {
     categories: [
       // Also holds every High Beam kit (each H4 kit is dual beam), so one entry.
       ["low-beam", "LED Headlights", "Headlights", "/images/products/y6-h4-mini-projector-lens-1.jpg"],
-      // Also holds the Pods (auxiliary lights): the same two light bars.
-      ["fog-lights", "Fog Lights & Light Bars", "Fog Lights", "/images/products/led-off-road-light-bar-5-lens-1.jpg"],
+      // Also holds the Pods (auxiliary lights): the same products.
+      ["fog-lights", "Fog Lights & Light Bars", "Fog Lights", "/images/products/liu-hjg-projector-fog-lights-4.jpg"],
       ["parking-lights", "T10 Parking Lights", "Parking", "/images/products/premium-t10-led-bulbs-ultra-bright-1.jpg"],
       // Also holds the Ambient Lights (both are in Cabin Lights too).
       ["cabin-lights", "Interior LED Lights", "Interior", "/images/products/super-bright-led-interior-dome-lights-1.jpg"],

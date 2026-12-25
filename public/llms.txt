@@ -43,10 +43,11 @@
 ## Major Product Categories & Specifications
 
 ### 1. High-Power LED Headlights & Projector Lenses
-- **Brands:** REGO Racing, MOTHER, KTM Ai, B-Pro 8-Copper, Y6 Mini Projectors.
+- **Brands:** REGO Racing, MOTHER, KTM Ai, B-Pro 8-Copper, Y6 Mini Projectors, LIU HJG (fog lights).
 - **Cooling Tech:** Aviation aluminum finned heatsinks with internal copper heat pipes and silent turbo fans.
 - **Sockets:** H4 (dual beam High/Low), H11 (fog and low beam), 9005/HB3, 9006/HB4, T10 pilot bulbs, Festoon cabin LEDs.
 - **Smart Features:** App-controlled dual-color temperature dimming (6000K pure white to 3000K warm yellow for fog/rain).
+- **Fog lights:** LIU HJG 4-lens projector fog lights, sold as a pair at Rs. 22,500. White light, yellow light or both, with a high beam and a dipper. Fitted behind the front grille, with fitting at the Saddar shop. Maker's box rating: 240W, IP68, DC 12V to 80V.
 - **Warranty:** 1-Year replacement warranty on flagship LED kits.
 
 ### 2. All-Weather Custom-Fit Car Top Covers
@@ -113,6 +114,7 @@
 - [#38 Diamond Stitch 8-Panel Poshish – Custom Fit Seat Covers (St8)](https://hasnainauto.com/product/poshish-diamond-stitch-8-st8/): Rs. 13,000 hatchback, Rs. 18,500 sedan
 - [#39 Diamond Stitch 27-Panel Poshish – Custom Fit Seat Covers (St27)](https://hasnainauto.com/product/poshish-diamond-stitch-27-st27/): Rs. 14,500 hatchback, Rs. 21,500 sedan
 - [#40 Nappa Style 3 Premium Poshish – Custom Fit Seat Covers (NS3)](https://hasnainauto.com/product/poshish-nappa-style-3-ns3/): Rs. 16,500 hatchback, Rs. 25,000 sedan
+- [#41 LIU HJG Projector Fog Lights, 4-Lens (Pair)](https://hasnainauto.com/product/liu-hjg-projector-fog-lights-4-lens/): Rs. 22,500
 
 ## Category Pages
 - [Car Poshish & Seat Covers](https://hasnainauto.com/collections/car-poshish-seat-covers/)

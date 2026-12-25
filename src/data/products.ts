@@ -399,6 +399,51 @@ Key Features & Engineering:
     warranty: "1-Year Replacement Warranty",
   },
   {
+    id: "liu-hjg-projector-fog-lights-4-lens",
+    productNumber: 41,
+    name: "LIU HJG Projector Fog Lights, 4-Lens (Pair)",
+    slug: "liu-hjg-projector-fog-lights-4-lens",
+    shortDescription: "Pair of LIU HJG fog lights with 4 projector lenses in each: white, yellow or both, fitted behind the front grille.",
+    // Facts: read off the light, its box and warranty card, and said by the shop on camera (22 Dec 2026).
+    // Watts, IP rating and voltage are what the maker prints on the box; nobody here measured them.
+    description: `The LIU HJG 4-lens is our signature fog light. You get two lights, and each one has four projector lenses that give white light, yellow light, or both at the same time.
+
+White, Yellow or Both:
+- White for clear nights and dark highways.
+- Yellow for fog, smog and rain.
+- Both together when you want the two at once.
+Each light also has a high beam and a dipper (low beam). Use the dipper when a car is coming towards you.
+
+How They Fit:
+The lights sit behind the front grille, so they suit almost any car with enough room there. The brackets and the plug-in wiring come in the box, and we fit them without cutting the car or its wires.
+
+Fitting at Our Saddar Shop:
+Fitting is available at our shop in Saddar, Rawalpindi, which is open every day. Bring your car with you and we fit the pair there.
+
+Ordering from Another City?
+We send the pair across Pakistan with cash on delivery. Check that there is free space behind your grille before you order, or ask us on WhatsApp with your car's model.
+
+What's in the Box?
+- 2 LIU HJG fog lights, 4 lenses in each
+- 2 plug-in wiring units
+- Two types of mounting brackets with bolts
+- Warranty card`,
+    category: "led-lights",
+    subcategory: "Fog Lights",
+    basePrice: 22500,
+    price: 22500,
+    inStock: true,
+    brand: "LIU HJG",
+    rating: 0,
+    reviewCount: 0,
+    images: ["/images/products/liu-hjg-projector-fog-lights-1.jpg", "/images/products/liu-hjg-projector-fog-lights-2.jpg", "/images/products/liu-hjg-projector-fog-lights-3.jpg", "/images/products/liu-hjg-projector-fog-lights-4.jpg", "/images/products/liu-hjg-projector-fog-lights-5.jpg", "/images/products/liu-hjg-projector-fog-lights-6.jpg"],
+    features: ["Pair: 2 lights, 4 projector lenses in each", "White, yellow or both together", "High beam and dipper (low beam)", "4 cooling fans built into each light", "Brackets and plug-in wiring in the box"],
+    specifications: {"Sold As": "Pair (2 lights)", "Lenses": "4 projector lenses in each light", "Light Colours": "White, yellow, or both", "Beam": "High beam and dipper (low beam)", "Cooling": "4 built-in fans in each light", "Maker's Box Rating": "240W, IP68 waterproof", "Voltage": "DC 12V to 80V", "Fitting Place": "Behind the front grille"},
+    vehicleCompatibility: { universal: true },
+    relatedSlugs: ["led-off-road-light-bar-5-lens", "4x4-led-off-road-light-bar-4-lens", "sh-pro-two-colour-led-headlight", "h11-mini-projector-lens-led"],
+    warranty: "1-Year Replacement Warranty",
+  },
+  {
     id: "4x4-led-off-road-light-bar-4-lens",
     productNumber: 7,
     name: "4x4 LED High Power Off-Road Light Bar (4-Lens)",
@@ -1879,7 +1924,7 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
   "dashboard-mats": ["custom-dashboard-velvet-mat"],
   "car-perfumes": ["volcano-lava-car-aroma-diffuser"],
   "ambient-lights": ["super-bright-led-interior-dome-lights", "premium-auto-led-interior-light-kit"],
-  "auxpods": ["4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
+  "auxpods": ["liu-hjg-projector-fog-lights-4-lens", "4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
   "low-beam": [
     "h11-mini-projector-lens-led",
     "sh-pro-two-colour-led-headlight",
@@ -1907,7 +1952,7 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
     "b-pro-8-copper-led-headlights",
     "mother-led-headlights-green",
   ],
-  "fog-lights": ["4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
+  "fog-lights": ["liu-hjg-projector-fog-lights-4-lens", "4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
   "parking-lights": [
     "super-bright-t10-led-bulbs",
     "premium-t10-led-bulbs-ultra-bright",
