@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { SelectedVehicle } from "@/data/vehicles";
 import { Product } from "@/data/products";
+import { shownForCar } from "@/utils/fitment";
 
 interface VehicleContextType {
   selectedVehicle: SelectedVehicle | null;
@@ -75,22 +76,11 @@ export function VehicleProvider({ children }: { children: React.ReactNode }) {
       if (!compat.years.includes(selectedVehicle.year)) return false;
     }
 
-    // Headlight socket compatibility check for vehicle
-    const h4Cars = ["alto", "cultus", "wagonr", "wagon r", "hilux", "swift", "picanto", "mehran", "bolan", "saga"];
-    const modelLower = (selectedVehicle.model || "").toLowerCase();
-    const isCarH4 = h4Cars.some((c) => modelLower.includes(c));
-
-    // Y6 and TASA are H4-only dual beam kits - incompatible with H11/9005 vehicles like Corolla, Civic, Sportage, Tucson
-    if (product.slug === "y6-projector-led-h4" || product.slug === "tasa-h4-premium-led-headlights") {
-      if (!isCarH4) return false;
-    }
-
-    // Ultra 4-Lens Aux Light is for bikes and off-road pods
-    if (product.slug === "ultra-bright-4-lens-fog-aux-light" && (modelLower.includes("corolla") || modelLower.includes("civic"))) {
-      return false;
-    }
-
-    return true;
+    // Headlight kits: the same rule as the product page's "Fits your car?" box
+    // (src/utils/fitment.ts). A kit is hidden only when the car has a socket record
+    // and none of the kit's sockets is on it. 2026-12-25: this replaced checks on
+    // three product slugs that are no longer in the catalogue.
+    return shownForCar(product, selectedVehicle.make, selectedVehicle.model, selectedVehicle.year);
   };
 
   const getCompatibilityBadge = (product: Product) => {

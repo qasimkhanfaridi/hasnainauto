@@ -39,6 +39,18 @@ const nextConfig = {
             { source: '/product/lenso-led-headlight-bulbs', destination: '/collections/led-headlights/', permanent: true },
           ];
         },
+        // Pictures were sent with max-age=0, so a browser asked the server about every picture on
+        // every visit (audit, 25 Dec 2026). Now a browser keeps a picture for 7 days. Only the
+        // picture folders: pages and scripts keep their own caching. A replaced photo that keeps
+        // its file name can show the old picture for up to 7 days, so give a new photo a new name.
+        async headers() {
+          const sevenDays = [{ key: 'Cache-Control', value: 'public, max-age=604800' }];
+          return [
+            { source: '/img-opt/:path*', headers: sevenDays },
+            { source: '/images/:path*', headers: sevenDays },
+            { source: '/og-image.jpg', headers: sevenDays },
+          ];
+        },
       }),
 };
 

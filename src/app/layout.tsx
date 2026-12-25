@@ -174,10 +174,10 @@ export default function RootLayout({
         },
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 33.5920197,
-          "longitude": 73.0514102,
+          "latitude": BUSINESS_CONFIG.geo.latitude,
+          "longitude": BUSINESS_CONFIG.geo.longitude,
         },
-        "hasMap": "https://maps.google.com/?q=Azhar+Shaheed+Auto+Market+Kashmir+Road+Saddar+Rawalpindi",
+        "hasMap": BUSINESS_CONFIG.googleMapsUrl,
         // Read from business.ts, like the hours printed on the page, so the two cannot drift apart.
         "openingHoursSpecification": [
           {

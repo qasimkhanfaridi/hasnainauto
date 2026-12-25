@@ -29,10 +29,11 @@ export default function ShopByCarPage() {
 
   const handleSelectModel = (model: VehicleModel) => {
     if (!selectedMake) return;
+    // No year: this page asks for make and model only. It used to save the newest year
+    // (2025) for every car, which then went into order messages and the fit check.
     setSelectedVehicle({
       make: selectedMake.name,
       model: model.name,
-      year: model.years[0],
     });
   };
 

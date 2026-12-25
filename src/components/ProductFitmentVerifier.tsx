@@ -6,10 +6,10 @@ import { BUSINESS_CONFIG } from "@/config/business";
 import { VEHICLE_DATABASE as VEHICLE_MAKES, YEARS_LIST } from "@/data/vehicles";
 import type { Product } from "@/data/products";
 import { useVehicle } from "@/context/VehicleContext";
-import { findFitment, type VehicleSpec } from "@/components/VehicleSocketFinderHero";
+import type { VehicleSpec } from "@/data/fitment";
+import { fitVerdict, type FitVerdict } from "@/utils/fitment";
 import { BeamIcon, WhatsAppIcon } from "@/components/ui/icons";
 
-const HEADLIGHT_SOCKETS = ["H4", "H11", "9005", "9006", "H7"];
 // Order = display order of "Product socket" (same as the socket choices on the page).
 const ALL_SOCKETS = ["H4", "H11", "9005", "9006", "H7", "T10"];
 
@@ -20,24 +20,10 @@ function socketsOf(text?: string): string[] {
   return ALL_SOCKETS.filter((t) => up.includes(` ${t}`) || up.includes(`${t} `) || up.includes(`/${t}`) || up.includes(`${t}/`));
 }
 
-type Verdict =
-  | { kind: "fits"; universalNote?: string; match?: VehicleSpec }
-  | { kind: "nofit"; match: VehicleSpec }
-  | { kind: "norecord" };
-
-function verdictFor(product: Product, make: string, model: string): Verdict {
-  const productSockets = socketsOf(product.specifications?.Socket);
-  const isHeadlightProduct = productSockets.some((s) => HEADLIGHT_SOCKETS.includes(s));
-  if (!isHeadlightProduct) {
-    // No headlight socket (interior / parking bulbs, festoon, light bars,
-    // dome kits): universal fit, no vehicle socket needed.
-    return { kind: "fits", universalNote: "Universal fit: no headlight socket needed", match: findFitment(make, model) };
-  }
-  const match = findFitment(make, model);
-  if (!match) return { kind: "norecord" };
-  const vehicleSockets = [...socketsOf(match.headlight), ...socketsOf(match.fog)];
-  return productSockets.some((s) => vehicleSockets.includes(s)) ? { kind: "fits", match } : { kind: "nofit", match };
-}
+// fits / does not fit / no record: the shared rule in src/utils/fitment.ts, the same
+// one the /shop/ "fits my car" filter and /shop-by-car/ use (2026-12-25). The year is
+// passed on, because it decides the generation for Civic and City.
+type Verdict = FitVerdict;
 
 /**
  * FITS YOUR CAR? (product page, Night Showroom dark console 4.11): Make /
@@ -65,7 +51,7 @@ export const ProductFitmentVerifier: React.FC<{ product: Product }> = ({ product
     setModel(modelData.name);
     if (selectedVehicle.year) {
       setYear(String(selectedVehicle.year));
-      setVerdict(verdictFor(product, makeData.name, modelData.name));
+      setVerdict(fitVerdict(product, makeData.name, modelData.name, selectedVehicle.year));
     }
   }, [selectedVehicle, product]);
 
@@ -79,7 +65,7 @@ export const ProductFitmentVerifier: React.FC<{ product: Product }> = ({ product
   const productSockets = socketsOf(product.specifications?.Socket);
 
   const handleVerify = () => {
-    if (canVerify) setVerdict(verdictFor(product, make, model));
+    if (canVerify) setVerdict(fitVerdict(product, make, model, Number(year)));
   };
   const handleClear = () => {
     setMake("");
@@ -204,7 +190,7 @@ export const ProductFitmentVerifier: React.FC<{ product: Product }> = ({ product
               <CheckCircle2 className="ns-i" aria-hidden="true" />
               <div>
                 <b>Fits your {model}</b>
-                {verdict.universalNote && <span>{verdict.universalNote}</span>}
+                {verdict.needsNoSocket && <span>Universal fit: no headlight socket needed</span>}
                 {carSockets(verdict.match)}
               </div>
             </div>

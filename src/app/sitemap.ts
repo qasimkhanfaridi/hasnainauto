@@ -6,15 +6,24 @@ import { COLLECTION_PAGES, COLLECTIONS_COPY_UPDATED } from "@/data/collections-s
 /**
  * sitemap.xml (SEO audit 8 Dec 2026, HA-13).
  * - lastmod is the date a page's content last changed, never the build time (every URL used
- *   to carry the build time, so Google could not trust any of them). Pages with no tracked
- *   date get no lastmod.
+ *   to carry the build time, so Google could not trust any of them).
+ * - The dates are typed by hand (three constants: SITE_UPDATED and PRODUCTS_UPDATED below,
+ *   COLLECTIONS_COPY_UPDATED in src/data/collections-seo.ts). Raise them with each content
+ *   release, to the day it goes live. Until 25 Dec 2026 they still said 8 Dec, although
+ *   products changed on 16, 20 and 25 Dec.
  * - changefreq and priority are left out: Google ignores both.
  * - No <image:image> entries: Next 14.2's MetadataRoute.Sitemap has no images field (it came
  *   in Next 15). Product photos are still found through the product pages.
  */
 
+/**
+ * Date of the last release that changed something every page shows (top bar, footer, the shop
+ * details in the structured data). 25 Dec 2026: opening hours, delivery charge, map and
+ * coordinates. The four fixed pages with no date of their own use it.
+ */
+const SITE_UPDATED = "2026-12-25";
 /** Date the product pages last changed (products.ts data or the product page). Bump it when you change products. */
-const PRODUCTS_UPDATED = "2026-12-08";
+const PRODUCTS_UPDATED = "2026-12-25";
 /** A later date for a single product when only that product changes: slug -> "YYYY-MM-DD". */
 const PRODUCT_UPDATED: Readonly<Record<string, string>> = {};
 
@@ -28,12 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = BUSINESS_CONFIG.meta.siteUrl;
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/` },
+    { url: `${baseUrl}/`, lastModified: SITE_UPDATED },
     // The catalogue page changes whenever a product does.
     { url: `${baseUrl}/shop/`, lastModified: latest(...ACTIVE_PRODUCTS_DATA.map((p) => productUpdated(p.slug))) },
-    { url: `${baseUrl}/shop-by-car/` },
-    { url: `${baseUrl}/categories/` },
-    { url: `${baseUrl}/contact/` },
+    { url: `${baseUrl}/shop-by-car/`, lastModified: SITE_UPDATED },
+    { url: `${baseUrl}/categories/`, lastModified: SITE_UPDATED },
+    { url: `${baseUrl}/contact/`, lastModified: SITE_UPDATED },
   ];
 
   // Static collection pages (/collections/<slug>/), only those with live products.

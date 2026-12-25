@@ -7,7 +7,7 @@
 - **Primary Website:** https://hasnainauto.com
 - **Google Knowledge Graph ID:** /g/11jhy2vn7_
 - **Showroom Address:** 1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi, Punjab 46000, Pakistan
-- **Geographic Coordinates:** Latitude 33.5920197, Longitude 73.0514102
+- **Geographic Coordinates:** Latitude 33.5976693, Longitude 73.053761
 - **Direct Phone & WhatsApp:** +92 312 5127096 (Direct link: https://wa.me/923125127096)
 - **Showroom Hours:** Every day (Monday to Sunday): 10:00 AM – 8:00 PM PKT
 - **Payment Methods:** Cash on Delivery (COD) across Pakistan, Bank Transfer (Raast / IBFT), JazzCash, In-Store Cash & Card
@@ -111,6 +111,20 @@
 - [#38 Diamond Stitch 8-Panel Poshish – Custom Fit Seat Covers (St8)](https://hasnainauto.com/product/poshish-diamond-stitch-8-st8/): Rs. 13,000 hatchback, Rs. 18,500 sedan
 - [#39 Diamond Stitch 27-Panel Poshish – Custom Fit Seat Covers (St27)](https://hasnainauto.com/product/poshish-diamond-stitch-27-st27/): Rs. 14,500 hatchback, Rs. 21,500 sedan
 - [#40 Nappa Style 3 Premium Poshish – Custom Fit Seat Covers (NS3)](https://hasnainauto.com/product/poshish-nappa-style-3-ns3/): Rs. 16,500 hatchback, Rs. 25,000 sedan
+
+## Category Pages
+- [Car Poshish & Seat Covers](https://hasnainauto.com/collections/car-poshish-seat-covers/)
+- [Car Top Covers](https://hasnainauto.com/collections/car-covers/)
+- [5D & TPE Floor Mats](https://hasnainauto.com/collections/floor-mats/)
+- [Dashboard Mats](https://hasnainauto.com/collections/dashboard-mats/)
+- [Airpress & Door Visors](https://hasnainauto.com/collections/air-press/)
+- [Car Curtains & Sunshades](https://hasnainauto.com/collections/sunshades-curtains/)
+- [Car Perfumes & Diffusers](https://hasnainauto.com/collections/car-perfumes/)
+- [LED Headlights](https://hasnainauto.com/collections/led-headlights/)
+- [Fog Lights & Light Bars](https://hasnainauto.com/collections/fog-lights-light-bars/)
+- [T10 Parking Lights](https://hasnainauto.com/collections/t10-parking-lights/)
+- [Interior LED Lights](https://hasnainauto.com/collections/interior-led-lights/)
+- [Motorcycle LED Headlights](https://hasnainauto.com/collections/motorcycle-led-headlights/)
 
 ## Canonical Website URLs
 - Home & Vehicle Finder: https://hasnainauto.com/

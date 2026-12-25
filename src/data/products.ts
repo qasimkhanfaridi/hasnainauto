@@ -101,7 +101,7 @@ export interface SeatCoverQuality {
 
 // Two real prices per grade, nothing else: the earlier per-model size
 // multipliers were guesses and quoted wrong prices (owner decision 2026-12-08:
-// show both prices, same as CarInterior.pk). Bigger cars are quoted on WhatsApp.
+// show both prices). Bigger cars are quoted on WhatsApp.
 export const SEAT_COVER_QUALITIES: SeatCoverQuality[] = [
   { id: "PP", label: "PP", description: "Plain Premium Leatherite", productSlug: "poshish-plain-premium-pp", hatchbackPrice: 9000, sedanPrice: 10000 },
   { id: "LR9", label: "LR9", description: "Leatherite 9-Panel", productSlug: "poshish-leatherite-9-panel-lr9", hatchbackPrice: 10500, sedanPrice: 14500 },

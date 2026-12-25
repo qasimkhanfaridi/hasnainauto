@@ -23,6 +23,10 @@ export interface BusinessConfig {
   };
   googleMapsUrl: string;
   googleMapsEmbed: string;
+  geo: {
+    latitude: number;
+    longitude: number;
+  };
   openingHours: {
     /** The days the hours apply to, as shown to visitors. */
     days: string;
@@ -105,8 +109,17 @@ export const BUSINESS_CONFIG: BusinessConfig = {
     tiktok: "https://tiktok.com/@hasnainautodecoration",
     instagram: "https://instagram.com/hasnainauto.pk",
   },
-  googleMapsUrl: "https://maps.google.com/?q=Azhar+Shaheed+Auto+Market+Kashmir+Road+Saddar+Rawalpindi",
-  googleMapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.518607148123!2d73.0514102!3d33.5920197!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38df937b2ec1e737%3A0x6b8bc6ff64149955!2sKashmir%20Rd%2C%20Saddar%2C%20Rawalpindi!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s",
+  // The shop's own Google Maps listing (link, embedded map and coordinates taken from the
+  // listing on 25 Dec 2026). Before, the link was a text search for the market, the map showed
+  // Kashmir Road and the coordinates were about 650 m from the shop. Change the three together.
+  // The structured data in src/app/layout.tsx (geo, hasMap) reads them from here;
+  // public/llms.txt repeats the coordinates by hand: change it too.
+  googleMapsUrl: "https://www.google.com/maps?cid=6597047517634070515",
+  googleMapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.2942379445635!2d73.053761!3d33.5976693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38df95b643cff6a1%3A0x5b8d6bc3bef387f3!2sHasnain%20Auto%20Decoration%20Accesories!5e0!3m2!1sen!2s!4v1798146156692!5m2!1sen!2s",
+  geo: {
+    latitude: 33.5976693,
+    longitude: 73.053761,
+  },
   // Owner, 22 Dec 2026: open every day, 10 AM to 8 PM (the site said Mon–Sat 10:30 AM–10 PM
   // and Sun 1–8 PM before). Change all five lines together: days/hours are what visitors
   // read, daysOfWeek/opens/closes are what Google reads. public/llms.txt repeats the hours

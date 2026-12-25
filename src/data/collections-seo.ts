@@ -28,7 +28,7 @@ import {
  */
 
 /** Date the collection copy last changed (sitemap lastmod). Update it when you edit the copy. */
-export const COLLECTIONS_COPY_UPDATED = "2026-12-08";
+export const COLLECTIONS_COPY_UPDATED = "2026-12-25";
 
 export interface CollectionFaq {
   q: string;
