@@ -525,7 +525,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       lead: `LED fog lights and off-road light bars, sold in pairs with brackets and hardware in the box: ${c.count === 1 ? "one model" : `${num(c.count)} models`} at ${c.range}, from ${SHOP}.`,
       body: [
         hjg &&
-          `The ${link("LIU HJG projector fog lights", `/product/${hjg.slug}/`)} are our signature pair. Each light has four projector lenses and gives white light, yellow light or both together, with a high beam and a dipper. They sit behind the front grille, and the wiring is plug-in.`,
+          `The ${link("LIU HJG projector fog lights", `/product/${hjg.slug}/`)} are our signature pair, also called grill lights because they sit behind the front grille. Each light has four projector lenses and gives white light, yellow light or both together, with a high beam and a dipper. The wiring is plug-in.`,
         (four || five) &&
           `${four && five ? "The two light bars use" : "The light bar uses"} projector lenses and ${four && five ? "give" : "gives"} white (6000K) light for dark roads and yellow (3000K) light for fog, rain and dust. Yellow is the colour to switch to in fog: it cuts through fog, dust and heavy rain and reduces glare.`,
         para(

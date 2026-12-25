@@ -414,8 +414,14 @@ White, Yellow or Both:
 - Both together when you want the two at once.
 Each light also has a high beam and a dipper (low beam). Use the dipper when a car is coming towards you.
 
-How They Fit:
-The lights sit behind the front grille, so they suit almost any car with enough room there. The brackets and the plug-in wiring come in the box, and we fit them without cutting the car or its wires.
+Grill Light or Fog Light?
+It is both. People call it a grill light because it sits behind the front grille, so it suits almost any car with enough room there. The brackets and the plug-in wiring come in the box, and we fit the pair without cutting the car or its wires.
+
+Is This the Small HJG Light for Bikes?
+No. This is the big 4-lens light for cars, and the price is for two lights. For a motorcycle, look at our REGO motorcycle LED headlight.
+
+Is It Waterproof?
+The maker's box says IP68 waterproof.
 
 Fitting at Our Saddar Shop:
 Fitting is available at our shop in Saddar, Rawalpindi, which is open every day. Bring your car with you and we fit the pair there.

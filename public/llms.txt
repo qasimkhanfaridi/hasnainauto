@@ -47,7 +47,7 @@
 - **Cooling Tech:** Aviation aluminum finned heatsinks with internal copper heat pipes and silent turbo fans.
 - **Sockets:** H4 (dual beam High/Low), H11 (fog and low beam), 9005/HB3, 9006/HB4, T10 pilot bulbs, Festoon cabin LEDs.
 - **Smart Features:** App-controlled dual-color temperature dimming (6000K pure white to 3000K warm yellow for fog/rain).
-- **Fog lights:** LIU HJG 4-lens projector fog lights, sold as a pair at Rs. 22,500. White light, yellow light or both, with a high beam and a dipper. Fitted behind the front grille, with fitting at the Saddar shop. Maker's box rating: 240W, IP68, DC 12V to 80V.
+- **Fog lights:** LIU HJG 4-lens projector fog lights (also called grill lights), sold as a pair at Rs. 22,500. White light, yellow light or both, with a high beam and a dipper. Fitted behind the front grille, with fitting at the Saddar shop. Maker's box rating: 240W, IP68, DC 12V to 80V.
 - **Warranty:** 1-Year replacement warranty on flagship LED kits.
 
 ### 2. All-Weather Custom-Fit Car Top Covers
