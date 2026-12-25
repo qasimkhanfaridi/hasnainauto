@@ -73,10 +73,18 @@ export interface BusinessConfig {
     freeDeliveryThreshold: number;
     storePickupAddress: string;
   };
+  /**
+   * The SHOP's rating on its own Google listing (googleMapsUrl). It is shown as plain text
+   * with a link to the listing (src/components/GoogleRating.tsx) and is never put into
+   * structured data: Google does not allow a shop to mark up a rating copied from elsewhere.
+   */
   reviews?: {
     rating: number;
     reviewCount: number;
+    /** Where the rating is from, as shown to visitors. */
     label: string;
+    /** The day the two numbers were read from the listing (YYYY-MM-DD). */
+    readOn: string;
   };
   meta: {
     title: string;
@@ -161,6 +169,15 @@ export const BUSINESS_CONFIG: BusinessConfig = {
       accountNumber: "0312-5127096",
       instructions: "Send payment to JazzCash account 0312-5127096 (Hasnain Auto) and enter the TID/Reference number below.",
     },
+  },
+  // Read on the shop's Google listing on 25 Dec 2026 (owner): 4.7 stars from 122 reviews.
+  // The numbers move: read them again on the listing, change rating, reviewCount and readOn
+  // together, and nowhere else (every page shows them through GoogleRating.tsx).
+  reviews: {
+    rating: 4.7,
+    reviewCount: 122,
+    label: "Google",
+    readOn: "2026-12-25",
   },
   delivery: {
     // Owner, 22 Dec 2026: delivery is free from Rs 3,000, otherwise Rs 250. The site reads

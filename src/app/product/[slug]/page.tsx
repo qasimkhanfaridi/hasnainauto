@@ -35,6 +35,7 @@ import {
   poshishGradeFor,
 } from "@/data/products";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { POSHISH_MADE_TO_ORDER, POSHISH_READY_DAYS } from "@/utils/poshish";
 import { categoryHref } from "@/config/navigation";
 import { collectionSlugForId } from "@/app/collections/collection-urls";
 import { getCollectionPage } from "@/data/collections-seo";
@@ -45,6 +46,7 @@ import { productHeadlightSockets } from "@/utils/productSpecs";
 import { codLine, deliveryFeeFor, FREE_DELIVERY_NOTE } from "@/utils/delivery";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductFitmentVerifier } from "@/components/ProductFitmentVerifier";
+import { GoogleRating } from "@/components/GoogleRating";
 import { QuickCodModal } from "@/components/QuickCodModal";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
@@ -70,19 +72,29 @@ const WARRANTY_POINTS = [
   "Hasnain Auto is not liable for damage due to improper installation or alteration to the vehicle or item.",
 ];
 
+// Return rule for normal products (owner, 25 Dec 2026): an unused item can come back within
+// 7 days. RETURN_DAYS is read by this list AND by the structured data below
+// (merchantReturnDays), so the page and what Google reads cannot say different things.
+// public/llms.txt repeats the rule by hand: change it too.
+const RETURN_DAYS = 7;
 const RETURN_POINTS = [
-  "Replacement or repair is issued only for items that are faulty, after inspection.",
+  `You can return an unused item within ${RETURN_DAYS} days of receiving it.`,
   "Items must be returned in their original packaging with the warranty seal intact.",
   "Returns are at the expense of the customer; Hasnain Auto is not liable for any shipping charges.",
   "Refunds will take up to 5 working days from the date they have been accepted.",
   "Installation charges are not refundable or transferable.",
+  "A faulty item is replaced or repaired after inspection.",
 ];
 
-const RETURN_POINTS_POSHISH = RETURN_POINTS.map((p) =>
-  p === "Items must be returned in their original packaging with the warranty seal intact."
-    ? "Items must be returned in their original packaging."
-    : p
-);
+// Seat covers (poshish) are made to order (owner, 25 Dec 2026): ready in 3 to 5 days, no
+// change-of-mind returns, a wrong fit or a fault is fixed or remade free. Their own list:
+// the points above are about sealed, boxed goods. The days and the visible line come from
+// src/utils/poshish.ts; the same days go into the structured data below (handlingTime).
+// public/llms.txt repeats these facts by hand: change it too.
+const RETURN_POINTS_POSHISH = [
+  "Seat covers are made to order for your car, so they cannot be returned for a change of mind.",
+  "If the fit is wrong or there is a fault, we fix it or remake it free of charge.",
+];
 
 // Renders a product description: lines ending in ":" or "?" and ALL-CAPS
 // lines are headings, "- "/"• "/"✔" lines are bullets (red slash bullets),
@@ -570,18 +582,29 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         },
         "deliveryTime": {
           "@type": "ShippingDeliveryTime",
-          "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
+          // Poshish is made to order: 3 to 5 days before it can be sent (it stays "in stock").
+          "handlingTime": isPoshish
+            ? { "@type": "QuantitativeValue", "minValue": POSHISH_READY_DAYS.min, "maxValue": POSHISH_READY_DAYS.max, "unitCode": "DAY" }
+            : { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
           "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 4, "unitCode": "DAY" },
         },
       },
-      "hasMerchantReturnPolicy": {
-        "@type": "MerchantReturnPolicy",
-        "applicableCountry": "PK",
-        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-        "merchantReturnDays": 7,
-        "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/ReturnShippingFees",
-      },
+      // The same rule as the visible "Return policy" list: no returns for made-to-order
+      // poshish, a 7-day window for everything else.
+      "hasMerchantReturnPolicy": isPoshish
+        ? {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "PK",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+          }
+        : {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "PK",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": RETURN_DAYS,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/ReturnShippingFees",
+          },
     },
     // Only published when the product has real reviews; a 0-review rating is invalid markup.
     ...(product.reviewCount > 0
@@ -778,6 +801,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                         {fmt(selectedQuality.sedanPrice)} sedan. SUV or 4x4: price on WhatsApp.
                       </p>
                     ))}
+                  {isPoshish && <p className="ns-pdp__note">{POSHISH_MADE_TO_ORDER}</p>}
                 </div>
 
                 {/* Seat cover configurator: material grade + colour */}
@@ -1100,15 +1124,18 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   </PolicyAccordion>
                 </div>
 
-                {/* Reviews: a rating only when real reviews exist; new reviews go to the shop on WhatsApp */}
+                {/* Reviews: a product rating only when real, readable reviews exist (none today:
+                    owner, 25 Dec 2026). The line under it is the SHOP's rating on Google, with a
+                    link to the reviews; new reviews go to the shop on WhatsApp */}
                 <div>
                   <h2 className="ns-grp-hd">Reviews</h2>
                   <div className="ns-review">
                     <p className="ns-fnote">
                       {product.reviewCount > 0
                         ? `${product.reviewCount} ${product.reviewCount === 1 ? "review" : "reviews"}, ${product.rating.toFixed(1)} out of 5.`
-                        : "No reviews yet."}
+                        : "No reviews for this product yet."}
                     </p>
+                    <GoogleRating />
                     <div>
                       <button type="button" className="ns-btn ns-btn--ghost ns-btn--sm" aria-expanded={reviewOpen} onClick={() => setReviewOpen((o) => !o)}>
                         Write a review

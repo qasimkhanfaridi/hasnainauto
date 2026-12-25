@@ -7,9 +7,11 @@ import { BUSINESS_CONFIG } from "@/config/business";
 import { VEHICLE_DATABASE as VEHICLE_MAKES, YEARS_LIST } from "@/data/vehicles";
 import { findFitment, firstSocket, type VehicleSpec } from "@/data/fitment";
 import { useVehicle } from "@/context/VehicleContext";
+import { HEADLIGHT_SOCKETS } from "@/utils/productSpecs";
 import { BeamIcon, WhatsAppIcon } from "@/components/ui/icons";
 
-const SOCKETS = ["H4", "H11", "9005", "9006", "H7"] as const;
+// The socket buttons: the sockets the shop sells kits in, from the one list in productSpecs.ts.
+const SOCKETS = HEADLIGHT_SOCKETS;
 
 /**
  * SELECT YOUR VEHICLE (Night Showroom, 2026-12-07): the dark console panel

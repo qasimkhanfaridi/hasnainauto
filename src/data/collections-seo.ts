@@ -7,6 +7,7 @@ import {
   type Product,
 } from "@/data/products";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { POSHISH_MADE_TO_ORDER_PHRASE } from "@/utils/poshish";
 import {
   COLLECTION_SLUGS,
   collectionIdsForSlug,
@@ -225,7 +226,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       description: `Custom car poshish (seat covers) in ${grades.length} grades, ${c.range} a set for hatchbacks and sedans. Fitted in ${address.area}, ${address.city}. COD Pakistan.`,
       lead: `Custom car poshish (seat covers) from our own workshop, made for your exact car and fitted at ${SHOP}. Choose from ${num(grades.length)} grades, from plain leatherite to nappa-style leather, each with one price for a hatchback and one for a sedan: ${c.range} a set.`,
       body: [
-        `Every set is measured, cut and hand-stitched for your car model with original fitting, so it is not a universal, off-the-shelf cover${warranty ? `, and every grade carries a ${warranty.toLowerCase()}` : ""}.`,
+        `Every set is measured, cut and hand-stitched for your car model with original fitting, so it is not a universal, off-the-shelf cover${warranty ? `, and every grade carries a ${warranty.toLowerCase()}` : ""}. Each set is ${POSHISH_MADE_TO_ORDER_PHRASE}.`,
         "PP is plain, smooth leatherite. LR9 has 9 panels with contrast piping. ST8 and ST27 are diamond-stitch designs with 8 and 27 panels. NS3 is nappa-style premium leather in a curved 3-panel design. The PP, LR9 and ST8 sets cover the front seats, the rear bench, the headrests and the armrest, and the ST27 diamond stitch wraps the seats, headrests and armrests.",
         `Hatchback prices are for cars such as ${size("hatchback")}; sedan prices are for ${size("sedan")}. SUV and 4x4 sets (${size("suv")}) are quoted on WhatsApp. Walk in for fitting at the shop, or order with cash on delivery anywhere in Pakistan.`,
       ],
@@ -488,7 +489,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
             `Mini projector lens bulbs (${listText(projectors)}) put a small lens in front of the LED for a sharp cut-off line.`,
           copperBrands.length > 0 && `Copper kits from ${listText(copperBrands)} have copper tubes or a copper body.`,
           c.has("sh-pro-two-colour-led-headlight") && "The SH Pro gives white and warm yellow light from one light.",
-          c.has("ktm-ai-led-headlight") && "The KTM Ai kit has 4 bulbs with external drivers and is controlled from a mobile app."
+          c.has("ktm-ai-led-headlight") && "The KTM Ai kit has 2 bulbs (one pair) with external drivers and is controlled from a mobile app."
         ),
         `All car headlight kits are Canbus error-free and plug and play. Not sure which socket your car takes? Pick your car in ${SHOP_BY_CAR} to see the kits that fit it, or send your car model and year on WhatsApp. You can order with cash on delivery anywhere in Pakistan.`,
       ],

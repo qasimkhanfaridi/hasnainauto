@@ -11,7 +11,7 @@ import { fitVerdict, type FitVerdict } from "@/utils/fitment";
 import { BeamIcon, WhatsAppIcon } from "@/components/ui/icons";
 
 // Order = display order of "Product socket" (same as the socket choices on the page).
-const ALL_SOCKETS = ["H4", "H11", "9005", "9006", "H7", "T10"];
+const ALL_SOCKETS = ["H4", "H11", "9005", "9006", "T10"];
 
 /** Extract standard socket tokens (H4, H11, 9005...) from a spec string. */
 function socketsOf(text?: string): string[] {

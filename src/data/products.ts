@@ -190,6 +190,9 @@ export interface Product {
   inStock: boolean;
   stock?: boolean;
   brand?: string;
+  // No product carries a rating (owner's decision, 25 Dec 2026). Keep both at 0 until a
+  // product has real reviews shown on its own page. The shop's Google rating is a different
+  // thing: it lives in src/config/business.ts (reviews).
   rating: number;
   reviewCount: number;
   images: string[];
@@ -209,7 +212,7 @@ export const PRODUCTS_DATA: Product[] = [
     productNumber: 1,
     name: "KTM Ai LED Headlight",
     slug: "ktm-ai-led-headlight",
-    shortDescription: "App-controlled LED headlight kit with 4 bulbs and external drivers.",
+    shortDescription: "App-controlled LED headlight kit: 2 bulbs (one pair) with external drivers.",
     description: `Smart Lighting at Your Fingertips! Control Brightness & Color Temperatures Directly from Your Smartphone.
 
 Step into the future of automotive lighting with the KTM Ai Smart LED Headlight Kit. Designed for drivers who want total control over their road visibility in all weather conditions, these intelligent bulbs connect seamlessly to your smartphone (iOS & Android) via Bluetooth. Switch effortlessly between crisp white light for clear highway nights and warm yellow tones for heavy fog and rain — all with a single tap on the mobile app.
@@ -220,7 +223,7 @@ Key Features & Smart Technology:
 - High-Intensity Automotive LED Chips: Engineered with precision-aligned CSP chips that produce a dense, wide beam pattern with zero dark spots.
 - Turbo Finned Aluminum Cooling System: Heavy-duty aviation aluminum heatsink with radial cooling fins and a high-speed silent fan prevents overheating and maximizes bulb lifespan.
 - External Intelligent CANBUS Driver: Comes with an external metallic control driver and braided cables to guarantee stable power, zero flickering, and error-free compatibility on modern vehicles.
-- Universal Socket Options Available: Available in multiple base types (H4, H7, H11, 9005/HB3, 9006/HB4) for a direct plug-and-play installation.`,
+- A Separate Kit for Each Socket: Sold in H4, H11, 9005 (HB3) or 9006 (HB4). Choose the socket your car uses. One box holds 2 bulbs (one pair) for a direct plug-and-play installation.`,
     category: "led-lights",
     subcategory: "Headlight LEDs",
     basePrice: 7500,
@@ -230,7 +233,7 @@ Key Features & Smart Technology:
     rating: 0,
     reviewCount: 0,
     images: ["/images/products/ktm-ai-led-headlight-1.jpg", "/images/products/ktm-ai-led-headlight-2.jpg", "/images/products/ktm-ai-led-headlight-3.jpg", "/images/products/ktm-ai-led-headlight-4.jpg", "/images/products/ktm-ai-led-headlight-5.jpg", "/images/products/ktm-ai-led-headlight-6.jpg", "/images/products/ktm-ai-led-headlight-7.jpg", "/images/products/ktm-ai-led-headlight-8.jpg", "/images/products/ktm-ai-led-headlight-9.jpg", "/images/products/ktm-ai-led-headlight-10.jpg"],
-    features: ["App control (QR + App Store)", "4 bulbs + external drivers", "6000K white light", "Plug-and-play"],
+    features: ["App control (QR + App Store)", "2 bulbs (one pair) + external drivers", "6000K white light", "Plug-and-play"],
     specifications: {"Socket": "H4 / H11 / 9005 / 9006", "Colour Temperature": "6000K", "Control": "Mobile app"},
     vehicleCompatibility: { universal: true },
     relatedSlugs: [],
@@ -856,7 +859,7 @@ Key Features & Specifications:
     productNumber: 22,
     name: "SH Pro Two-Colour LED Headlight",
     slug: "sh-pro-two-colour-led-headlight",
-    shortDescription: "One light, two colours — white + warm yellow, 2-year warranty.",
+    shortDescription: "One light, two colours: white + warm yellow. 1-year warranty.",
     description: `Conquer Any Weather! Switch Effortlessly Between 6000K Crystal White & 3000K Golden Yellow in One Bulb.
 
 Master every road and weather condition with the SH Pro Two-Colour LED Headlight Kit. Engineered for drivers who need extreme brightness on clear nights and superior visibility during heavy winter fog, smog, or rain, these dual-color bulbs allow instant switching between pure white and warm yellow light using your vehicle's existing headlight switch. Built with a rugged black-and-gold finned aluminum heatsink, a silent high-speed turbo fan, and external control drivers, the SH Pro delivers reliable, high-output illumination all year round.
@@ -876,8 +879,8 @@ Key Features & Specifications:
     rating: 0,
     reviewCount: 0,
     images: ["/images/products/sh-pro-two-colour-led-headlight-1.jpg", "/images/products/sh-pro-two-colour-led-headlight-2.jpg", "/images/products/sh-pro-two-colour-led-headlight-3-car-wide.jpg", "/images/products/sh-pro-two-colour-led-headlight-4.jpg"],
-    features: ["Two colours: white + warm yellow", "600W", "2-year warranty", "H4 / 9005 / H11"],
-    specifications: {"Socket": "H4 / 9005 / H11", "Power": "600W", "Warranty": "2 years"},
+    features: ["Two colours: white + warm yellow", "600W", "1-year warranty", "H4 / 9005 / H11"],
+    specifications: {"Socket": "H4 / 9005 / H11", "Power": "600W", "Warranty": "1 year"},
     vehicleCompatibility: { universal: true },
     relatedSlugs: [],
     warranty: "1-Year Replacement Warranty",
@@ -1194,8 +1197,8 @@ Chinese Fur covers provide exceptional scratch protection and water repellency; 
     featured: true,
     bestSeller: true,
     brand: "Hasnain Auto",
-    rating: 4.9,
-    reviewCount: 38,
+    rating: 0,
+    reviewCount: 0,
     images: [
       "/images/products/top-cover-real-civic.jpg",
       "/images/products/top-cover-poster-beat-heat-corolla.jpg",
@@ -1265,8 +1268,8 @@ Key Features & Benefits:
     featured: true,
     bestSeller: true,
     brand: "Hasnain Auto",
-    rating: 4.8,
-    reviewCount: 42,
+    rating: 0,
+    reviewCount: 0,
     images: [
       "/images/products/airpress-clip-on-01.jpg",
       "/images/products/airpress-clip-on-02.jpg",
@@ -1321,8 +1324,8 @@ Key Features & Specifications:
     originalPrice: 9500,
     inStock: true,
     brand: "TXR",
-    rating: 4.9,
-    reviewCount: 19,
+    rating: 0,
+    reviewCount: 0,
     images: [
       "/images/products/airpress-txr-real.jpg",
       "/images/products/airpress-txr-installed.jpg",
@@ -1380,8 +1383,8 @@ Key Features & Precision Craftsmanship:
     featured: true,
     bestSeller: true,
     brand: "Hasnain Auto",
-    rating: 4.8,
-    reviewCount: 56,
+    rating: 0,
+    reviewCount: 0,
     images: [
       "/images/products/dashboard-velvet-mat-installed.jpg",
       "/images/products/dashboard-velvet-mat-01.jpg"
@@ -1439,8 +1442,8 @@ Key Features & Specifications:
     featured: true,
     bestSeller: true,
     brand: "Hasnain Auto",
-    rating: 4.7,
-    reviewCount: 64,
+    rating: 0,
+    reviewCount: 0,
     images: [
       "/images/products/window-curtains-magnetic-installed.jpg",
       "/images/products/window-curtains-mesh-01.jpg"
@@ -1492,8 +1495,8 @@ Key Features & Luxury Engineering:
     originalPrice: 7200,
     inStock: true,
     brand: "Aura",
-    rating: 4.9,
-    reviewCount: 15,
+    rating: 0,
+    reviewCount: 0,
     images: [
       "/images/products/roller-curtains-01.jpg",
       "/images/products/roller-curtains-02.jpg"
@@ -1548,8 +1551,8 @@ Key Features & Specifications:
     featured: true,
     bestSeller: true,
     brand: "Hasnain Auto",
-    rating: 4.8,
-    reviewCount: 51,
+    rating: 0,
+    reviewCount: 0,
     images: [
       "/images/products/floor-mats-5d-real.jpg",
       "/images/products/7d-floor-mats-premium.jpg"
@@ -1602,8 +1605,8 @@ Key Features & Extreme Durability:
     originalPrice: 10500,
     inStock: true,
     brand: "Hasnain Auto",
-    rating: 5.0,
-    reviewCount: 23,
+    rating: 0,
+    reviewCount: 0,
     images: [
       "/images/products/tp-full-protection-mats.jpg",
       "/images/products/floor-mats-5d-real.jpg"

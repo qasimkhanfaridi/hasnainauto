@@ -20,7 +20,7 @@ type ProductLayoutProps = {
 const SEO_COPY: Record<string, { name: string; lead: string }> = {
   "ktm-ai-led-headlight": {
     name: "KTM Ai LED Headlight",
-    lead: "KTM Ai app-controlled LED headlight kit with 4 bulbs, 6000K white.",
+    lead: "KTM Ai app-controlled LED headlight kit with 2 bulbs, 6000K white.",
   },
   "rego-racing-h4-led-headlights": {
     name: "REGO Racing H4 LED Light",

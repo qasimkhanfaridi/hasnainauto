@@ -7,7 +7,7 @@ export const LightingShowcase: React.FC = () => {
   const lightingFeatures = [
     { title: "20,000 LM LED Headlight Projector Kits", desc: "Dual vacuum copper heatpipe cooling with high-velocity turbo fan" },
     { title: "High-Intensity Sealed LED Fog Lights", desc: "Razor-sharp optical cut-off with dual white and golden amber beam options" },
-    { title: "Precision Socket Compatibility", desc: "H4, H11, 9005, 9006, and H7 sockets for all Pakistani car models" },
+    { title: "Precision Socket Compatibility", desc: "H4, H11, 9005 and 9006 sockets for all Pakistani car models" },
     { title: "Canbus Anti-Flicker Architecture", desc: "100% plug & play compatibility with zero dashboard bulb-out warnings" },
   ];
 

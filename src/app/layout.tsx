@@ -5,6 +5,7 @@ import { barlow, barlowCondensed } from "./fonts";
 import { Providers } from "@/components/Providers";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { DEFAULT_OG_IMAGE } from "@/config/seo";
+import { OPENING_SEEN_CHECK_SCRIPT } from "@/utils/opening";
 import { ACTIVE_PRODUCTS_DATA, SEAT_COVER_QUALITIES } from "@/data/products";
 
 // LocalBusiness priceRange from the live catalogue (cheapest item to the dearest
@@ -199,8 +200,14 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable}`}>
+    // suppressHydrationWarning: scripts add classes to <html> before React starts (ns-opened from
+    // the opening scripts, here in <head> and on the home page), so its class list may differ
+    // from the server's. It covers this one element's attributes only, not its children.
+    <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable}`} suppressHydrationWarning>
       <head>
+        {/* Opening animation, once per visit: if the home page was already opened in this
+            session, the overlay stays hidden for this whole document (src/utils/opening.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: OPENING_SEEN_CHECK_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(entityJsonLd) }}

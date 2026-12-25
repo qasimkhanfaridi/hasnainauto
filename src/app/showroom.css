@@ -954,6 +954,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="button"]:focus
 .ns-review__stars button{width:40px;height:44px;display:grid;place-items:center;color:var(--ns-line)}
 .ns-review__stars button.is-on{color:var(--ns-ink)}
 .ns-review__stars svg{width:24px;height:24px;fill:currentColor;stroke:none}
+/* The shop's Google rating line (src/components/GoogleRating.tsx): about the shop, never a product.
+   In a well it follows the theme; inside the dark .ns-info list that list's own span rules win (white). */
+.ns-grate{font:500 13.5px/1.45 var(--ns-fb);color:var(--ns-ink2)}
+.ns-grate a{color:var(--ns-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 /* related / recently viewed rails in the second well */
 .ns-well .ns-sec-hd+.ns-cards{margin-top:0}
 .ns-rail2{margin-top:40px}
@@ -1530,6 +1534,25 @@ html.ns-lock-all body{overflow:hidden}
 @keyframes nsGhost{0%{transform:scale(.7);opacity:0}35%{opacity:1}72%{transform:scale(1.08);opacity:.85}100%{transform:scale(1.22);opacity:0}}
 @keyframes nsOpeningMarkZoom{0%{transform:rotate(0) scale(.25);opacity:0}45%{transform:rotate(58deg) scale(1.22);opacity:1}72%{transform:rotate(38deg) scale(.94)}100%{transform:rotate(45deg) scale(1);opacity:1}}
 @media(max-width:600px){.ns-opening__shape{width:84px;height:84px}.ns-opening__shape--b{width:64px;height:64px}.ns-opening__shape--c{width:48px;height:48px}}
+
+/* Opening: shorter, and once per visit (owner, 25 Dec 2026). Same look, new clock: from first
+   paint to the overlay gone is 1.5s (it was 4.05s). Only durations and delays change here; the
+   letter delays are inline in src/app/page.tsx. If you retime it, keep the end of this first
+   line (delay + duration) at 1.6s or less and update OPENING_PLAY_MS in src/utils/opening.ts. */
+.ns-opening{animation:nsOpeningOut .35s ease 1.15s forwards}
+.ns-opening__shape--a{animation-duration:.7s;animation-delay:.02s}
+.ns-opening__shape--b{animation-duration:.7s;animation-delay:.06s}
+.ns-opening__shape--c{animation-duration:.66s;animation-delay:.1s}
+.ns-opening__shape--d{animation-duration:.62s;animation-delay:.14s}
+.ns-opening__ghost{animation-duration:.9s;animation-delay:.08s}
+.ns-opening__mark{animation-duration:.55s;animation-delay:.3s}
+.ns-opening__name span,.ns-opening__name b{animation-duration:.28s}
+.ns-opening__tag{animation-duration:.25s;animation-delay:.84s}
+.ns-opening__line i{animation-duration:1s;animation-delay:.08s}
+/* Already played in this browser session: no overlay at all. html.ns-opened is set before first
+   paint by the inline script in src/app/page.tsx (a later full load of the home page) and by
+   src/components/OpeningOnce.tsx (coming back to the home page by a link inside the site). */
+html.ns-opened .ns-opening{display:none}
 
 /* Finder result special appear (2026-12-19, sumair) */
 .ns-finder__result--pop{animation:nsFinderPop .9s cubic-bezier(.2,1.25,.3,1) both;transform-origin:top center}

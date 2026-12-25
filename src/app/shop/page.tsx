@@ -12,7 +12,9 @@ import { useVehicle } from "@/context/VehicleContext";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
-type SortKey = "featured" | "price-asc" | "price-desc" | "rating" | "name-asc" | "name-desc";
+// No "Highest Rated": products carry no rating (owner, 25 Dec 2026), so that order ranked nothing.
+// An old link with ?sort=rating falls back to the default order.
+type SortKey = "featured" | "price-asc" | "price-desc" | "name-asc" | "name-desc";
 
 const SORT_OPTIONS: { id: SortKey; label: string }[] = [
   { id: "name-asc", label: "Alphabetically, A-Z" },
@@ -20,7 +22,6 @@ const SORT_OPTIONS: { id: SortKey; label: string }[] = [
   { id: "featured", label: "Featured & Best Sellers" },
   { id: "price-asc", label: "Price: Low to High" },
   { id: "price-desc", label: "Price: High to Low" },
-  { id: "rating", label: "Highest Rated" },
 ];
 
 const fmt = (n: number) => n.toLocaleString("en-PK");
@@ -75,7 +76,7 @@ function ShopContent() {
   // category ids fall back to all products. Vehicle fitment params from the
   // homepage finder are honoured too.
   useEffect(() => {
-    if (sortParam && ["featured", "price-asc", "price-desc", "rating", "name-asc", "name-desc"].includes(sortParam)) {
+    if (sortParam && ["featured", "price-asc", "price-desc", "name-asc", "name-desc"].includes(sortParam)) {
       setSortBy(sortParam as SortKey);
     }
     if (compatibleParam === "true" || (makeParam && modelParam)) {
@@ -113,10 +114,14 @@ function ShopContent() {
   const clearSearch = () => clearParams("search");
 
   // Active socket from ?socket= (homepage socket chips). Base set = category ∩ socket.
-  const activeSocket = useMemo(
-    () => (socketParam ? socketParam.toUpperCase() : null),
-    [socketParam]
-  );
+  // A socket that no product is sold in is no filter at all. The home page had an H7 button
+  // until 25 Dec 2026, so old /shop?socket=H7 links exist: they now show the full list, not an
+  // empty page that says the showroom "may have it in stock".
+  const activeSocket = useMemo(() => {
+    if (!socketParam) return null;
+    const socket = socketParam.toUpperCase();
+    return ACTIVE_PRODUCTS_DATA.some((p) => productMatchesSocket(p, socket)) ? socket : null;
+  }, [socketParam]);
   const baseProducts = useMemo(() => {
     if (!activeSocket) return categoryProducts;
     return categoryProducts.filter((p) => productMatchesSocket(p, activeSocket));
@@ -149,7 +154,6 @@ function ShopContent() {
       const priceB = b.salePrice || b.price;
       if (sortBy === "price-asc") return priceA - priceB;
       if (sortBy === "price-desc") return priceB - priceA;
-      if (sortBy === "rating") return b.rating - a.rating;
       if (sortBy === "name-asc") return a.name.localeCompare(b.name);
       if (sortBy === "name-desc") return b.name.localeCompare(a.name);
       // Default: featured first

@@ -1,16 +1,18 @@
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { ArrowRight, Clock, MapPin, Navigation, Phone, Star } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { GoogleRating } from "@/components/GoogleRating";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
 /**
  * WALK IN TODAY (Night Showroom dark band, 2026-12-07): showroom photo with
- * the address plaque, info list, Call / WhatsApp / Get directions, and the
+ * the address plaque, info list (address, hours, phone, the shop's Google
+ * rating), Call / WhatsApp / Get directions, and the
  * live Google map inside the map frame (the whole frame opens Google Maps).
  * Every fact comes from src/config/business.ts.
  */
-const { address, phone, phoneRaw, whatsapp, whatsappRaw, googleMapsUrl, googleMapsEmbed, openingHours } = BUSINESS_CONFIG;
+const { address, phone, phoneRaw, whatsapp, whatsappRaw, googleMapsUrl, googleMapsEmbed, openingHours, reviews } = BUSINESS_CONFIG;
 
 const visitWhatsAppUrl = `https://wa.me/${whatsappRaw}?text=${encodeURIComponent(
   "Assalam-o-Alaikum Hasnain Auto, I want to visit your shop in Saddar. Please share location."
@@ -88,6 +90,16 @@ export const ContactSection: React.FC = () => {
                 </span>
               </div>
             </li>
+            {/* The shop's Google rating, with a link to the reviews (numbers: business.ts). */}
+            {reviews && (
+              <li>
+                <Star className="ns-i" aria-hidden="true" />
+                <div>
+                  <b>{reviews.label} rating</b>
+                  <GoogleRating as="span" />
+                </div>
+              </li>
+            )}
           </ul>
 
           <div className="ns-walkin__cta">

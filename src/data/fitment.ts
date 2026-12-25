@@ -181,6 +181,11 @@ export function coversYear(spec: VehicleSpec, year: number): boolean {
   return year >= from && year <= to;
 }
 
+/**
+ * The first headlight socket of the record that the shop sells kits in (the home page
+ * finder links "View matching LEDs" to it). A car whose own socket the shop has no kit
+ * for gives undefined, and the finder then links to the "fits my car" list instead.
+ */
 export function firstSocket(spec?: VehicleSpec): string | undefined {
-  return spec?.headlight.match(/H4|H11|9005|9006|H7/)?.[0];
+  return spec?.headlight.match(/H4|H11|9005|9006/)?.[0];
 }

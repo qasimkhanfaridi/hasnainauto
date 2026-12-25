@@ -48,14 +48,6 @@ const SOCKET_OPTIONS: SocketOption[] = [
     lumens: "16,000 LM",
   },
   {
-    socket: "H7",
-    name: "H7 Projector",
-    popularCars: "Changan Alsvin, Sonata, Elantra, European",
-    badge: "Precision Cutoff",
-    wattage: "130W Pair",
-    lumens: "20,000 LM",
-  },
-  {
     socket: "D-Series",
     name: "D1S / D2S / D4S",
     popularCars: "OEM HID Xenon to 100% Direct LED Upgrade",
@@ -89,7 +81,7 @@ export const SocketFinderBar: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 dark:bg-red-500/20 text-red-brand text-xs font-bold uppercase tracking-widest mb-2">
               <Zap className="w-3.5 h-3.5 fill-red-brand" />
-              <span>H4 · H11 · 9005 · H7 Fitment Guide</span>
+              <span>H4 · H11 · 9005 · 9006 Fitment Guide</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-carbon-900 dark:text-white uppercase tracking-tight">
               SHOP BY BULB SOCKET & SIZE

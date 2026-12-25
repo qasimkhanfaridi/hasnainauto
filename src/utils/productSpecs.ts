@@ -18,8 +18,12 @@ export function getProductSpecChips(product: Product, max = 3): string[] {
   return chips.slice(0, max);
 }
 
-/** The headlight sockets the shop sells kits in, in the order they are offered. */
-export const HEADLIGHT_SOCKETS = ["H4", "H11", "9005", "9006", "H7"] as const;
+/**
+ * The headlight sockets the shop sells kits in, in the order they are offered.
+ * No kit comes in the H7 socket (owner, 25 Dec 2026), so it is not in this list.
+ * Add a socket here only when a kit is really sold in it.
+ */
+export const HEADLIGHT_SOCKETS = ["H4", "H11", "9005", "9006"] as const;
 
 /**
  * The headlight sockets ONE kit is sold in, read from its "Socket" specification
@@ -27,8 +31,8 @@ export const HEADLIGHT_SOCKETS = ["H4", "H11", "9005", "9006", "H7"] as const;
  * socket (T10, festoon, light bars) give an empty list.
  *
  * One reading for the product page's socket choices, the product card, the quick
- * view and the hot deals. Until 22 Dec 2026 the product page offered all five
- * sockets on every kit, so an H4-only kit could be ordered in 9005; the owner's
+ * view and the hot deals. Until 22 Dec 2026 the product page offered every
+ * socket on every kit, so an H4-only kit could be ordered in 9005; the owner's
  * rule is that a kit is offered only in the sockets it really comes in. To change
  * what a kit comes in, edit its "Socket" specification in src/data/products.ts.
  */
@@ -62,6 +66,5 @@ export function productMatchesSocket(product: Product, socket: string): boolean 
   if (q === "H11") return haystack.includes("H11");
   if (q === "9005") return haystack.includes("9005") || haystack.includes("HB3");
   if (q === "9006") return haystack.includes("9006") || haystack.includes("HB4");
-  if (q === "H7") return haystack.includes("H7");
   return haystack.includes(q);
 }

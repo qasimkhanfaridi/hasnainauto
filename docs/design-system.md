@@ -18,7 +18,7 @@ Adopted 2026-12-06. The source of truth for the look is **`src/app/showroom.css`
 ## Where the build differs from the spec
 
 - **Scroll reveals stay.** The spec says not to hide content behind scroll-triggered reveals (that rule was for the static mockup). The site keeps its small reveal system (`src/components/ScrollReveal.tsx`, `data-reveal`): content is server-rendered visible, anything on screen is never hidden, and it is off for reduced motion.
-- **Ratings.** The spec says no stars. The site shows a small monochrome rating row only on products whose data has reviews (`reviewCount > 0`); it never invents one. The owner confirmed on 2026-12-07 that the review counts in the product data are real (they can be cross-checked against the shop's Google Maps reviews).
+- **Ratings.** The spec says no stars. No product shows stars or a review count: on 2026-12-25 the owner had the product ratings removed, so every product has `rating: 0` and `reviewCount: 0`. The small monochrome rating row still exists in the code and shows only when a product's data has reviews (`reviewCount > 0`); do not fill it in unless the reviews can be read on the product page. What the site shows instead is the shop's own Google rating, as one sentence with a link to the reviews: `src/components/GoogleRating.tsx` (`.ns-grate`), numbers and the date they were read in `src/config/business.ts` (`reviews`). It appears in the Reviews block of every product page and as a row of the "Walk in today" info list (home and contact). It is text only, never structured data.
 - **Header search** is a button that opens the search modal, styled as the search field.
 - **Carousels** (hero, hot deals) stack their slides in one grid cell and cross-fade (`.ns-hero__slide`, `.ns-deal__slide`).
 - **Extra shared pieces** for the inner pages are at the bottom of `showroom.css`: `.ns-pagehd`, `.ns-crumbs`, `.ns-h1`, `.ns-panel`, `.ns-card`, `.ns-input` / `.ns-textarea`, `.ns-opt`, `.ns-fchip`, `.ns-stepper`, `.ns-table`, `.ns-assure`, `.ns-buybar`, `.ns-steps`, `.ns-radio`, `.ns-empty`, `.ns-sheet`, `.ns-modal`, `.ns-grid`, `.ns-pcard--compact`.
@@ -384,6 +384,7 @@ All motion is CSS, `transform` and `opacity` only, inside `@media (prefers-reduc
 | Drawers | `translateX`, scrim opacity | 300ms `cubic-bezier(.2,.8,.2,1)`, scrim 250ms ease |
 | Mega menu | opacity + `translateY(-8px)` | 180ms ease |
 | Hot deals / hero slides | cross-fade (opacity) between stacked slides | 250ms / 500ms ease |
+| Home opening overlay (`.ns-opening`) | shapes meet, HA mark, name letters, tag, then the overlay fades | 1.5s in all, once per browser session (`html.ns-opened` removes it; `src/utils/opening.ts`); off for reduced motion |
 
 Carousels: hero advances every 6s, hot deals every 5s; both pause on hover, focus and touch, and never auto-advance under reduced motion (prev/next and dots still work). Build the hot-deal box as five stacked slides in one grid cell so the box never changes height and the next photo is already decoded; the mockup swaps the text and image in place and shows hero slide 1 only.
 
@@ -437,6 +438,6 @@ Contrast pairs checked (WCAG 2.1 ratio):
 - Do not use white text on WhatsApp green, or `#E10600` text on black.
 - Do not animate shadows, filters, width/height or background-position; no `backdrop-filter` or blur.
 - Do not add amber/gold, gradients on wells, or more glows: LED light appears once per section (the DRL bar) plus the hero flares.
-- Do not add stars, review counts, countdowns, "limited time", stock warnings, customer numbers or any claim beyond the approved trust facts. Poshish may show its warranty only as written in the product data (`warranty`, currently "5-Year Warranty on Stitching & Fitting"; owner approved 2026-12-07).
+- Do not add stars, review counts, countdowns, "limited time", stock warnings, customer numbers or any claim beyond the approved trust facts. The one rating on the site is the shop's Google rating line (`GoogleRating.tsx`, see "Ratings" above): do not copy its numbers anywhere else or put them into structured data. Poshish may show its warranty only as written in the product data (`warranty`, currently "5-Year Warranty on Stitching & Fitting"; owner approved 2026-12-07).
 - Do not show a discount badge or struck price unless the product has a real old price.
 - Do not hide content behind scroll-triggered reveals.

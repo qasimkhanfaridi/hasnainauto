@@ -136,4 +136,4 @@ export const LED_SERIES_LINES: LedSeriesLine[] = [
   },
 ];
 
-export const LED_SOCKET_FILTERS = ["H4", "H11", "9005", "9006", "H7"] as const;
+export const LED_SOCKET_FILTERS = ["H4", "H11", "9005", "9006"] as const;
