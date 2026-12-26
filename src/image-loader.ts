@@ -8,7 +8,9 @@
 // which are never changed. src/data/image-opt-manifest.json lists the images that have copies;
 // anything else (a new photo not converted yet, remote URLs) is served as-is.
 //
-// After adding or replacing a photo, re-run: python scripts/make_img_opt.py ., or the new photo is served full size.
+// After adding a photo, re-run: python scripts/make_img_opt.py ., or the new photo is served full size.
+// Existing copies are kept (some were made lighter by hand); use --force only when a photo was
+// replaced under the same file name, or delete that photo's three copies and run it again.
 import manifest from "./data/image-opt-manifest.json";
 
 const AVAILABLE = new Set<string>(manifest.images);

@@ -5,6 +5,7 @@ import { Banknote, Clock, MapPin, Phone } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { NAV_GROUPS } from "@/config/navigation";
 import { Slashes, WhatsAppIcon } from "@/components/ui/icons";
+import { SocialLinks } from "@/components/SocialLinks";
 
 /*
  * Site footer, Night Showroom (2026-12-07): spec docs/design-system.md
@@ -118,6 +119,12 @@ export const Footer: React.FC = () => {
                 <a href={`tel:${BUSINESS_CONFIG.phoneRaw}`}>Call {PHONE_LOCAL}</a>
               </li>
             </ul>
+            {/* The shop's social accounts (business.ts, social) */}
+            <h3 className="ns-ftr__follow">
+              <Slashes />
+              Follow us
+            </h3>
+            <SocialLinks />
           </div>
         </div>
 

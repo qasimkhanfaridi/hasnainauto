@@ -7,6 +7,7 @@ import {
   type Product,
 } from "@/data/products";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { ogImage } from "@/config/seo";
 import { POSHISH_MADE_TO_ORDER_PHRASE } from "@/utils/poshish";
 import {
   COLLECTION_SLUGS,
@@ -24,12 +25,14 @@ import {
  * fees, warranties beyond the product data, "best", ratings).
  *
  * Titles: "<what people search> Price in Pakistan | Hasnain Auto", 60 characters or less.
+ * Seat covers, car covers and floor mats name Rawalpindi in the title (audit 26 Dec 2026: only
+ * the home and contact titles named the shop's city).
  * Meta descriptions: 120-155 characters. Intro (lead + body): 150-300 words.
  * URLs and the old ?category= ids live in src/app/collections/collection-urls.ts.
  */
 
 /** Date the collection copy last changed (sitemap lastmod). Update it when you edit the copy. */
-export const COLLECTIONS_COPY_UPDATED = "2026-12-25";
+export const COLLECTIONS_COPY_UPDATED = "2026-12-26";
 
 export interface CollectionFaq {
   q: string;
@@ -58,7 +61,8 @@ export interface CollectionPage {
   maxPrice: number;
   /** "Rs 650 to Rs 1,250", or one price when they are all the same. */
   priceRange: string;
-  image: { url: string; alt: string };
+  /** Link-preview picture: the 1200x630 copy of the first product's photo (ogImage in src/config/seo.ts). */
+  image: { url: string; alt: string; width?: number; height?: number };
 }
 
 /* ------------------------------------------------------------------ helpers */
@@ -222,7 +226,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       name: "Car Poshish & Seat Covers",
       h1: "Car Poshish & Seat Covers",
       aboutTitle: "Car poshish (custom seat covers)",
-      titleStem: "Car Poshish & Seat Covers Price in Pakistan",
+      titleStem: "Car Poshish & Seat Covers Price in Rawalpindi",
       description: `Custom car poshish (seat covers) in ${grades.length} grades, ${c.range} a set for hatchbacks and sedans. Fitted in ${address.area}, ${address.city}. COD Pakistan.`,
       lead: `Custom car poshish (seat covers) from our own workshop, made for your exact car and fitted at ${SHOP}. Choose from ${num(grades.length)} grades, from plain leatherite to nappa-style leather, each with one price for a hatchback and one for a sedan: ${c.range} a set.`,
       body: [
@@ -266,7 +270,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       name: "Car Top Covers",
       h1: "Car Top Covers",
       aboutTitle: "Fabrics and sizes",
-      titleStem: "Car Top Cover (Parachute) Price in Pakistan",
+      titleStem: "Car Top Cover (Parachute) Price in Rawalpindi",
       description: `Car top cover (body cover) tailored to your car, ${c.range}. Parachute, microfiber and fleece-lined fabrics, mirror pockets, driver zip. COD Pakistan.`,
       lead: `A car top cover (body cover) tailored to your car, with mirror pockets, a driver-side zip and elastic front and rear hems, from ${SHOP}. Price: ${c.range}.`,
       body: [
@@ -302,7 +306,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       name: "5D & TPE Floor Mats",
       h1: "5D & TPE Car Floor Mats",
       aboutTitle: "5D or TPE mats",
-      titleStem: "TPE & 5D Car Floor Mats Price in Pakistan",
+      titleStem: "TPE & 5D Car Floor Mats Price in Rawalpindi",
       description: `5D molded and TPE (TP) car floor mats, ${c.range}. Deep-dish, washable, made for your car model. Cash on delivery across Pakistan.`,
       lead: `All-weather car floor mats in two types, 5D molded mats and heavy-duty TPE mats (thermoplastic elastomer, also called TP mats), at ${c.range}, from ${SHOP}.`,
       body: [
@@ -668,7 +672,7 @@ const buildPage = (slug: CollectionSlug): CollectionPage | null => {
     minPrice: ctx.min,
     maxPrice: ctx.max,
     priceRange: ctx.range,
-    image: { url: first.images[0], alt: `${copy.h1} at Hasnain Auto, ${address.area}, ${address.city}` },
+    image: ogImage(slug, first.images[0], `${copy.h1} at Hasnain Auto, ${address.area}, ${address.city}`),
   };
 };
 

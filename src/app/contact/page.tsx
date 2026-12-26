@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Phone, MapPin } from "lucide-react";
+import { CheckCircle2, Phone, MapPin, Share2 } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { ContactSection } from "@/components/ContactSection";
+import { SocialLinks } from "@/components/SocialLinks";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
 const SERVICES: { value: string; label: string }[] = [
@@ -214,6 +215,13 @@ export default function ContactPage() {
                 <div>
                   <span className="ns-label">Store location</span>
                   <span>{BUSINESS_CONFIG.address.full}</span>
+                </div>
+              </li>
+              <li>
+                <Share2 className="ns-i" aria-hidden="true" />
+                <div>
+                  <span className="ns-label">Follow us</span>
+                  <SocialLinks />
                 </div>
               </li>
             </ul>

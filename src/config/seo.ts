@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ogManifest from "@/data/og-image-manifest.json";
 
 /** The picture WhatsApp, Facebook and other apps show for a link to the site, on every page
  *  that does not set its own (home, shop, contact...). It is a 1200x630 crop of the hero
@@ -14,6 +15,23 @@ export const DEFAULT_OG_IMAGE = {
   alt: "Red Honda Civic with LED headlights on in the Hasnain Auto showroom, Saddar Rawalpindi",
 };
 
+type PageImage = { url: string; alt: string; width?: number; height?: number };
+
+/**
+ * The link-preview picture of a product or collection page: public/og/<slug>.jpg, 1200x630 and
+ * under about 200 KB, made by scripts/make_og_images.py from the page's first photo (the whole
+ * photo on a dark background, so a tall photo is not cut). Before, these pages gave the
+ * full-size photo itself, up to 1.2 MB. The copy is used only while it was made from `photo`
+ * (src/data/og-image-manifest.json); a new product, or a changed first photo, gives the photo
+ * itself until the script is run again.
+ */
+const OG_COPIES: Record<string, string> = ogManifest.images;
+export function ogImage(slug: string, photo: string, alt: string): PageImage {
+  return OG_COPIES[slug] === photo
+    ? { url: `/og/${slug}.jpg`, width: ogManifest.width, height: ogManifest.height, alt }
+    : { url: photo, alt };
+}
+
 /** Appended to every page title by the root layout template ("%s | Hasnain Auto").
  *  Keep "<page title> | Hasnain Auto" at 60 characters or less, so the page part
  *  gets at most 45 (SEO audit 8 Dec 2026, HA-10). */
@@ -27,7 +45,7 @@ type PageMetaInput = {
   path: string;
   /** Full <title> override, used where the brand is already in the title. */
   absoluteTitle?: string;
-  image?: { url: string; alt: string };
+  image?: PageImage;
 };
 
 /**
@@ -37,7 +55,7 @@ type PageMetaInput = {
  */
 export function pageMeta({ title, description, path, absoluteTitle, image }: PageMetaInput): Metadata {
   const fullTitle = absoluteTitle ?? `${title}${TITLE_SUFFIX}`;
-  const images = [image ? { url: image.url, alt: image.alt } : DEFAULT_OG_IMAGE];
+  const images = [image ?? DEFAULT_OG_IMAGE];
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
@@ -55,7 +73,7 @@ export function pageMeta({ title, description, path, absoluteTitle, image }: Pag
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: images.map((i) => i.url),
+      images,
     },
   };
 }

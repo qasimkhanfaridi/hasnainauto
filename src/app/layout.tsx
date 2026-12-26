@@ -190,8 +190,9 @@ export default function RootLayout({
         ],
         "sameAs": [
           BUSINESS_CONFIG.social.facebook,
-          BUSINESS_CONFIG.social.tiktok,
           BUSINESS_CONFIG.social.instagram,
+          BUSINESS_CONFIG.social.tiktok,
+          BUSINESS_CONFIG.social.youtube,
           "https://www.google.com/search?kgmid=/g/11jhy2vn7_",
         ],
         "slogan": "Pakistan's Trusted Custom Car Poshish & Auto Accessories — COD All Pakistan",

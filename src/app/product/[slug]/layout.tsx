@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PRODUCTS_DATA, SEAT_COVER_QUALITIES, type Product } from "@/data/products";
-import { pageMeta, TITLE_SUFFIX } from "@/config/seo";
+import { ogImage, pageMeta, TITLE_SUFFIX } from "@/config/seo";
 
 type ProductLayoutProps = {
   children: React.ReactNode;
@@ -245,7 +245,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     title,
     description: seoDescription(product),
     path: `/product/${params.slug}/`,
-    image: product.images[0] ? { url: product.images[0], alt: product.name } : undefined,
+    image: product.images[0] ? ogImage(product.slug, product.images[0], product.name) : undefined,
   });
 
   return {

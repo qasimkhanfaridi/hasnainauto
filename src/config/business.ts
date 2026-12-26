@@ -18,8 +18,9 @@ export interface BusinessConfig {
   whatsappRaw: string; // for wa.me links
   social: {
     facebook: string;
-    tiktok: string;
     instagram: string;
+    tiktok: string;
+    youtube: string;
   };
   googleMapsUrl: string;
   googleMapsEmbed: string;
@@ -112,10 +113,14 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   phoneRaw: "+923125127096",
   whatsapp: "+92 312 5127096",
   whatsappRaw: "923125127096",
+  // The shop's own accounts (26 Dec 2026). The footer and the contact page show them as
+  // "Follow us" (src/components/SocialLinks.tsx) and the structured data in src/app/layout.tsx
+  // lists them in sameAs.
   social: {
-    facebook: "https://facebook.com/hasnainautodecoration",
-    tiktok: "https://tiktok.com/@hasnainautodecoration",
-    instagram: "https://instagram.com/hasnainauto.pk",
+    facebook: "https://www.facebook.com/profile.php?id=61556312902272",
+    instagram: "https://www.instagram.com/hasnain_auto_716/",
+    tiktok: "https://www.tiktok.com/@hasnain.naeem857",
+    youtube: "https://www.youtube.com/@hasnainautodecoration4781",
   },
   // The shop's own Google Maps listing (link, embedded map and coordinates taken from the
   // listing on 25 Dec 2026). Before, the link was a text search for the market, the map showed

@@ -19,11 +19,12 @@ import { COLLECTION_PAGES, COLLECTIONS_COPY_UPDATED } from "@/data/collections-s
 /**
  * Date of the last release that changed something every page shows (top bar, footer, the shop
  * details in the structured data). 25 Dec 2026: opening hours, delivery charge, map and
- * coordinates. The four fixed pages with no date of their own use it.
+ * coordinates. 26 Dec 2026: the "Follow us" row in the footer and the shop's accounts in the
+ * structured data. The four fixed pages with no date of their own use it.
  */
-const SITE_UPDATED = "2026-12-25";
+const SITE_UPDATED = "2026-12-26";
 /** Date the product pages last changed (products.ts data or the product page). Bump it when you change products. */
-const PRODUCTS_UPDATED = "2026-12-25";
+const PRODUCTS_UPDATED = "2026-12-26";
 /** A later date for a single product when only that product changes: slug -> "YYYY-MM-DD". */
 const PRODUCT_UPDATED: Readonly<Record<string, string>> = {
   "liu-hjg-projector-fog-lights-4-lens": "2026-12-26",

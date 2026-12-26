@@ -48,9 +48,14 @@ import { ProductCard } from "@/components/ProductCard";
 import { ProductFitmentVerifier } from "@/components/ProductFitmentVerifier";
 import { GoogleRating } from "@/components/GoogleRating";
 import { QuickCodModal } from "@/components/QuickCodModal";
+import { ShareLine } from "@/components/ShareLine";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
 const fmt = (n: number) => n.toLocaleString("en-PK");
+
+// How long a tap on the video thumbnail counts as "play it when the slide arrives" (ms). The
+// animated scroll to the slide takes well under a second.
+const VIDEO_ASK_MS = 3000;
 
 // The 14-point warranty policy (sumair's decision, 2026-11-20). Not shown on
 // poshish products: these points are about sealed LED packaging. Poshish shows
@@ -361,6 +366,20 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const slideCount = gallerySlides.length;
   const activeSlide = gallerySlides[activeImageIndex];
   const onVideoSlide = !!activeSlide && activeSlide.kind === "video";
+  // The video is not downloaded with the page (preload="none", no autoplay; one file is 8 MB):
+  // it starts when the visitor taps its thumbnail or presses play, and pauses on another slide.
+  // The tap is remembered for a moment (videoAskedAt): the scroll to the slide is animated, and
+  // while it runs onTrackScroll makes the old photo the active slide again, which pauses the
+  // video. So it is started again when the video slide becomes the active one. A visitor who
+  // only swipes onto the slide never tapped the thumbnail: poster and play control, no download.
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoAskedAt = useRef(0);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!onVideoSlide) video.pause();
+    else if (Date.now() - videoAskedAt.current < VIDEO_ASK_MS) video.play()?.catch(() => {});
+  }, [onVideoSlide]);
 
   // The main photo is a scroll-snap track: swipe on phones, arrows from 1024.
   const trackRef = useRef<HTMLDivElement>(null);
@@ -547,6 +566,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   // Delivery rule (owner, 22 Dec 2026: free from Rs 3,000, otherwise Rs 250), applied to the lowest price on offer.
   const shippingBasePrice = poshGrade ? Math.min(poshGrade.hatchbackPrice, poshGrade.sedanPrice) : baseUnitPrice;
 
+  // "Share with a friend" line: the price as this page shows it. Poshish has two prices per
+  // set, so "from" the lower one.
+  const sharePrice = poshGrade
+    ? `from Rs ${fmt(Math.min(poshGrade.hatchbackPrice, poshGrade.sedanPrice))}`
+    : `Rs ${fmt(baseUnitPrice)}`;
+
   // Product JSON-LD Structured Data (absolute image URLs, SKU, Seller & PK Shipping)
   const productJsonLd = {
     "@context": "https://schema.org/",
@@ -603,7 +628,9 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
             "merchantReturnDays": RETURN_DAYS,
             "returnMethod": "https://schema.org/ReturnByMail",
-            "returnFees": "https://schema.org/ReturnShippingFees",
+            // The customer pays the return shipping (RETURN_POINTS). ReturnShippingFees would mean
+            // the shop charges a fee and needs its amount (Google's return policy guide).
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
           },
     },
     // Only published when the product has real reviews; a 0-review rating is invalid markup.
@@ -670,7 +697,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     {gallerySlides.map((slide, sIdx) =>
                       slide.kind === "video" ? (
                         <div key={sIdx} className="ns-gal__slide" aria-label={`Video ${sIdx + 1} of ${slideCount}`}>
-                          <video src={product.video} poster={product.images[0]} autoPlay muted loop playsInline controls />
+                          <video ref={videoRef} src={product.video} poster={product.images[0]} preload="none" muted loop playsInline controls />
                         </div>
                       ) : (
                         <div key={sIdx} className="ns-gal__slide" aria-label={`Photo ${sIdx + 1} of ${slideCount}`}>
@@ -729,7 +756,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                         key={sIdx}
                         type="button"
                         className={`ns-thumb${activeImageIndex === sIdx ? " is-on" : ""}`}
-                        onClick={() => goTo(sIdx)}
+                        onClick={() => {
+                          // Before goTo: the effect that starts the video reads it.
+                          videoAskedAt.current = slide.kind === "video" ? Date.now() : 0;
+                          goTo(sIdx);
+                          if (slide.kind === "video") videoRef.current?.play()?.catch(() => {});
+                        }}
                         aria-label={slide.kind === "video" ? "Show video" : `Show photo ${sIdx + 1}`}
                         aria-current={activeImageIndex === sIdx ? "true" : undefined}
                       >
@@ -1020,6 +1052,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     </>
                   )}
                 </div>
+
+                {/* Share with a friend: no phone number in this link, it is not an order to the shop */}
+                <ShareLine
+                  text={`${product.name}, ${sharePrice}`}
+                  url={`${BUSINESS_CONFIG.meta.siteUrl}/product/${product.slug}/`}
+                />
 
                 {/* Assurance: the approved LED facts (canbus + free fitting/calibration only on
                     headlight kits); poshish shows its own warranty from the product data (owner
