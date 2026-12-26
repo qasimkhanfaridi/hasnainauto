@@ -402,9 +402,15 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxZoomed, setLightboxZoomed] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  // The original file (about 1 MB) is asked for only when the visitor zooms: this is the photo it was
+  // asked for, and whether it has arrived. Until then the fitted copy is shown, also when zoomed.
+  const [zoomSrcIndex, setZoomSrcIndex] = useState<number | null>(null);
+  const [zoomSharp, setZoomSharp] = useState(false);
   const openLightbox = (imgIdx: number) => {
     setLightboxIndex(imgIdx);
     setLightboxZoomed(false);
+    setZoomSrcIndex(null);
+    setZoomSharp(false);
     setLightboxOpen(true);
   };
   const [zoomPan, setZoomPan] = useState({ x: 50, y: 50 });
@@ -413,6 +419,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const closeLightbox = () => {
     setLightboxOpen(false);
     setLightboxZoomed(false);
+    setZoomSrcIndex(null);
+    setZoomSharp(false);
   };
 
   useEffect(() => {
@@ -421,10 +429,14 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowRight") {
         setLightboxZoomed(false);
+        setZoomSrcIndex(null);
+        setZoomSharp(false);
         setLightboxIndex((i) => (i + 1) % imageCount);
       }
       if (e.key === "ArrowLeft") {
         setLightboxZoomed(false);
+        setZoomSrcIndex(null);
+        setZoomSharp(false);
         setLightboxIndex((i) => (i - 1 + imageCount) % imageCount);
       }
     };
@@ -1324,31 +1336,45 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 }
                 if (!lightboxZoomed) {
                   setZoomPan({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
+                  if (zoomSrcIndex !== lightboxIndex) {
+                    setZoomSharp(false);
+                    setZoomSrcIndex(lightboxIndex);
+                  }
                 }
                 setLightboxZoomed((z) => !z);
               }}
             >
-              <Image
-                ref={fittedImgRef}
-                src={product.images[lightboxIndex] || product.images[0]}
-                alt={product.name}
-                fill
-                className="object-contain pointer-events-none"
-                sizes="100vw"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={product.images[lightboxIndex] || product.images[0]}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+              {/* One box carries the zoom, so the fitted copy and the sharp file always move together. */}
+              <div
+                className="absolute inset-0 pointer-events-none"
                 style={{
                   transform: `scale(${lightboxZoomed ? 2 : 1})`,
                   transformOrigin: `${zoomPan.x}% ${zoomPan.y}%`,
-                  opacity: lightboxZoomed ? 1 : 0,
-                  transition: "transform 250ms ease, opacity 150ms ease",
+                  transition: "transform 250ms ease",
                 }}
-              />
+              >
+                <Image
+                  ref={fittedImgRef}
+                  src={product.images[lightboxIndex] || product.images[0]}
+                  alt={product.name}
+                  fill
+                  className="object-contain pointer-events-none"
+                  sizes="100vw"
+                />
+                {zoomSrcIndex === lightboxIndex && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={lightboxIndex}
+                    src={product.images[lightboxIndex] || product.images[0]}
+                    alt=""
+                    aria-hidden="true"
+                    onLoad={() => setZoomSharp(true)}
+                    onError={() => setZoomSrcIndex(null)}
+                    className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+                    style={{ opacity: lightboxZoomed && zoomSharp ? 1 : 0, transition: "opacity 150ms ease" }}
+                  />
+                )}
+              </div>
             </div>
 
             {imageCount > 1 && (
@@ -1357,6 +1383,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   type="button"
                   onClick={() => {
                     setLightboxZoomed(false);
+                    setZoomSrcIndex(null);
+                    setZoomSharp(false);
                     setLightboxIndex((i) => (i - 1 + imageCount) % imageCount);
                   }}
                   className="grid h-11 w-11 place-items-center rounded-full text-neutral-800"
@@ -1371,6 +1399,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   type="button"
                   onClick={() => {
                     setLightboxZoomed(false);
+                    setZoomSrcIndex(null);
+                    setZoomSharp(false);
                     setLightboxIndex((i) => (i + 1) % imageCount);
                   }}
                   className="grid h-11 w-11 place-items-center rounded-full text-neutral-800"
