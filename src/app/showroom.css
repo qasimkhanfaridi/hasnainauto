@@ -1668,3 +1668,42 @@ html.ns-opened .ns-opening{display:flex}
 /* Opening logo smaller (2026-12-28, sumair) */
 .ns-opening__logo{width:110px;height:110px}
 @media(max-width:600px){.ns-opening__logo{width:92px;height:92px}}
+
+
+/* Opening more shashka, longer timing (2026-12-29, sumair) */
+.ns-opening{animation:nsOpeningOut .7s ease 4.9s forwards}
+.ns-opening__shape--a{animation-duration:2.6s}
+.ns-opening__shape--b{animation-duration:2.6s}
+.ns-opening__shape--c{animation-duration:2.5s}
+.ns-opening__shape--d{animation-duration:2.4s}
+.ns-opening__ghost{animation-duration:3.6s}
+.ns-opening__logo{animation-duration:2.2s;animation-delay:1.15s}
+.ns-opening__name span,.ns-opening__name b{animation-duration:.7s}
+.ns-opening__tag{animation-delay:3.7s}
+.ns-opening__line i{animation-duration:4.2s}
+.ns-opening__ring{position:absolute;width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,70,60,.75);opacity:0;animation:nsRing 2.4s ease-out 1.35s both}
+.ns-opening__ring--2{animation-delay:1.85s;border-color:rgba(255,255,255,.55)}
+@keyframes nsRing{0%{transform:scale(.55);opacity:0}25%{opacity:1}100%{transform:scale(2.5);opacity:0}}
+.ns-opening__spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 18px 5px rgba(255,60,50,.8);opacity:0}
+.ns-opening__spark--a{animation:nsSparkA 2.2s ease 1.5s both}
+.ns-opening__spark--b{animation:nsSparkB 2.2s ease 1.65s both}
+.ns-opening__spark--c{animation:nsSparkC 2.2s ease 1.8s both}
+@keyframes nsSparkA{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(-190px,-130px) scale(1);opacity:0}}
+@keyframes nsSparkB{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(200px,-90px) scale(1);opacity:0}}
+@keyframes nsSparkC{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(40px,180px) scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ns-opening{display:none}}
+
+
+/* Opening BIG DHAMAKA (2026-12-29, sumair) */
+.ns-opening{background:radial-gradient(circle at 50% 42%,#7a0909,#160202 55%,#000 78%)}
+.ns-opening::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 12deg,rgba(255,40,30,.16) 12deg 18deg,transparent 18deg 42deg,rgba(255,255,255,.08) 42deg 46deg,transparent 46deg 78deg,rgba(255,40,30,.16) 78deg 84deg,transparent 84deg 360deg);animation:nsRays 7s linear both;pointer-events:none}
+.ns-opening::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:nsFlash .55s ease 1.28s both;pointer-events:none}
+@keyframes nsRays{from{transform:rotate(0) scale(.8);opacity:0}18%{opacity:1}to{transform:rotate(115deg) scale(1.15);opacity:.55}}
+@keyframes nsFlash{0%{opacity:0}35%{opacity:.92}100%{opacity:0}}
+.ns-opening__logo{animation:nsDhamakaLogo 2.6s cubic-bezier(.16,1.35,.3,1) 1.05s both;box-shadow:0 0 0 4px #fff,0 0 90px 22px rgba(255,30,20,.75)}
+@keyframes nsDhamakaLogo{0%{transform:scale(.08) rotate(-160deg);opacity:0}42%{transform:scale(1.75) rotate(10deg);opacity:1}62%{transform:scale(.82) rotate(-5deg)}82%{transform:scale(1.14) rotate(2deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.ns-opening__ring{width:190px;height:190px;border-width:4px}
+.ns-opening__spark{width:11px;height:11px;box-shadow:0 0 28px 10px rgba(255,60,50,.9)}
+.ns-opening__ghost{-webkit-text-stroke:3px rgba(255,255,255,.28)}
+.ns-opening__name{filter:drop-shadow(0 0 18px rgba(255,40,30,.85))}
+@media(prefers-reduced-motion:reduce){.ns-opening{display:none}}

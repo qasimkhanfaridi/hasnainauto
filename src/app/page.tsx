@@ -112,16 +112,16 @@ export default function HomePage() {
         <span className="ns-opening__shape ns-opening__shape--a" />
         <span className="ns-opening__shape ns-opening__shape--b" />
         <span className="ns-opening__shape ns-opening__shape--c" />
-        <span className="ns-opening__shape ns-opening__shape--d" />
+        <span className="ns-opening__shape ns-opening__shape--d" /><span className="ns-opening__ring" /><span className="ns-opening__ring ns-opening__ring--2" /><span className="ns-opening__spark ns-opening__spark--a" /><span className="ns-opening__spark ns-opening__spark--b" /><span className="ns-opening__spark ns-opening__spark--c" />
         <span className="ns-opening__ghost">HA</span>
         <div className="ns-opening__logo"><img src="/icon-512x512.png" alt="" /></div>
         <div className="ns-opening__name">
           {"HASNAIN".split("").map((letter, index) => (
-            <span key={`h-${index}`} style={{ animationDelay: `${(1.55 + index * 0.09).toFixed(2)}s` }}>{letter}</span>
+            <span key={`h-${index}`} style={{ animationDelay: `${(2.3 + index * 0.1).toFixed(2)}s` }}>{letter}</span>
           ))}
           <i />
           {"AUTO".split("").map((letter, index) => (
-            <b key={`a-${index}`} style={{ animationDelay: `${(2.2 + index * 0.09).toFixed(2)}s` }}>{letter}</b>
+            <b key={`a-${index}`} style={{ animationDelay: `${(3.15 + index * 0.1).toFixed(2)}s` }}>{letter}</b>
           ))}
         </div>
         <div className="ns-opening__tag">Decoration &amp; Accessories</div>
