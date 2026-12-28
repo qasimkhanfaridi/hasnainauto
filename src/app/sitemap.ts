@@ -30,6 +30,7 @@ const PRODUCT_UPDATED: Readonly<Record<string, string>> = {
   "liu-hjg-projector-fog-lights-4-lens": "2026-12-28",
   "m8-pro-led-headlight": "2026-12-28",
   "blaze-18000w-led-headlight": "2026-12-28",
+  "blaze-2000-led-headlight": "2026-12-28",
   // 28 Dec 2026: these pages got a link to the new budget LED headlights page.
   "ktm-ai-led-headlight": "2026-12-28",
   "h11-mini-projector-lens-led": "2026-12-28",

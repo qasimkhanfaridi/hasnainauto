@@ -251,7 +251,7 @@ function HotDeals() {
 /* ---------------------------------------------------------------- trust */
 const TRUST = [
   { icon: Banknote, title: "Cash on Delivery", sub: "All over Pakistan" },
-  { icon: ShieldCheck, title: "1-Year Warranty", sub: "On LED lights, except M8 Pro" },
+  { icon: ShieldCheck, title: "1-Year Warranty", sub: "LED lights, except M8 Pro, Blaze 2000" },
   { icon: Plug, title: "Canbus Error-Free", sub: "Plug & play, no wire cutting" },
   { icon: Wrench, title: "Free Fitting", sub: "Beam calibration at the Saddar workshop" },
 ] as const;

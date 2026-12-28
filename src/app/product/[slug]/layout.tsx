@@ -63,6 +63,10 @@ const SEO_COPY: Record<string, { name: string; lead: string }> = {
     name: "Blaze 18000W LED Headlight",
     lead: "Blaze LED headlight pair, 4 copper pipes, Canbus, about 220W real power.",
   },
+  "blaze-2000-led-headlight": {
+    name: "Blaze 2000 LED Headlight",
+    lead: "Blaze 2000 LED headlight pair, 6500K white, H4 / H11 / 9005 / 9006.",
+  },
   "4x4-led-off-road-light-bar-4-lens": {
     name: "4-Lens LED Light Bar",
     lead: "Pair of 4-lens LED off-road light bars for 4x4s, spot + flood, 12V.",

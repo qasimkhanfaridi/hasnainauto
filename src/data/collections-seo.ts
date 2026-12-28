@@ -583,7 +583,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
             `On a small budget? The ${link("M8 Pro LED headlight", `/product/${m8.slug}/`)} is ${lowestPrice(m8) === c.min ? "our lowest-priced kit" : "a budget kit"} at ${priceText(m8)}${m8.warranty ? "" : ", and it has no warranty"}.`,
           `The kits under ${rs(BUDGET_LED_MAX_PRICE)} are together, lowest price first, on the ${pageLink("budget-led-headlights", "budget LED headlights")} page.`
         ),
-        `Our car headlight kits are plug and play and, except for the budget M8 Pro, Canbus error-free. Not sure which socket your car takes? Pick your car in ${SHOP_BY_CAR} to see the kits that fit it, or send your car model and year on WhatsApp. You can order with cash on delivery anywhere in Pakistan.`,
+        `Our car headlight kits are plug and play and, except for the M8 Pro and Blaze 2000, Canbus error-free. Not sure which socket your car takes? Pick your car in ${SHOP_BY_CAR} to see the kits that fit it, or send your car model and year on WhatsApp. You can order with cash on delivery anywhere in Pakistan.`,
       ],
       faqs: [
         { q: "What is the price of LED headlights?", a: c.priceAnswer("kits") },
@@ -595,7 +595,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
           q: "Is fitting included?",
           a: `Yes. Fitting and beam calibration are free at our workshop: ${SHOP_ADDRESS}.`,
         },
-        { q: "Will LED headlights show an error on my dashboard?", a: "Our car headlight kits are plug and play and, except for the budget M8 Pro, Canbus error-free." },
+        { q: "Will LED headlights show an error on my dashboard?", a: "Our car headlight kits are plug and play and, except for the M8 Pro and Blaze 2000, Canbus error-free." },
         { q: "Do your LED headlights have a warranty?", a: warrantyAnswer(c.products) },
         projectors.length > 0 && {
           q: "What is a projector lens LED bulb?",
@@ -610,6 +610,10 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
     const covered = c.products.filter((p) => p.warranty);
     const kinds = unique(covered.map((p) => p.warranty as string));
     const coveredFrom = covered.length > 0 ? Math.min(...covered.map(lowestPrice)) : 0;
+    // Kits without a warranty that cost as much as the ones that have one: the "From Rs ..." sentence names them.
+    const bareAbove = c.products.filter((p) => !p.warranty && lowestPrice(p) >= coveredFrom).map((p) => p.name);
+    // The other kits without a warranty, besides the lowest-priced one.
+    const bareBelow = c.products.filter((p) => !p.warranty && p !== cheapest && lowestPrice(p) < coveredFrom);
     const productLink = (p: Product) => link(p.name, `/product/${p.slug}/`);
     const projectors = c.products.filter((p) => /projector lens/i.test(p.name)).map((p) => p.name);
     const m8 = c.has("m8-pro-led-headlight");
@@ -635,10 +639,12 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
         para(
           `The lowest price is the ${productLink(cheapest)} at ${priceText(cheapest)}${cheapest.specifications?.Socket ? `, in ${cheapest.specifications.Socket} sockets` : ""}.`,
           cheapest.warranty ? `It carries a ${cheapest.warranty.toLowerCase()}.` : "At this price it comes without a warranty.",
-          m8 && cheapest === m8 && "Each of its two bulbs still has its own separate driver."
+          m8 && cheapest === m8 && "Each of its two bulbs still has its own separate driver.",
+          bareBelow.length > 0 &&
+            `The ${listText(bareBelow.map((p) => `${productLink(p)} (${priceText(p)})`))} ${bareBelow.length > 1 ? "have" : "has"} no warranty either.`
         ),
         covered.length > 0 &&
-          `From ${rs(coveredFrom)} the kits here carry ${kinds.length === 1 ? `a ${kinds[0].toLowerCase()}` : "a warranty"}. The table below gives the sockets, price and warranty of each kit.`,
+          `From ${rs(coveredFrom)} the kits here carry ${kinds.length === 1 ? `a ${kinds[0].toLowerCase()}` : "a warranty"}${bareAbove.length > 0 ? `, except the ${listText(bareAbove)}, which ${bareAbove.length > 1 ? "have" : "has"} none` : ""}. The table below gives the sockets, price and warranty of each kit.`,
         para(
           projectors.length > 0 &&
             `Mini projector lens bulbs (${listText(projectors)}) put a small lens in front of the LED for a sharp cut-off line.`,
@@ -669,7 +675,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
         },
         m8 && {
           q: "Will a budget LED headlight show an error on my dashboard?",
-          a: "Our car headlight kits are plug and play and, except for the budget M8 Pro, Canbus error-free.",
+          a: "Our car headlight kits are plug and play and, except for the M8 Pro and Blaze 2000, Canbus error-free.",
         },
       ],
       table: {

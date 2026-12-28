@@ -460,7 +460,7 @@ What's in the Box?
     description: `The M8 Pro is a budget LED headlight for cars, sold as a pair of bulbs in H4, H11 or 9005. It is our lowest-priced car headlight kit, and it still comes with a separate driver (ballast) for each bulb.
 
 Does It Have a Warranty?
-No. At this price the M8 Pro comes without a warranty. Our other LED headlights have a 1-year replacement warranty.
+No. At this price the M8 Pro comes without a warranty. Most of our other LED headlights have a 1-year replacement warranty.
 
 Which Sockets Are Available?
 H4, H11 and 9005. Each socket is a separate kit, so tell us which one your car uses. One H4 pair gives low and high beam. An H11 or 9005 pair does one beam, low or high.
@@ -534,6 +534,48 @@ What's in the Case?
     vehicleCompatibility: { universal: true },
     relatedSlugs: ["mother-6-copper-led-headlights", "b-pro-8-copper-led-headlights", "copper-led-headlights-h4-wooden-box", "m8-pro-led-headlight"],
     warranty: "1-Year Replacement Warranty",
+  },
+  {
+    id: "blaze-2000-led-headlight",
+    productNumber: 44,
+    name: "Blaze 2000 LED Headlight (Pair)",
+    slug: "blaze-2000-led-headlight",
+    shortDescription: "The small Blaze: a 6500K white LED headlight kit, 2 bulbs with their own drivers, in H4, H11, 9005 or 9006.",
+    // Facts: read off the box and the driver label (H4, 12V, 6500K) in the shop's photos. Price: the owner, 28 Dec 2026.
+    // 2000W is the figure on the box: do not repeat it as real power. The shop has not said that it has Canbus.
+    description: `The Blaze 2000 is the smaller Blaze kit, at less than half the price of the Blaze 18000W. The light is 6500K white, and each bulb has its own separate driver (ballast).
+
+Does It Have a Warranty?
+No. The Blaze 2000 comes without a warranty. The Blaze 18000W has a 1-year replacement warranty.
+
+Is It Really 2000 Watts?
+No. 2000W is only the figure printed on the box, so do not compare kits by it.
+
+Which Sockets Are Available?
+H4, H11, 9005 and 9006. Each socket is a separate kit. The photos show the H4 bulb. One H4 pair gives low and high beam. The other sockets do one beam, low or high.
+
+Blaze 2000 or Blaze 18000W?
+Take the Blaze 2000 for a white LED light on a smaller budget. The Blaze 18000W is the stronger kit, with 4 copper pipes, Canbus and a metal case.
+
+Fitting at Our Saddar Shop:
+Bring your car to our shop in Saddar, Rawalpindi. We fit the bulbs and set the beam there. For other cities we send the kit with cash on delivery.
+
+What's in the Box?
+- 2 LED bulbs (one pair)
+- 2 drivers, one for each bulb`,
+    category: "led-lights",
+    subcategory: "Headlight LEDs",
+    basePrice: 5500,
+    price: 5500,
+    inStock: true,
+    brand: "Blaze",
+    rating: 0,
+    reviewCount: 0,
+    images: ["/images/products/blaze-2000-h4-led-headlight-two-sets.jpg", "/images/products/blaze-2000-h4-led-bulb-real-photo.jpg", "/images/products/blaze-2000-h4-led-headlight-lights-on.jpg", "/images/products/blaze-2000-h4-led-bulb-driver-real-photo.jpg", "/images/products/blaze-2000w-led-headlight-box.jpg"],
+    features: ["6500K white light", "Separate driver (ballast) for each bulb", "Black finned cooling base", "One box = 2 bulbs (one pair)", "No warranty on this kit"],
+    specifications: {"Socket": "H4 / H11 / 9005 / 9006", "Sold As": "Pair (2 bulbs, 2 drivers)", "Colour Temperature": "6500K", "Voltage": "12V", "Maker's Box Rating": "2000W", "Cooling": "Finned base", "Warranty": "No warranty"},
+    vehicleCompatibility: { universal: true },
+    relatedSlugs: ["blaze-18000w-led-headlight", "m8-pro-led-headlight", "ktm-ai-led-headlight", "sh-pro-two-colour-led-headlight"],
   },
   {
     id: "4x4-led-off-road-light-bar-4-lens",
@@ -2035,6 +2077,7 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
     "b-pro-8-copper-led-headlights",
     "mother-led-headlights-green",
     "blaze-18000w-led-headlight",
+    "blaze-2000-led-headlight",
     "m8-pro-led-headlight",
   ],
   "high-beam": [
@@ -2050,6 +2093,7 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
     "b-pro-8-copper-led-headlights",
     "mother-led-headlights-green",
     "blaze-18000w-led-headlight",
+    "blaze-2000-led-headlight",
     "m8-pro-led-headlight",
   ],
   "fog-lights": ["liu-hjg-projector-fog-lights-4-lens", "4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
