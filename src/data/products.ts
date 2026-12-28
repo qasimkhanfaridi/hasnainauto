@@ -459,6 +459,9 @@ What's in the Box?
     // The big numbers on the box are marketing figures: do not repeat them as watts or lumens.
     description: `A good LED headlight on a small budget. The M8 Pro is our lowest-priced car headlight kit, and it still comes with a separate driver (ballast) for each bulb.
 
+Does It Have a Warranty?
+No. At this price the M8 Pro comes without a warranty. Our other LED headlights have a 1-year replacement warranty.
+
 Which Sockets Are Available?
 H4, H11 and 9005. Each socket is a separate kit, so tell us which one your car uses. One H4 pair gives low and high beam. An H11 or 9005 pair does one beam, low or high.
 
@@ -480,11 +483,10 @@ What's in the Box?
     rating: 0,
     reviewCount: 0,
     images: ["/images/products/m8-pro-led-headlight-pair.jpg", "/images/products/m8-pro-led-headlight-chip.jpg", "/images/products/m8-pro-led-headlight-lit.jpg", "/images/products/m8-pro-led-headlight-box.jpg"],
-    features: ["Lowest price in our car headlight range", "Separate driver (ballast) for each bulb", "Finned cooling base", "One box = 2 bulbs (one pair)"],
-    specifications: {"Socket": "H4 / H11 / 9005", "Sold As": "Pair (2 bulbs)", "Driver": "Separate driver for each bulb", "Cooling": "Finned base"},
+    features: ["Lowest price in our car headlight range", "Separate driver (ballast) for each bulb", "Finned cooling base", "One box = 2 bulbs (one pair)", "No warranty at this price"],
+    specifications: {"Socket": "H4 / H11 / 9005", "Sold As": "Pair (2 bulbs)", "Driver": "Separate driver for each bulb", "Cooling": "Finned base", "Warranty": "No warranty"},
     vehicleCompatibility: { universal: true },
     relatedSlugs: ["ktm-ai-led-headlight", "sh-pro-two-colour-led-headlight", "blaze-18000w-led-headlight"],
-    warranty: "1-Year Replacement Warranty",
   },
   {
     id: "blaze-18000w-led-headlight",

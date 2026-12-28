@@ -132,7 +132,7 @@ export const Footer: React.FC = () => {
           {BUSINESS_CONFIG.name} is a car accessories shop, LED lighting specialist and custom poshish workshop at{" "}
           {address.full.replace(/, Pakistan$/, "")}. We stock low beam and high beam LED headlights, fog lights,
           parking lights, cabin and ambient lights, floor mats, car top covers, door visors, sunshades and car
-          perfumes. LED lights carry a 1-Year Replacement Warranty, are Canbus error-free and plug &amp; play, and
+          perfumes. LED lights carry a 1-Year Replacement Warranty and are Canbus error-free (except the budget M8 Pro), and
           are fitted free with beam calibration at our {address.area} workshop. Order online with Cash on Delivery
           all over {address.country}, or pay by Meezan Bank or JazzCash.
         </p>

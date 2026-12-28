@@ -1086,7 +1086,13 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   {isLed && product.warranty && (
                     <li>
                       <ShieldCheck className="ns-i" aria-hidden="true" />
-                      {product.warranty} on LED lights
+                      {product.warranty}
+                    </li>
+                  )}
+                  {isLed && !product.warranty && (
+                    <li>
+                      <ShieldCheck className="ns-i" aria-hidden="true" />
+                      No warranty on this product
                     </li>
                   )}
                   {isHeadlightKit ? (
@@ -1146,7 +1152,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 )}
 
                 <div className="ns-acc">
-                  {!isPoshish && (
+                  {!isPoshish && !(isLed && !product.warranty) && (
                     <PolicyAccordion
                       id="pol-warranty"
                       title="Warranty policy"
