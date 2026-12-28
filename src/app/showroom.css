@@ -1518,7 +1518,7 @@ html.ns-lock-all body{overflow:hidden}
 @keyframes nsOpeningRise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
 @keyframes nsOpeningLoad{to{width:100%}}
 @keyframes nsOpeningOut{to{opacity:0;visibility:hidden;transform:scale(1.05)}}
-@media(max-width:600px){.ns-opening__mark{width:112px;height:112px}.ns-opening__mark span{font-size:42px}.ns-opening__name{letter-spacing:.1em}}
+@media(max-width:600px){.ns-opening__mark{width:92px;height:92px}.ns-opening__mark span{font-size:42px}.ns-opening__name{letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){.ns-opening{display:none}}
 
 /* HA opening mark polish (2026-12-18, sumair) */
@@ -1663,3 +1663,8 @@ html.ns-opened .ns-opening{display:flex}
 @keyframes nsOpeningLogo{0%{transform:scale(.25) rotate(-18deg);opacity:0}55%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
 @media(max-width:600px){.ns-opening__logo{width:132px;height:132px}}
 @media(prefers-reduced-motion:reduce){.ns-opening{display:none}}
+
+
+/* Opening logo smaller (2026-12-28, sumair) */
+.ns-opening__logo{width:110px;height:110px}
+@media(max-width:600px){.ns-opening__logo{width:92px;height:92px}}
