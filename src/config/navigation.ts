@@ -1,5 +1,5 @@
 import { ACTIVE_PRODUCTS_DATA, COLLECTION_PRODUCT_SLUGS } from "@/data/products";
-import { collectionIdsForSlug, collectionPath, collectionSlugForId } from "@/app/collections/collection-urls";
+import { collectionIdsForSlug, collectionPath, collectionSlugForId, type CollectionSlug } from "@/app/collections/collection-urls";
 
 /**
  * Site navigation (2026-12-06): ONE list of shop categories, read by the
@@ -152,4 +152,37 @@ export const findNavCategory = (collectionId: string | null | undefined): NavCat
 export const findNavCategoryByPath = (pathname: string | null | undefined): NavCategory | undefined => {
   const path = pathname ? (pathname.endsWith("/") ? pathname : `${pathname}/`) : "";
   return path.startsWith("/collections/") ? NAV_CATEGORIES.find((category) => category.href === path) : undefined;
+};
+
+/**
+ * Collection pages that are not menu categories (28 Dec 2026): a brand page and a price page,
+ * each a second way into products that already sit in a category above. They are not in the
+ * header menu, the tiles or the shop filter. The footer lists them under their group and
+ * /categories/ shows them as chips, so every page of the site links to them.
+ * The name here is the page's short name: src/data/collections-seo.ts reads it from this list.
+ */
+export interface NavExtraPage {
+  slug: CollectionSlug;
+  name: string;
+  group: NavGroupId;
+  href: string;
+}
+
+const RAW_EXTRA_PAGES: readonly (readonly [slug: CollectionSlug, name: string, group: NavGroupId])[] = [
+  ["budget-led-headlights", "Budget LED Headlights", "lighting"],
+  ["liu-hjg-fog-lights", "LIU HJG Fog Lights", "lighting"],
+];
+
+export const NAV_EXTRA_PAGES: NavExtraPage[] = RAW_EXTRA_PAGES.map(([slug, name, group]) => ({
+  slug,
+  name,
+  group,
+  href: collectionPath(slug),
+}));
+
+/** Short name of an extra page (throws on a slug that is not in the list, so a typo fails the build). */
+export const extraPageName = (slug: CollectionSlug): string => {
+  const page = NAV_EXTRA_PAGES.find((p) => p.slug === slug);
+  if (!page) throw new Error(`No extra page "${slug}" in src/config/navigation.ts`);
+  return page.name;
 };

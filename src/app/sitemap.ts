@@ -27,9 +27,16 @@ const SITE_UPDATED = "2026-12-26";
 const PRODUCTS_UPDATED = "2026-12-26";
 /** A later date for a single product when only that product changes: slug -> "YYYY-MM-DD". */
 const PRODUCT_UPDATED: Readonly<Record<string, string>> = {
-  "liu-hjg-projector-fog-lights-4-lens": "2026-12-26",
+  "liu-hjg-projector-fog-lights-4-lens": "2026-12-28",
   "m8-pro-led-headlight": "2026-12-28",
   "blaze-18000w-led-headlight": "2026-12-28",
+  // 28 Dec 2026: these pages got a link to the new budget LED headlights page.
+  "ktm-ai-led-headlight": "2026-12-28",
+  "h11-mini-projector-lens-led": "2026-12-28",
+  "sh-pro-two-colour-led-headlight": "2026-12-28",
+  "y6-h4-mini-projector-lens": "2026-12-28",
+  "rego-racing-h4-led-headlights": "2026-12-28",
+  "led-headlight-auto-intelligent-system-v150": "2026-12-28",
 };
 
 /** Latest of some YYYY-MM-DD dates (they sort as text); undefined if there are none. */

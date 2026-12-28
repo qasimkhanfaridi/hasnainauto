@@ -12,6 +12,7 @@ import {
   rs,
   textParts,
   type CollectionPage,
+  type CollectionTable,
 } from "@/data/collections-seo";
 import { COVER_COLORS, POSHISH_CAR_SIZES, SEAT_COVER_QUALITIES } from "@/data/products";
 import { WhatsAppIcon } from "@/components/ui/icons";
@@ -227,11 +228,77 @@ function PoshishPriceTable({ page }: { page: CollectionPage }) {
   );
 }
 
+/**
+ * A page's own table (CollectionPage.table): the LIU HJG models, the budget kits. A cell is text
+ * or a link; a full URL (the WhatsApp "ask the price" links) opens in a new tab.
+ */
+function InfoTable({ table }: { table: CollectionTable }) {
+  const th = "px-3.5 py-3 font-display text-xs font-semibold uppercase tracking-[.16em] text-ink-3";
+  const td = "px-3.5 py-3 text-[15px] font-medium text-ink";
+  const cell = (c: CollectionTable["rows"][number][number]) =>
+    typeof c === "string" ? (
+      c
+    ) : c.href.startsWith("/") ? (
+      <Link className="ns-textlink" href={c.href} aria-label={c.label}>
+        {c.text}
+      </Link>
+    ) : (
+      <a className="ns-textlink" href={c.href} target="_blank" rel="noopener noreferrer" aria-label={c.label}>
+        {c.text}
+      </a>
+    );
+
+  return (
+    <div className="mt-6 grid gap-3">
+      <h3 className="font-display text-base font-bold text-ink" id="collTable">
+        {table.title}
+      </h3>
+      {/* The sideways scroller sits outside .ns-table, as in the poshish price table above. */}
+      <div className="overflow-x-auto" role="region" aria-labelledby="collTable" tabIndex={0}>
+        <div className="ns-table min-w-[520px]">
+          <table className="w-full border-collapse text-left">
+            <caption className="sr-only">{table.caption}</caption>
+            <thead>
+              <tr>
+                {table.columns.map((name) => (
+                  <th key={name} scope="col" className={th}>
+                    {name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row, r) => (
+                <tr key={r} className="border-t border-line">
+                  {row.map((c, i) =>
+                    i === 0 ? (
+                      <th key={i} scope="row" className={td}>
+                        {cell(c)}
+                      </th>
+                    ) : (
+                      <td key={i} className={typeof c === "string" && c.startsWith("Rs ") ? `${td} ns-num whitespace-nowrap` : td}>
+                        {cell(c)}
+                      </td>
+                    )
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function CollectionPageView({ params }: Props) {
   const page = getCollectionPage(params.slug);
   if (!page) notFound();
 
-  const count = page.products.length;
+  // A page that lists more than its product cards says so under the H1 (LIU HJG: all models).
+  const count = page.headMeta?.count ?? page.products.length;
+  const countNoun = page.headMeta?.noun ?? (count === 1 ? "product" : "products");
+  const metaTail = page.headMeta?.tail ?? page.priceRange;
   const isPoshish = page.slug === "car-poshish-seat-covers";
 
   return (
@@ -254,7 +321,7 @@ export default function CollectionPageView({ params }: Props) {
           </h1>
           <i className="ns-drl" aria-hidden="true" />
           <p className="ns-pagehd__meta">
-            <b>{count}</b> {count === 1 ? "product" : "products"} · {page.priceRange}
+            <b>{count}</b> {countNoun} · {metaTail}
           </p>
           <p className="ns-pagehd__lead">{page.lead}</p>
         </div>
@@ -268,7 +335,7 @@ export default function CollectionPageView({ params }: Props) {
 
       <section className="ns-well ns-well--collinfo" aria-labelledby="collAbout">
         <div className="ns-wrap">
-          <SectionHead id="collAbout" eyebrow={`${page.name} · ${page.priceRange}`} title={page.aboutTitle} />
+          <SectionHead id="collAbout" eyebrow={`${page.name} · ${metaTail}`} title={page.aboutTitle} />
           <div className="ns-desc">
             {page.body.map((text, i) => (
               <p key={i}>
@@ -277,6 +344,7 @@ export default function CollectionPageView({ params }: Props) {
             ))}
           </div>
           {isPoshish && <PoshishPriceTable page={page} />}
+          {page.table && <InfoTable table={page.table} />}
         </div>
       </section>
 

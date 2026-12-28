@@ -2,7 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { CategoryShowcase } from "@/components/CategoryShowcase";
 import { ACTIVE_CATEGORIES_DATA, collectionProducts } from "@/data/products";
-import { NAV_CATEGORIES } from "@/config/navigation";
+import { NAV_CATEGORIES, NAV_EXTRA_PAGES } from "@/config/navigation";
+import { collectionPageProducts, getCollectionPage } from "@/data/collections-seo";
 import { ChevronRight } from "lucide-react";
 
 import type { Metadata } from "next";
@@ -32,10 +33,16 @@ const COLLECTION_SCHEMA = {
  * src/config/navigation.ts that hold its products, and every link goes to one
  * of them. A department with no live products (or none in a collection) is
  * left out, so it is never shown or counted.
+ *
+ * Extra pages (28 Dec 2026): the collection pages that are not menu categories (budget LED
+ * headlights, the LIU HJG range) get a chip in the department that holds their products.
  */
 const DEPARTMENTS = ACTIVE_CATEGORIES_DATA.map((dept) => ({
   ...dept,
   collections: NAV_CATEGORIES.filter((c) => collectionProducts(c.id).some((p) => p.category === dept.id)),
+  extraPages: NAV_EXTRA_PAGES.filter(
+    (page) => getCollectionPage(page.slug) && collectionPageProducts(page.slug).some((p) => p.category === dept.id)
+  ),
 })).filter((dept) => dept.collections.length > 0);
 
 export default function CategoriesPage() {
@@ -114,6 +121,11 @@ export default function CategoriesPage() {
                               <span className="ns-fchip">{c.name}</span>
                             </Link>
                           ))}
+                      {dept.extraPages.map((page) => (
+                        <Link key={page.slug} href={page.href}>
+                          <span className="ns-fchip">{page.name}</span>
+                        </Link>
+                      ))}
                     </div>
                   </li>
                 );

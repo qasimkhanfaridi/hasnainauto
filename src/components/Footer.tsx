@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Banknote, Clock, MapPin, Phone } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
-import { NAV_GROUPS } from "@/config/navigation";
+import { NAV_EXTRA_PAGES, NAV_GROUPS } from "@/config/navigation";
 import { Slashes, WhatsAppIcon } from "@/components/ui/icons";
 import { SocialLinks } from "@/components/SocialLinks";
 
@@ -74,6 +74,12 @@ export const Footer: React.FC = () => {
               {group.categories.map((cat) => (
                 <Link key={cat.id} href={cat.href}>
                   {cat.name}
+                </Link>
+              ))}
+              {/* Pages that are not menu categories (budget kits, the LIU HJG range) */}
+              {NAV_EXTRA_PAGES.filter((page) => page.group === group.id).map((page) => (
+                <Link key={page.slug} href={page.href}>
+                  {page.name}
                 </Link>
               ))}
               {i === lastGroup && (

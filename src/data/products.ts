@@ -444,7 +444,7 @@ What's in the Box?
     reviewCount: 0,
     images: ["/images/products/liu-hjg-projector-fog-lights-1.jpg", "/images/products/liu-hjg-projector-fog-lights-2.jpg", "/images/products/liu-hjg-projector-fog-lights-3.jpg", "/images/products/liu-hjg-projector-fog-lights-4.jpg", "/images/products/liu-hjg-projector-fog-lights-5.jpg", "/images/products/liu-hjg-projector-fog-lights-6.jpg"],
     features: ["Pair: 2 lights, 4 projector lenses in each", "White, yellow or both together", "High beam and dipper (low beam)", "4 cooling fans built into each light", "Brackets and plug-in wiring in the box"],
-    specifications: {"Sold As": "Pair (2 lights)", "Lenses": "4 projector lenses in each light", "Light Colours": "White, yellow, or both", "Beam": "High beam and dipper (low beam)", "Cooling": "4 built-in fans in each light", "Maker's Box Rating": "240W, IP68 waterproof", "Voltage": "DC 12V to 80V", "Fitting Place": "Behind the front grille"},
+    specifications: {"Model": "LIU HJG H-P116", "Sold As": "Pair (2 lights)", "Lenses": "4 projector lenses in each light", "Light Colours": "White, yellow, or both", "Beam": "High beam and dipper (low beam)", "Cooling": "4 built-in fans in each light", "Maker's Box Rating": "240W, IP68 waterproof", "Voltage": "DC 12V to 80V", "Fitting Place": "Behind the front grille"},
     vehicleCompatibility: { universal: true },
     relatedSlugs: ["led-off-road-light-bar-5-lens", "4x4-led-off-road-light-bar-4-lens", "sh-pro-two-colour-led-headlight", "h11-mini-projector-lens-led"],
     warranty: "1-Year Replacement Warranty",
@@ -454,16 +454,19 @@ What's in the Box?
     productNumber: 42,
     name: "M8 Pro LED Headlight (Pair)",
     slug: "m8-pro-led-headlight",
-    shortDescription: "Our lowest-priced car LED headlight kit: 2 bulbs, each with its own driver, in H4, H11 or 9005.",
+    shortDescription: "M8 Pro LED headlight bulbs for cars in H4, H11 or 9005: our lowest-priced kit, 2 bulbs with a driver each. No warranty.",
     // Facts: said by the shop on camera and seen on the box and the bulb (26 Dec 2026). Price: the owner, 28 Dec 2026.
     // The big numbers on the box are marketing figures: do not repeat them as watts or lumens.
-    description: `A good LED headlight on a small budget. The M8 Pro is our lowest-priced car headlight kit, and it still comes with a separate driver (ballast) for each bulb.
+    description: `The M8 Pro is a budget LED headlight for cars, sold as a pair of bulbs in H4, H11 or 9005. It is our lowest-priced car headlight kit, and it still comes with a separate driver (ballast) for each bulb.
 
 Does It Have a Warranty?
 No. At this price the M8 Pro comes without a warranty. Our other LED headlights have a 1-year replacement warranty.
 
 Which Sockets Are Available?
 H4, H11 and 9005. Each socket is a separate kit, so tell us which one your car uses. One H4 pair gives low and high beam. An H11 or 9005 pair does one beam, low or high.
+
+How Many Watts Is the M8 Pro?
+We give no watt figure for the M8 Pro: the number on the box is the maker's rating.
 
 Not Sure About Your Socket?
 Send us your car's model and year on WhatsApp and we check it before we send the kit.
@@ -2014,6 +2017,10 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
   "car-perfumes": ["volcano-lava-car-aroma-diffuser"],
   "ambient-lights": ["super-bright-led-interior-dome-lights", "premium-auto-led-interior-light-kit"],
   "auxpods": ["liu-hjg-projector-fog-lights-4-lens", "4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
+  // 2026-12-28: the LIU HJG brand page, /collections/liu-hjg-fog-lights/. Not in COLLECTIONS_LIST
+  // or the menu: it is a second way into products that already sit in Fog Lights. Add every
+  // LIU HJG product that gets a product page (and set its productSlug in LIU_HJG_MODELS below).
+  "liu-hjg": ["liu-hjg-projector-fog-lights-4-lens"],
   "low-beam": [
     "h11-mini-projector-lens-led",
     "sh-pro-two-colour-led-headlight",
@@ -2068,6 +2075,36 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
   "reverse-lights": [],
   "motorcycle-leds": ["rego-motorcycle-led-headlight"],
 };
+
+/* LIU HJG range (2026-12-28): the LIU HJG models the shop sells, by the maker's model code,
+   shown on /collections/liu-hjg-fog-lights/. Only a model with a product page (productSlug)
+   has a price on the site, and that price comes from its product above; the others are named
+   with a WhatsApp link to ask the price. Nothing more is recorded about those models: add no
+   watts, lumens, waterproof rating or colours here until they are read off the light or its box. */
+export interface LiuHjgModel {
+  /** The maker's model code, as printed. */
+  model: string;
+  /** What the light is, in a few plain words. */
+  type: string;
+  soldAs: "Pair" | "Single piece";
+  /** Slug of the model's product page, when it has one. */
+  productSlug?: string;
+}
+
+export const LIU_HJG_MODELS: readonly LiuHjgModel[] = [
+  { model: "H-P116", type: "Fog light, 4 lens", soldAs: "Pair", productSlug: "liu-hjg-projector-fog-lights-4-lens" },
+  { model: "JG-P107", type: "Fog light, dual projector", soldAs: "Pair" },
+  { model: "H-P115", type: "Fog light, 3 lens", soldAs: "Pair" },
+  { model: "H-S48", type: "Fog light, 3 lens", soldAs: "Pair" },
+  { model: "S124", type: "Fog light, 3 lens with fan", soldAs: "Pair" },
+  { model: "H-S99", type: "Slim mini projector light", soldAs: "Pair" },
+  { model: "J-JC34", type: "LED fog light, 10 LED", soldAs: "Single piece" },
+  { model: "J-C22", type: "LED fog light, 5 LED", soldAs: "Single piece" },
+  { model: "J-C21", type: "LED fog light, 4 LED", soldAs: "Single piece" },
+  { model: "J-C20", type: "LED fog light, 3 LED", soldAs: "Single piece" },
+  { model: "J-C10", type: "LED fog light", soldAs: "Single piece" },
+  { model: "J-C11", type: "LED fog light", soldAs: "Single piece" },
+];
 
 /** Live products in a collection (slugs that no longer exist are ignored). */
 export const collectionProducts = (collectionId: string): Product[] => {

@@ -38,7 +38,7 @@ import { BUSINESS_CONFIG } from "@/config/business";
 import { POSHISH_MADE_TO_ORDER, POSHISH_READY_DAYS } from "@/utils/poshish";
 import { categoryHref } from "@/config/navigation";
 import { collectionSlugForId } from "@/app/collections/collection-urls";
-import { getCollectionPage } from "@/data/collections-seo";
+import { COLLECTION_PAGES, getCollectionPage } from "@/data/collections-seo";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
@@ -522,6 +522,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       ? { name: oldCollection.name, href: categoryHref(oldCollection.id) }
       : undefined;
   const collectionUrl = collectionCrumb?.href;
+  // The other collection pages that show this product (28 Dec 2026): the LIU HJG brand page, the
+  // budget LED headlights page. The breadcrumb names one page only; these get a line of links
+  // under the description, so each of those pages is reached from its own products.
+  const alsoOnPages = COLLECTION_PAGES.filter(
+    (p) => p.path !== collectionUrl && p.products.some((x) => x.slug === product.slug)
+  );
   const catLabel = product.subcategory || product.category.replace(/-/g, " ");
   const specEntries = Object.entries(product.specifications || {}).filter(([, v]) => v);
 
@@ -1122,6 +1128,19 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <div>
                   <h2 className="ns-grp-hd">Description</h2>
                   <DescriptionBlock text={product.description} />
+                  {alsoOnPages.length > 0 && (
+                    <p className="ns-desc mt-3">
+                      See also:{" "}
+                      {alsoOnPages.map((p, i) => (
+                        <React.Fragment key={p.slug}>
+                          {i > 0 && ", "}
+                          <Link href={p.path} className="font-semibold text-ink underline underline-offset-[3px] hover:text-price">
+                            {p.name}
+                          </Link>
+                        </React.Fragment>
+                      ))}
+                    </p>
+                  )}
                 </div>
 
                 {product.features.length > 0 && (

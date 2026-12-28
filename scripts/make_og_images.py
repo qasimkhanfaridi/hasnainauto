@@ -11,7 +11,9 @@ Usage: python -I scripts/make_og_images.py <repo>      (Pillow is needed)
 
 It reads the first photo of every product from src/data/products.ts, and for every collection page
 (src/app/collections/collection-urls.ts) the first photo of its first live product, the same
-picture the page itself names. It also writes src/data/og-image-manifest.json: page slug -> the
+picture the page itself names. The budget LED headlights page has no product list of its own: its
+photo is the lowest-priced kit of the LED headlights page (DERIVED_PRODUCTS in
+src/data/collections-seo.ts). It also writes src/data/og-image-manifest.json: page slug -> the
 photo its copy was made from. src/config/seo.ts (ogImage) uses a copy only while that photo is
 still the page's first photo; otherwise the page gives the photo itself, as before.
 
@@ -41,13 +43,17 @@ def between(text, start, end):
 # Products, in catalogue order: slug, first photo, hidden or not.
 catalogue = between(products_ts, "export const PRODUCTS_DATA", "export const ACTIVE_PRODUCTS_DATA")
 marks = list(re.finditer(r'\bslug:\s*"([^"]+)"', catalogue))
-first_photo, hidden = {}, set()
+first_photo, hidden, price = {}, set(), {}
 for i, m in enumerate(marks):
     block = catalogue[m.start() : marks[i + 1].start() if i + 1 < len(marks) else len(catalogue)]
     photo = re.search(r'\bimages:\s*\[\s*"([^"]+)"', block)
     if not photo:
         continue
     first_photo[m.group(1)] = photo.group(1)
+    # The price a buyer pays: the sale price when there is one, else the shelf price.
+    paid = re.search(r"\bsalePrice:\s*(\d+)", block) or re.search(r"\bprice:\s*(\d+)", block)
+    if paid:
+        price[m.group(1)] = int(paid.group(1))
     if re.search(r"\bhidden:\s*true", block):
         hidden.add(m.group(1))
 
@@ -68,6 +74,22 @@ for slug, ids in page_ids.items():
     if slug in sources:
         sys.exit(f"A product and a collection share the slug {slug}: their pictures would overwrite each other.")
     sources[slug] = first_photo[live[0]]
+
+# The budget LED headlights page (DERIVED_PRODUCTS in src/data/collections-seo.ts): the kits of the
+# LED headlights page under BUDGET_LED_MAX_PRICE, lowest price first; kits at one price keep their
+# order. Its first product, so its photo, is the lowest-priced one.
+seo_ts = (repo / "src" / "data" / "collections-seo.ts").read_text(encoding="utf-8")
+ceiling = re.search(r"\bBUDGET_LED_MAX_PRICE\s*=\s*(\d+)", seo_ts)
+if ceiling and re.search(r'"budget-led-headlights"', urls_ts):
+    kits = []
+    for cid in page_ids.get("led-headlights", []):
+        for s in members.get(cid, []):
+            if s in first_photo and s not in hidden and s not in kits and price.get(s, 10**9) < int(ceiling.group(1)):
+                kits.append(s)
+    if kits:
+        if "budget-led-headlights" in sources:
+            sys.exit("A product has the slug budget-led-headlights: its picture would be overwritten.")
+        sources["budget-led-headlights"] = first_photo[min(kits, key=lambda s: price[s])]
 
 
 canvas = Image.new("RGB", (W, H), BG)

@@ -13,6 +13,10 @@
  * Collections with no products yet (turn signal, brake lights...) have no page and no line
  * here. To give one a page: add its slug below, map its id, and add its copy in
  * src/data/collections-seo.ts.
+ *
+ * Two pages are not menu categories (28 Dec 2026): "liu-hjg-fog-lights" is a brand page (its
+ * id "liu-hjg" exists only for this page), and "budget-led-headlights" has no id at all: its
+ * products are worked out from the prices (DERIVED_PRODUCTS in src/data/collections-seo.ts).
  */
 export const COLLECTION_SLUGS = [
   "car-poshish-seat-covers",
@@ -23,7 +27,9 @@ export const COLLECTION_SLUGS = [
   "sunshades-curtains",
   "car-perfumes",
   "led-headlights",
+  "budget-led-headlights",
   "fog-lights-light-bars",
+  "liu-hjg-fog-lights",
   "t10-parking-lights",
   "interior-led-lights",
   "motorcycle-led-headlights",
@@ -44,6 +50,7 @@ const SLUG_BY_COLLECTION_ID: Readonly<Record<string, CollectionSlug>> = {
   "high-beam": "led-headlights",
   "fog-lights": "fog-lights-light-bars",
   auxpods: "fog-lights-light-bars",
+  "liu-hjg": "liu-hjg-fog-lights",
   "parking-lights": "t10-parking-lights",
   "cabin-lights": "interior-led-lights",
   "ambient-lights": "interior-led-lights",

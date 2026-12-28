@@ -51,12 +51,16 @@ const SEO_COPY: Record<string, { name: string; lead: string }> = {
     name: "LIU HJG Grill Fog Light",
     lead: "LIU HJG 4-lens projector fog lights (pair), white and yellow light.",
   },
+  // Searched in Pakistan: "m8 pro led headlight price in pakistan", "m8 pro h4 led headlight (price in
+  // pakistan)", "m8 pro led h11", "m8 pro led 9005" (Google suggestions, 28 Dec 2026). The socket people
+  // type most (H4) is in the title, all three are in the description. No watt or lumen figure: the
+  // numbers on the box are not repeated (see the product's note in products.ts). "No warranty" stays in.
   "m8-pro-led-headlight": {
-    name: "M8 Pro LED Headlight",
-    lead: "M8 Pro LED headlight pair with separate drivers, H4 / H11 / 9005.",
+    name: "M8 Pro H4 LED Headlight",
+    lead: "M8 Pro LED headlight bulbs (pair) in H4, H11 or 9005. No warranty.",
   },
   "blaze-18000w-led-headlight": {
-    name: "Blaze 18000W LED Light",
+    name: "Blaze 18000W LED Headlight",
     lead: "Blaze LED headlight pair, 4 copper pipes, Canbus, about 220W real power.",
   },
   "4x4-led-off-road-light-bar-4-lens": {

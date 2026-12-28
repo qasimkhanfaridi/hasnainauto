@@ -2,6 +2,7 @@ import {
   ACTIVE_PRODUCTS_DATA,
   COLLECTION_PRODUCT_SLUGS,
   COVER_COLORS,
+  LIU_HJG_MODELS,
   POSHISH_CAR_SIZES,
   SEAT_COVER_QUALITIES,
   type Product,
@@ -9,6 +10,7 @@ import {
 import { BUSINESS_CONFIG } from "@/config/business";
 import { ogImage } from "@/config/seo";
 import { POSHISH_MADE_TO_ORDER_PHRASE } from "@/utils/poshish";
+import { extraPageName } from "@/config/navigation";
 import {
   COLLECTION_SLUGS,
   collectionIdsForSlug,
@@ -29,15 +31,36 @@ import {
  * the home and contact titles named the shop's city).
  * Meta descriptions: 120-155 characters. Intro (lead + body): 150-300 words.
  * URLs and the old ?category= ids live in src/app/collections/collection-urls.ts.
+ *
+ * Two pages are built for what people search, not for a menu category (28 Dec 2026):
+ * - /collections/liu-hjg-fog-lights/: the LIU HJG brand page. It shows the LIU HJG products and a
+ *   table of every model in LIU_HJG_MODELS (products.ts). A model without a product page has no
+ *   price here: its row has a WhatsApp link to ask for it.
+ * - /collections/budget-led-headlights/: the car headlight kits under BUDGET_LED_MAX_PRICE, lowest
+ *   price first, with each kit's own warranty line. "Cheap" and "best" are search words in the
+ *   title and questions only; the text says "our lowest-priced kits" and never ranks a kit as the
+ *   best. A kit with no `warranty` in the data is stated as "no warranty", as on its product page.
  */
 
 /** Date the collection copy last changed (sitemap lastmod). Update it when you edit the copy. */
-export const COLLECTIONS_COPY_UPDATED = "2026-12-26";
+export const COLLECTIONS_COPY_UPDATED = "2026-12-28";
 
 export interface CollectionFaq {
   q: string;
   /** May hold inline links, "[text](/path/)": render with textParts(), use plainText() for JSON-LD. */
   a: string;
+}
+
+/** A table cell: plain text, or a link. A site path ("/product/x/") or a full URL (WhatsApp). */
+export type TableCell = string | { text: string; href: string; /** Read out instead of `text` when many links share one text. */ label?: string };
+
+/** A small table under the intro (LIU HJG models, budget kits). The first cell of a row is its heading. */
+export interface CollectionTable {
+  title: string;
+  /** For screen readers. */
+  caption: string;
+  columns: string[];
+  rows: TableCell[][];
 }
 
 export interface CollectionPage {
@@ -63,6 +86,12 @@ export interface CollectionPage {
   priceRange: string;
   /** Link-preview picture: the 1200x630 copy of the first product's photo (ogImage in src/config/seo.ts). */
   image: { url: string; alt: string; width?: number; height?: number };
+  /**
+   * Replaces "<n> products · <price range>" under the H1 where the page lists more than its
+   * product cards (LIU HJG: every model, although only some have a page and a price).
+   */
+  headMeta?: { count: number; noun: string; tail: string };
+  table?: CollectionTable;
 }
 
 /* ------------------------------------------------------------------ helpers */
@@ -106,8 +135,30 @@ const priceText = (p: Product) => {
   return grade ? `${rs(grade.hatchbackPrice)} (hatchback) or ${rs(grade.sedanPrice)} (sedan)` : rs(p.salePrice || p.price);
 };
 
+/** A car headlight kit priced under this is on the budget LED headlights page. */
+export const BUDGET_LED_MAX_PRICE = 10000;
+
+/** The lowest price a buyer can pay for a product. */
+const lowestPrice = (p: Product) => Math.min(...pricesOf(p));
+
+/**
+ * Pages whose products are worked out, not listed by hand in COLLECTION_PRODUCT_SLUGS.
+ * Budget LED headlights: every kit of the LED headlights page under BUDGET_LED_MAX_PRICE, lowest
+ * price first (kits at one price keep their order on the LED headlights page). A price change in
+ * products.ts moves a kit on or off the page by itself. scripts/make_og_images.py applies the
+ * same rule to pick the page's link-preview photo.
+ */
+const DERIVED_PRODUCTS: Partial<Record<CollectionSlug, () => Product[]>> = {
+  "budget-led-headlights": () =>
+    collectionPageProducts("led-headlights")
+      .filter((p) => lowestPrice(p) < BUDGET_LED_MAX_PRICE)
+      .sort((a, b) => lowestPrice(a) - lowestPrice(b)),
+};
+
 /** Live products of a page: the products of every collection it merges, in catalogue-list order, no duplicates. */
 export const collectionPageProducts = (slug: CollectionSlug): Product[] => {
+  const derived = DERIVED_PRODUCTS[slug];
+  if (derived) return derived();
   const slugs = unique(collectionIdsForSlug(slug).flatMap((id) => COLLECTION_PRODUCT_SLUGS[id] ?? []));
   return slugs
     .map((s) => ACTIVE_PRODUCTS_DATA.find((p) => p.slug === s))
@@ -204,7 +255,38 @@ type Copy = {
   lead: string;
   body: (string | false | undefined)[];
   faqs: (CollectionFaq | false | undefined)[];
+  headMeta?: CollectionPage["headMeta"];
+  table?: CollectionTable;
 };
+
+/** "a", "a or b", "a, b or c". */
+const orText = (items: readonly string[]) =>
+  items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} or ${items[items.length - 1]}`;
+
+/** "Fog light, 3 lens" -> "fog light, 3 lens"; "LED fog light" stays. */
+const lowerFirst = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+
+/** The warranty line of an LED product. No `warranty` in the data means no warranty (the product page says the same). */
+const warrantyLine = (p: Product) => p.warranty ?? "No warranty";
+
+/**
+ * Which kits have a warranty and which do not, from the product data: "The M8 Pro ... has no
+ * warranty. The other 13 kits here each carry a 1-year replacement warranty."
+ */
+const warrantyAnswer = (products: Product[]): string => {
+  const none = products.filter((p) => !p.warranty).map((p) => p.name);
+  const covered = products.filter((p) => p.warranty);
+  const kinds = unique(covered.map((p) => p.warranty as string));
+  return para(
+    none.length > 0 && `The ${listText(none)} ${none.length > 1 ? "have" : "has"} no warranty.`,
+    covered.length > 0 &&
+      (kinds.length === 1
+        ? `${none.length > 0 ? `The other ${num(covered.length)} kits here each carry` : "Every kit here carries"} a ${kinds[0].toLowerCase()}.`
+        : `${none.length > 0 ? "The other kits carry" : "Every kit here carries"} a warranty, stated on its product page.`)
+  );
+};
+
+const WA_ASK = (text: string) => `https://wa.me/${BUSINESS_CONFIG.whatsappRaw}?text=${encodeURIComponent(text)}`;
 
 const shopFaq = (what: string): CollectionFaq => ({
   q: `Can I buy ${what} at the shop or order online?`,
@@ -476,6 +558,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
     const copperBrands = unique(
       c.products.filter((p) => /copper/i.test(p.name) && p.brand).map((p) => p.brand as string)
     );
+    const m8 = c.has("m8-pro-led-headlight");
     return {
       name: "LED Headlights",
       h1: "Car LED Headlights",
@@ -495,6 +578,11 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
           c.has("sh-pro-two-colour-led-headlight") && "The SH Pro gives white and warm yellow light from one light.",
           c.has("ktm-ai-led-headlight") && "The KTM Ai kit has 2 bulbs (one pair) with external drivers and is controlled from a mobile app."
         ),
+        para(
+          m8 &&
+            `On a small budget? The ${link("M8 Pro LED headlight", `/product/${m8.slug}/`)} is ${lowestPrice(m8) === c.min ? "our lowest-priced kit" : "a budget kit"} at ${priceText(m8)}${m8.warranty ? "" : ", and it has no warranty"}.`,
+          `The kits under ${rs(BUDGET_LED_MAX_PRICE)} are together, lowest price first, on the ${pageLink("budget-led-headlights", "budget LED headlights")} page.`
+        ),
         `Our car headlight kits are plug and play and, except for the budget M8 Pro, Canbus error-free. Not sure which socket your car takes? Pick your car in ${SHOP_BY_CAR} to see the kits that fit it, or send your car model and year on WhatsApp. You can order with cash on delivery anywhere in Pakistan.`,
       ],
       faqs: [
@@ -508,11 +596,181 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
           a: `Yes. Fitting and beam calibration are free at our workshop: ${SHOP_ADDRESS}.`,
         },
         { q: "Will LED headlights show an error on my dashboard?", a: "Our car headlight kits are plug and play and, except for the budget M8 Pro, Canbus error-free." },
+        { q: "Do your LED headlights have a warranty?", a: warrantyAnswer(c.products) },
         projectors.length > 0 && {
           q: "What is a projector lens LED bulb?",
           a: `A mini projector lens bulb has a small lens in front of the LED that gives a sharp cut-off line. Here: ${listText(projectors)}.`,
         },
       ],
+    };
+  },
+
+  "budget-led-headlights": (c) => {
+    const cheapest = c.products[0];
+    const covered = c.products.filter((p) => p.warranty);
+    const kinds = unique(covered.map((p) => p.warranty as string));
+    const coveredFrom = covered.length > 0 ? Math.min(...covered.map(lowestPrice)) : 0;
+    const productLink = (p: Product) => link(p.name, `/product/${p.slug}/`);
+    const projectors = c.products.filter((p) => /projector lens/i.test(p.name)).map((p) => p.name);
+    const m8 = c.has("m8-pro-led-headlight");
+    const shPro = c.has("sh-pro-two-colour-led-headlight");
+    const all = makeCtx(collectionPageProducts("led-headlights"));
+    // What a buyer may put first. Each reason is named only while a kit on the page has it.
+    const reasons = orText(
+      [
+        `the lowest price${m8 && cheapest === m8 && !m8.warranty ? " (the M8 Pro, which has no warranty)" : ""}`,
+        covered.length > 0 && "a warranty",
+        projectors.length > 0 && "the sharp cut-off line of a projector lens",
+        shPro && "white and warm yellow light from one light",
+      ].filter((x): x is string => Boolean(x))
+    );
+    return {
+      name: extraPageName("budget-led-headlights"),
+      h1: "Budget LED Headlights for Cars",
+      aboutTitle: "What you get at each price",
+      titleStem: "Cheap LED Headlights Price in Rawalpindi",
+      description: `Our ${c.count} lowest-priced car LED headlight kits, ${c.range}, lowest price first, with each kit's warranty stated. Free fitting in ${address.area}, ${address.city}.`,
+      lead: `Cheap LED headlights for cars, with the facts on each one: these are our ${num(c.count)} lowest-priced kits, every one under ${rs(BUDGET_LED_MAX_PRICE)}, listed from the lowest price up (${c.range}). Fitting and beam calibration are free at our ${address.area} workshop.`,
+      body: [
+        para(
+          `The lowest price is the ${productLink(cheapest)} at ${priceText(cheapest)}${cheapest.specifications?.Socket ? `, in ${cheapest.specifications.Socket} sockets` : ""}.`,
+          cheapest.warranty ? `It carries a ${cheapest.warranty.toLowerCase()}.` : "At this price it comes without a warranty.",
+          m8 && cheapest === m8 && "Each of its two bulbs still has its own separate driver."
+        ),
+        covered.length > 0 &&
+          `From ${rs(coveredFrom)} the kits here carry ${kinds.length === 1 ? `a ${kinds[0].toLowerCase()}` : "a warranty"}. The table below gives the sockets, price and warranty of each kit.`,
+        para(
+          projectors.length > 0 &&
+            `Mini projector lens bulbs (${listText(projectors)}) put a small lens in front of the LED for a sharp cut-off line.`,
+          shPro && "The SH Pro gives white and warm yellow light from one light.",
+          c.has("ktm-ai-led-headlight") && "The KTM Ai kit has 2 bulbs (one pair) with external drivers and is controlled from a mobile app."
+        ),
+        `Which one is best for you depends on the socket your car takes and on what you put first: ${reasons}. Not sure about the socket? Pick your car in ${SHOP_BY_CAR}, or send your car model and year on WhatsApp (${whatsapp}).`,
+        `All ${all.count} of our kits, up to ${rs(all.max)}, are on the ${pageLink("led-headlights", "car LED headlights")} page. ${COD_LINE}`,
+      ],
+      faqs: [
+        {
+          q: "Which is the cheapest (sasti) LED headlight you sell?",
+          a: `The ${cheapest.name}, at ${priceText(cheapest)}. ${cheapest.warranty ? `It carries a ${cheapest.warranty.toLowerCase()}.` : "It has no warranty."}`,
+        },
+        { q: "What is the price of cheap LED headlights?", a: c.priceAnswer("kits") },
+        {
+          q: "Which is the best budget LED headlight for my car?",
+          a: `No one kit is the best for every car. It depends on the socket your car takes and on what you put first: ${reasons}. Send your car model and year on WhatsApp (${whatsapp}) and we tell you which of these kits fit it.`,
+        },
+        { q: "Do cheap LED headlights have a warranty?", a: warrantyAnswer(c.products) },
+        {
+          q: "Is fitting included?",
+          a: `Yes. Fitting and beam calibration are free at our workshop: ${SHOP_ADDRESS} (${HOURS}).`,
+        },
+        {
+          q: "Which socket does my car use?",
+          a: `The kits here come in ${listText(c.sockets)}. The socket depends on your car model and year: pick your car in ${SHOP_BY_CAR} on this site to see the kits that fit it, or send your model and year on WhatsApp (${whatsapp}).`,
+        },
+        m8 && {
+          q: "Will a budget LED headlight show an error on my dashboard?",
+          a: "Our car headlight kits are plug and play and, except for the budget M8 Pro, Canbus error-free.",
+        },
+      ],
+      table: {
+        title: "Price and warranty of each kit",
+        caption: "Budget LED headlight kits: sockets, price and warranty, lowest price first",
+        columns: ["Kit", "Sockets", "Price", "Warranty"],
+        rows: c.products.map((p) => [
+          { text: p.name, href: `/product/${p.slug}/` },
+          p.specifications?.Socket ?? "Ask us",
+          priceText(p),
+          warrantyLine(p),
+        ]),
+      },
+    };
+  },
+
+  "liu-hjg-fog-lights": (c) => {
+    // A model counts as "with a page" only while its product is live.
+    const pageOf = (m: (typeof LIU_HJG_MODELS)[number]) => (m.productSlug ? c.has(m.productSlug) : undefined);
+    const others = LIU_HJG_MODELS.filter((m) => !pageOf(m));
+    const total = LIU_HJG_MODELS.length;
+    const pairs = others.filter((m) => m.soldAs === "Pair");
+    const singles = others.filter((m) => m.soldAs === "Single piece");
+    const label = (m: (typeof LIU_HJG_MODELS)[number]) => `${m.model} (${lowerFirst(m.type)})`;
+    const four = c.has("liu-hjg-projector-fog-lights-4-lens");
+    const fourCode = four ? LIU_HJG_MODELS.find((m) => m.productSlug === four.slug)?.model : undefined;
+    const fourBox = four?.specifications?.["Maker's Box Rating"];
+    const priced = c.products.map((p) => `${p.name} ${priceText(p)}`);
+    const askPrice = (m: (typeof LIU_HJG_MODELS)[number]) =>
+      WA_ASK(`Assalam-o-Alaikum Hasnain Auto, please tell me the price of the LIU HJG ${m.model} (${lowerFirst(m.type)}).`);
+    return {
+      name: extraPageName("liu-hjg-fog-lights"),
+      h1: "LIU HJG Fog Lights",
+      aboutTitle: "HJG models and prices",
+      titleStem: "LIU HJG Fog Lights Price in Rawalpindi",
+      description: `HJG fog lights price in Pakistan: ${four ? `LIU HJG 4 lens projector pair ${priceText(four)}` : c.range}${others.length > 0 ? `, ${others.length} more HJG models on WhatsApp` : ""}. Fitting in ${address.area}, ${address.city}. COD Pakistan.`,
+      lead: `HJG fog lights from LIU HJG at ${SHOP}: ${num(total)} models, from single LED fog lights to 3 lens and 4 lens pairs.${four ? ` The 4 lens projector pair is ${priceText(four)}.` : ""}${others.length > 0 ? " For any other model, ask the price on WhatsApp." : ""}`,
+      headMeta: { count: total, noun: "models", tail: four ? `4 lens pair ${priceText(four)}` : c.range },
+      body: [
+        four &&
+          `The ${link("LIU HJG 4 lens projector fog lights", `/product/${four.slug}/`)}${fourCode ? ` (model ${fourCode})` : ""} are a pair of lights with four projector lenses in each. They give white light, yellow light or both together, with a high beam and a dipper. They sit behind the front grille, which is why people also call them HJG grill lights. Price: ${priceText(four)} a pair${four.warranty ? `, with a ${four.warranty.toLowerCase()}` : ""}.`,
+        others.length > 0 &&
+          para(
+            `The other ${num(others.length)} models have no page of their own yet, so the table below lists them by model code.`,
+            pairs.length > 0 && `Sold in pairs: ${listText(pairs.map(label))}.`,
+            singles.length > 0 && `Sold as single pieces: ${listText(singles.map(label))}.`
+          ),
+        others.length > 0 &&
+          `To get a price, tap "Ask the price on WhatsApp" next to the model: the message already names it. Send your car or bike with it and we tell you whether that light suits it.`,
+        `Fitting is available at ${SHOP_ADDRESS} (${HOURS}). ${COD_LINE} For off-road light bars, see the ${pageLink("fog-lights-light-bars", "fog lights and light bars")}.`,
+      ],
+      faqs: [
+        {
+          q: "What is the price of HJG fog lights in Pakistan?",
+          a: para(
+            `At our shop: ${listText(priced)}.`,
+            others.length > 0 &&
+              `For the other ${num(others.length)} LIU HJG models (${listText(others.map((m) => m.model))}), ask us on WhatsApp (${whatsapp}) and we send the price.`
+          ),
+        },
+        {
+          q: "Which HJG lights do you have?",
+          a: `${num(total)[0].toUpperCase()}${num(total).slice(1)} LIU HJG models: ${listText(LIU_HJG_MODELS.map(label))}.`,
+        },
+        {
+          q: "Where can I buy HJG lights in Rawalpindi?",
+          a: `At Hasnain Auto: ${SHOP_ADDRESS} (${HOURS}). Fitting is available at the shop.`,
+        },
+        {
+          q: "Do you send HJG lights to other cities?",
+          a: `Yes. ${four ? "The 4 lens pair can be ordered on this site, and any other model on WhatsApp" : "Order on WhatsApp"} (${whatsapp}). ${COD_LINE}`,
+        },
+        four && {
+          q: "Is the HJG 4 lens fog light for a car or a bike?",
+          a: `It is the big 4 lens light for cars, and the price is for two lights. For a motorcycle, see our ${pageLink("motorcycle-led-headlights", "motorcycle LED headlights")}.`,
+        },
+        !!(four && fourBox) && {
+          q: "How many watts is the HJG 4 lens fog light, and is it waterproof?",
+          a: `The maker's box says ${fourBox}. That is the maker's rating, printed on the box.`,
+        },
+        !!(four && four.warranty) && {
+          q: "What warranty do HJG lights have?",
+          a: `The 4 lens pair has a ${(four.warranty as string).toLowerCase()}.${others.length > 0 ? " For another model, ask about its warranty when you ask the price." : ""}`,
+        },
+      ],
+      table: {
+        title: "LIU HJG models",
+        caption: "LIU HJG fog light models: type, how each is sold, and price",
+        columns: ["Model", "Type", "Sold as", "Price"],
+        rows: LIU_HJG_MODELS.map((m) => {
+          const product = pageOf(m);
+          return product
+            ? [{ text: `LIU HJG ${m.model}`, href: `/product/${product.slug}/` }, m.type, m.soldAs, priceText(product)]
+            : [
+                `LIU HJG ${m.model}`,
+                m.type,
+                m.soldAs,
+                { text: "Ask the price on WhatsApp", href: askPrice(m), label: `Ask the price of the LIU HJG ${m.model} on WhatsApp` },
+              ];
+        }),
+      },
     };
   },
 
@@ -529,7 +787,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       lead: `LED fog lights and off-road light bars, sold in pairs with brackets and hardware in the box: ${c.count === 1 ? "one model" : `${num(c.count)} models`} at ${c.range}, from ${SHOP}.`,
       body: [
         hjg &&
-          `The ${link("LIU HJG projector fog lights", `/product/${hjg.slug}/`)} are our signature pair, also called grill lights because they sit behind the front grille. Each light has four projector lenses and gives white light, yellow light or both together, with a high beam and a dipper. The wiring is plug-in.`,
+          `The ${link("LIU HJG projector fog lights", `/product/${hjg.slug}/`)} are our signature pair, also called grill lights because they sit behind the front grille. Each light has four projector lenses and gives white light, yellow light or both together, with a high beam and a dipper. The wiring is plug-in. Every LIU HJG model we sell is on the ${pageLink("liu-hjg-fog-lights", "LIU HJG fog lights")} page.`,
         (four || five) &&
           `${four && five ? "The two light bars use" : "The light bar uses"} projector lenses and ${four && five ? "give" : "gives"} white (6000K) light for dark roads and yellow (3000K) light for fog, rain and dust. Yellow is the colour to switch to in fog: it cuts through fog, dust and heavy rain and reduces glare.`,
         para(
@@ -673,6 +931,8 @@ const buildPage = (slug: CollectionSlug): CollectionPage | null => {
     maxPrice: ctx.max,
     priceRange: ctx.range,
     image: ogImage(slug, first.images[0], `${copy.h1} at Hasnain Auto, ${address.area}, ${address.city}`),
+    headMeta: copy.headMeta,
+    table: copy.table,
   };
 };
 
