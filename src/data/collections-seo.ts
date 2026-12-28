@@ -495,7 +495,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
           c.has("sh-pro-two-colour-led-headlight") && "The SH Pro gives white and warm yellow light from one light.",
           c.has("ktm-ai-led-headlight") && "The KTM Ai kit has 2 bulbs (one pair) with external drivers and is controlled from a mobile app."
         ),
-        `All car headlight kits are Canbus error-free and plug and play. Not sure which socket your car takes? Pick your car in ${SHOP_BY_CAR} to see the kits that fit it, or send your car model and year on WhatsApp. You can order with cash on delivery anywhere in Pakistan.`,
+        `Our car headlight kits are plug and play and, except for the budget M8 Pro, Canbus error-free. Not sure which socket your car takes? Pick your car in ${SHOP_BY_CAR} to see the kits that fit it, or send your car model and year on WhatsApp. You can order with cash on delivery anywhere in Pakistan.`,
       ],
       faqs: [
         { q: "What is the price of LED headlights?", a: c.priceAnswer("kits") },
@@ -507,7 +507,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
           q: "Is fitting included?",
           a: `Yes. Fitting and beam calibration are free at our workshop: ${SHOP_ADDRESS}.`,
         },
-        { q: "Will LED headlights show an error on my dashboard?", a: "The car headlight kits are Canbus error-free and plug and play." },
+        { q: "Will LED headlights show an error on my dashboard?", a: "Our car headlight kits are plug and play and, except for the budget M8 Pro, Canbus error-free." },
         projectors.length > 0 && {
           q: "What is a projector lens LED bulb?",
           a: `A mini projector lens bulb has a small lens in front of the LED that gives a sharp cut-off line. Here: ${listText(projectors)}.`,

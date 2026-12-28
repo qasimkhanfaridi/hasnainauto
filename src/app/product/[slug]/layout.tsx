@@ -51,6 +51,14 @@ const SEO_COPY: Record<string, { name: string; lead: string }> = {
     name: "LIU HJG Grill Fog Light",
     lead: "LIU HJG 4-lens projector fog lights (pair), white and yellow light.",
   },
+  "m8-pro-led-headlight": {
+    name: "M8 Pro LED Headlight",
+    lead: "M8 Pro LED headlight pair with separate drivers, H4 / H11 / 9005.",
+  },
+  "blaze-18000w-led-headlight": {
+    name: "Blaze 18000W LED Light",
+    lead: "Blaze LED headlight pair, 4 copper pipes, Canbus, about 220W real power.",
+  },
   "4x4-led-off-road-light-bar-4-lens": {
     name: "4-Lens LED Light Bar",
     lead: "Pair of 4-lens LED off-road light bars for 4x4s, spot + flood, 12V.",

@@ -450,6 +450,87 @@ What's in the Box?
     warranty: "1-Year Replacement Warranty",
   },
   {
+    id: "m8-pro-led-headlight",
+    productNumber: 42,
+    name: "M8 Pro LED Headlight (Pair)",
+    slug: "m8-pro-led-headlight",
+    shortDescription: "Our lowest-priced car LED headlight kit: 2 bulbs, each with its own driver, in H4, H11 or 9005.",
+    // Facts: said by the shop on camera and seen on the box and the bulb (26 Dec 2026). Price: the owner, 28 Dec 2026.
+    // The big numbers on the box are marketing figures: do not repeat them as watts or lumens.
+    description: `A good LED headlight on a small budget. The M8 Pro is our lowest-priced car headlight kit, and it still comes with a separate driver (ballast) for each bulb.
+
+Which Sockets Are Available?
+H4, H11 and 9005. Each socket is a separate kit, so tell us which one your car uses. One H4 pair gives low and high beam. An H11 or 9005 pair does one beam, low or high.
+
+Not Sure About Your Socket?
+Send us your car's model and year on WhatsApp and we check it before we send the kit.
+
+Fitting at Our Saddar Shop:
+Bring your car to our shop in Saddar, Rawalpindi. We fit the bulbs and set the beam so it does not trouble other drivers.
+
+What's in the Box?
+- 2 LED bulbs (one pair)
+- 2 drivers, one for each bulb`,
+    category: "led-lights",
+    subcategory: "Headlight LEDs",
+    basePrice: 2700,
+    price: 2700,
+    inStock: true,
+    brand: "M8 Pro",
+    rating: 0,
+    reviewCount: 0,
+    images: ["/images/products/m8-pro-led-headlight-pair.jpg", "/images/products/m8-pro-led-headlight-chip.jpg", "/images/products/m8-pro-led-headlight-lit.jpg", "/images/products/m8-pro-led-headlight-box.jpg"],
+    features: ["Lowest price in our car headlight range", "Separate driver (ballast) for each bulb", "Finned cooling base", "One box = 2 bulbs (one pair)"],
+    specifications: {"Socket": "H4 / H11 / 9005", "Sold As": "Pair (2 bulbs)", "Driver": "Separate driver for each bulb", "Cooling": "Finned base"},
+    vehicleCompatibility: { universal: true },
+    relatedSlugs: ["ktm-ai-led-headlight", "sh-pro-two-colour-led-headlight", "blaze-18000w-led-headlight"],
+    warranty: "1-Year Replacement Warranty",
+  },
+  {
+    id: "blaze-18000w-led-headlight",
+    productNumber: 43,
+    name: "Blaze 18000W LED Headlight (Pair)",
+    slug: "blaze-18000w-led-headlight",
+    shortDescription: "Blaze LED headlight kit with 4 copper pipes and Canbus, about 220W real power, in a metal carry case.",
+    // Facts: said by the shop on camera (26 Dec 2026): real power 220W, 4 copper pipes, Korean chip, Canbus, 1-year warranty.
+    // 6000K and DC 12V/24V: read off the label on the cable. Price and sockets: the owner, 28 Dec 2026.
+    description: `The Blaze is one of the strongest headlight kits on our shelf, and it comes in a blue metal carry case.
+
+18000W on the Box, About 220W in Real Life:
+We tell you this openly: 18000W is only the figure printed on the box. The real power is about 220W.
+
+Four Copper Pipes:
+Strong LEDs get hot. Four copper pipes inside the bulb carry the heat to the finned base, away from the Korean LED chips.
+
+Canbus for Newer Cars:
+Some newer cars show a bulb error on the dashboard after an LED change. The Blaze has Canbus built in to prevent that. Tell us your car's model and year and we check it first.
+
+Which Sockets Are Available?
+H4, H11, 9005 and 9006. Each socket is a separate kit. One H4 pair gives low and high beam. The other sockets do one beam, low or high.
+
+Fitting at Our Saddar Shop:
+Bring your car to our shop in Saddar, Rawalpindi. We fit the kit and set the beam there. For other cities we send it with cash on delivery.
+
+What's in the Case?
+- 2 LED bulbs (one pair)
+- 2 drivers
+- Instruction card`,
+    category: "led-lights",
+    subcategory: "Headlight LEDs",
+    basePrice: 13500,
+    price: 13500,
+    inStock: true,
+    brand: "Blaze",
+    rating: 0,
+    reviewCount: 0,
+    images: ["/images/products/blaze-18000w-led-headlight-pair.jpg", "/images/products/blaze-18000w-led-headlight-lit.jpg", "/images/products/blaze-18000w-led-headlight-chip.jpg", "/images/products/blaze-18000w-led-headlight-case.jpg", "/images/products/blaze-18000w-led-headlight-box.jpg"],
+    features: ["About 220W real power (box says 18000W)", "4 copper pipes for cooling", "Canbus built in", "Korean LED chips, 6000K white", "Metal carry case"],
+    specifications: {"Socket": "H4 / H11 / 9005 / 9006", "Sold As": "Pair (2 bulbs, 2 drivers)", "Real Power": "About 220W", "Maker's Box Rating": "18000W", "Colour Temperature": "6000K", "Voltage": "DC 12V / 24V", "Cooling": "4 copper pipes and finned base"},
+    vehicleCompatibility: { universal: true },
+    relatedSlugs: ["mother-6-copper-led-headlights", "b-pro-8-copper-led-headlights", "copper-led-headlights-h4-wooden-box", "m8-pro-led-headlight"],
+    warranty: "1-Year Replacement Warranty",
+  },
+  {
     id: "4x4-led-off-road-light-bar-4-lens",
     productNumber: 7,
     name: "4x4 LED High Power Off-Road Light Bar (4-Lens)",
@@ -1944,6 +2025,8 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
     "mother-6-copper-led-headlights",
     "b-pro-8-copper-led-headlights",
     "mother-led-headlights-green",
+    "blaze-18000w-led-headlight",
+    "m8-pro-led-headlight",
   ],
   "high-beam": [
     "sh-pro-two-colour-led-headlight",
@@ -1957,6 +2040,8 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
     "mother-6-copper-led-headlights",
     "b-pro-8-copper-led-headlights",
     "mother-led-headlights-green",
+    "blaze-18000w-led-headlight",
+    "m8-pro-led-headlight",
   ],
   "fog-lights": ["liu-hjg-projector-fog-lights-4-lens", "4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
   "parking-lights": [

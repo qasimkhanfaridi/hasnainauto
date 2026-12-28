@@ -298,6 +298,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   // or the motorcycle pods (also filed as "Headlight LEDs", Type "Motorcycle headlight").
   const isHeadlightKit =
     isLed && product.subcategory === "Headlight LEDs" && product.specifications?.Type !== "Motorcycle headlight";
+  // The shop has not said that the budget M8 Pro kit is Canbus error-free, so its page does not claim it.
+  const isCanbusKit = isHeadlightKit && product.slug !== "m8-pro-led-headlight";
   const isPoshish = !!product.isSeatCover || product.category === "seat-covers";
   const variantLabel = product.isSeatCover
     ? `${selectedQuality.label} | ${carSizeLabel} | ${selectedColor.color}`
@@ -1091,7 +1093,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     <>
                       <li>
                         <Plug className="ns-i" aria-hidden="true" />
-                        Canbus error-free, plug &amp; play
+                        {isCanbusKit ? "Canbus error-free, plug & play" : "Plug & play"}
                       </li>
                       <li>
                         <Wrench className="ns-i" aria-hidden="true" />
