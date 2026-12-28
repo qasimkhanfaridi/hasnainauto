@@ -277,6 +277,17 @@ const warrantyAnswer = (products: Product[]): string => {
   const none = products.filter((p) => !p.warranty).map((p) => p.name);
   const covered = products.filter((p) => p.warranty);
   const kinds = unique(covered.map((p) => p.warranty as string));
+  // Two warranties on one page (28 Dec 2026: Blaze 2000, 6 months): name the kits that differ from the usual one.
+  const usual = [...kinds].sort(
+    (a, b) => covered.filter((p) => p.warranty === b).length - covered.filter((p) => p.warranty === a).length
+  )[0];
+  const differ = covered.filter((p) => p.warranty !== usual);
+  if (differ.length > 0)
+    return para(
+      none.length > 0 && `The ${listText(none)} ${none.length > 1 ? "have" : "has"} no warranty.`,
+      ...differ.map((p) => `The ${p.name} has a ${(p.warranty as string).toLowerCase()}.`),
+      `The other ${num(covered.length - differ.length)} kits here each carry a ${usual.toLowerCase()}.`
+    );
   return para(
     none.length > 0 && `The ${listText(none)} ${none.length > 1 ? "have" : "has"} no warranty.`,
     covered.length > 0 &&

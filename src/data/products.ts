@@ -546,7 +546,7 @@ What's in the Case?
     description: `The Blaze 2000 is the smaller Blaze kit, at less than half the price of the Blaze 18000W. The light is 6500K white, and each bulb has its own separate driver (ballast).
 
 Does It Have a Warranty?
-No. The Blaze 2000 comes without a warranty. The Blaze 18000W has a 1-year replacement warranty.
+Yes, 6 months. The Blaze 18000W has a 1-year replacement warranty.
 
 Is It Really 2000 Watts?
 No. 2000W is only the figure printed on the box, so do not compare kits by it.
@@ -572,10 +572,11 @@ What's in the Box?
     rating: 0,
     reviewCount: 0,
     images: ["/images/products/blaze-2000-h4-led-headlight-two-sets.jpg", "/images/products/blaze-2000-h4-led-bulb-real-photo.jpg", "/images/products/blaze-2000-h4-led-headlight-lights-on.jpg", "/images/products/blaze-2000-h4-led-bulb-driver-real-photo.jpg", "/images/products/blaze-2000w-led-headlight-box.jpg"],
-    features: ["6500K white light", "Separate driver (ballast) for each bulb", "Black finned cooling base", "One box = 2 bulbs (one pair)", "No warranty on this kit"],
-    specifications: {"Socket": "H4 / H11 / 9005 / 9006", "Sold As": "Pair (2 bulbs, 2 drivers)", "Colour Temperature": "6500K", "Voltage": "12V", "Maker's Box Rating": "2000W", "Cooling": "Finned base", "Warranty": "No warranty"},
+    features: ["6500K white light", "Separate driver (ballast) for each bulb", "Black finned cooling base", "One box = 2 bulbs (one pair)", "6-month warranty"],
+    specifications: {"Socket": "H4 / H11 / 9005 / 9006", "Sold As": "Pair (2 bulbs, 2 drivers)", "Colour Temperature": "6500K", "Voltage": "12V", "Maker's Box Rating": "2000W", "Cooling": "Finned base", "Warranty": "6 months"},
     vehicleCompatibility: { universal: true },
     relatedSlugs: ["blaze-18000w-led-headlight", "m8-pro-led-headlight", "ktm-ai-led-headlight", "sh-pro-two-colour-led-headlight"],
+    warranty: "6-Month Warranty",
   },
   {
     id: "4x4-led-off-road-light-bar-4-lens",
