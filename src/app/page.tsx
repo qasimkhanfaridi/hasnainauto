@@ -7,8 +7,6 @@ import { HomeProductsShowcase } from "@/components/HomeProductsShowcase";
 import { PoshishBand } from "@/components/PoshishBand";
 import { BrandsStrip } from "@/components/BrandsStrip";
 import { ContactSection } from "@/components/ContactSection";
-import { OpeningOnce } from "@/components/OpeningOnce";
-import { OPENING_INLINE_SCRIPT } from "@/utils/opening";
 import { pageMeta } from "@/config/seo";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { DELIVERY_RULE } from "@/utils/delivery";
@@ -105,25 +103,25 @@ export default function HomePage() {
     <div className="ns-page w-full">
       {/* Opening animation: once per browser session, 1.5 seconds (owner, 25 Dec 2026).
           The inline script runs before the overlay below exists, so on a later full load in
-          the same session the overlay is never painted. <OpeningOnce /> covers coming back
+          the same session the overlay is never painted.  covers coming back
           by a link inside the site, where React draws the overlay again without the script.
           Timings: src/app/showroom.css (.ns-opening) and the letter delays below. */}
-      <script dangerouslySetInnerHTML={{ __html: OPENING_INLINE_SCRIPT }} />
-      <OpeningOnce />
+      
+      
       <div className="ns-opening" aria-hidden="true">
         <span className="ns-opening__shape ns-opening__shape--a" />
         <span className="ns-opening__shape ns-opening__shape--b" />
         <span className="ns-opening__shape ns-opening__shape--c" />
         <span className="ns-opening__shape ns-opening__shape--d" />
         <span className="ns-opening__ghost">HA</span>
-        <div className="ns-opening__mark"><span>H<b>A</b></span></div>
+        <div className="ns-opening__logo"><img src="/icon-512x512.png" alt="" /></div>
         <div className="ns-opening__name">
           {"HASNAIN".split("").map((letter, index) => (
-            <span key={`h-${index}`} style={{ animationDelay: `${(0.46 + index * 0.03).toFixed(2)}s` }}>{letter}</span>
+            <span key={`h-${index}`} style={{ animationDelay: `${(1.55 + index * 0.09).toFixed(2)}s` }}>{letter}</span>
           ))}
           <i />
           {"AUTO".split("").map((letter, index) => (
-            <b key={`a-${index}`} style={{ animationDelay: `${(0.7 + index * 0.03).toFixed(2)}s` }}>{letter}</b>
+            <b key={`a-${index}`} style={{ animationDelay: `${(2.2 + index * 0.09).toFixed(2)}s` }}>{letter}</b>
           ))}
         </div>
         <div className="ns-opening__tag">Decoration &amp; Accessories</div>
