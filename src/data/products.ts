@@ -482,7 +482,7 @@ What's in the Box?
     brand: "M8 Pro",
     rating: 0,
     reviewCount: 0,
-    images: ["/images/products/m8-pro-led-headlight-pair.jpg", "/images/products/m8-pro-led-headlight-chip.jpg", "/images/products/m8-pro-led-headlight-lit.jpg", "/images/products/m8-pro-led-headlight-box.jpg"],
+    images: ["/images/products/m8-pro-h11-led-headlight-two-sets.jpg", "/images/products/m8-pro-h11-led-bulb-real-photo.jpg", "/images/products/m8-pro-h11-led-headlight-lights-on.jpg", "/images/products/m8-pro-led-headlight-box-front.jpg"],
     features: ["Lowest price in our car headlight range", "Separate driver (ballast) for each bulb", "Finned cooling base", "One box = 2 bulbs (one pair)", "No warranty at this price"],
     specifications: {"Socket": "H4 / H11 / 9005", "Sold As": "Pair (2 bulbs)", "Driver": "Separate driver for each bulb", "Cooling": "Finned base", "Warranty": "No warranty"},
     vehicleCompatibility: { universal: true },
