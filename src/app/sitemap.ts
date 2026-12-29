@@ -40,7 +40,21 @@ const PRODUCT_UPDATED: Readonly<Record<string, string>> = {
   "sh-pro-two-colour-led-headlight": "2026-12-28",
   "y6-h4-mini-projector-lens": "2026-12-28",
   "rego-racing-h4-led-headlights": "2026-12-28",
-  "led-headlight-auto-intelligent-system-v150": "2026-12-28",
+  // 29 Dec 2026: new text and links between the pages Google had not added yet.
+  "led-headlight-auto-intelligent-system-v150": "2026-12-29",
+  "copper-led-headlights-h4-wooden-box": "2026-12-29",
+  "4x4-led-off-road-light-bar-4-lens": "2026-12-29",
+  "led-off-road-light-bar-5-lens": "2026-12-29",
+  "rego-motorcycle-led-headlight": "2026-12-29",
+  "aura-retractable-roller-curtains": "2026-12-29",
+  "premium-auto-led-interior-light-kit": "2026-12-29",
+  "led-festoon-bulbs-31mm-21-led": "2026-12-29",
+  "super-bright-t10-led-bulbs": "2026-12-29",
+  "t10-led-bulbs-premium": "2026-12-29",
+  "t10-led-bulbs-super-bright": "2026-12-29",
+  "premium-t10-led-bulbs-ultra-bright": "2026-12-29",
+  "premium-t10-led-bulbs-ultra-bright-ceramic": "2026-12-29",
+  "premium-t10-led-canbus-bulbs-8000k": "2026-12-29",
 };
 
 /** Latest of some YYYY-MM-DD dates (they sort as text); undefined if there are none. */
@@ -58,7 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified: CATALOGUE_UPDATED },
     { url: `${baseUrl}/shop/`, lastModified: CATALOGUE_UPDATED },
-    { url: `${baseUrl}/shop-by-car/`, lastModified: SITE_UPDATED },
+    { url: `${baseUrl}/shop-by-car/`, lastModified: "2026-12-29" },
     { url: `${baseUrl}/categories/`, lastModified: CATALOGUE_UPDATED },
     { url: `${baseUrl}/contact/`, lastModified: SITE_UPDATED },
   ];

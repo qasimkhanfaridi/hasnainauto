@@ -38,7 +38,7 @@ import { BUSINESS_CONFIG } from "@/config/business";
 import { POSHISH_MADE_TO_ORDER, POSHISH_READY_DAYS } from "@/utils/poshish";
 import { categoryHref } from "@/config/navigation";
 import { collectionSlugForId } from "@/app/collections/collection-urls";
-import { COLLECTION_PAGES, getCollectionPage } from "@/data/collections-seo";
+import { COLLECTION_PAGES, getCollectionPage, textParts } from "@/data/collections-seo";
 import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
@@ -101,6 +101,18 @@ const RETURN_POINTS_POSHISH = [
   "If the fit is wrong or there is a fault, we fix it or remake it free of charge.",
 ];
 
+// "[text](/path/)" in a paragraph or bullet is a link to another page of this site (29 Dec 2026).
+const withLinks = (text: string) =>
+  textParts(text).map((part, i) =>
+    typeof part === "string" ? (
+      part
+    ) : (
+      <Link key={i} href={part.href} className="font-semibold text-ink underline underline-offset-[3px] hover:text-price">
+        {part.text}
+      </Link>
+    )
+  );
+
 // Renders a product description: lines ending in ":" or "?" and ALL-CAPS
 // lines are headings, "- "/"• "/"✔" lines are bullets (red slash bullets),
 // "Label | Value" lines are spec rows (.ns-table), "---" is a separator.
@@ -115,7 +127,7 @@ function DescriptionBlock({ text }: { text: string }) {
       blocks.push(
         <ul key={k++}>
           {items.map((b, i) => (
-            <li key={i}>{b}</li>
+            <li key={i}>{withLinks(b)}</li>
           ))}
         </ul>
       );
@@ -157,7 +169,7 @@ function DescriptionBlock({ text }: { text: string }) {
       clean.endsWith(":") ||
       clean.endsWith("?") ||
       (clean.length <= 90 && /[A-Z]/.test(clean) && clean === clean.toUpperCase());
-    blocks.push(isHeading ? <h3 key={k++}>{clean}</h3> : <p key={k++}>{clean}</p>);
+    blocks.push(isHeading ? <h3 key={k++}>{clean}</h3> : <p key={k++}>{withLinks(clean)}</p>);
   }
   flush();
   return <div className="ns-desc">{blocks}</div>;

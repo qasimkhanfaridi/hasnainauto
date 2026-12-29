@@ -373,17 +373,25 @@ Key Features & Engineering:
     name: "Copper LED Headlights H4 (Wooden Box)",
     slug: "copper-led-headlights-h4-wooden-box",
     shortDescription: "Copper-bodied H4 LED headlights in a premium wooden presentation box.",
-    description: `Turn Night into Day! Experience Unmatched Brightness, Zero Overheating, and Luxury Craftsmanship.
+    description: `H4 Copper LED Headlights in a Wooden Box
 
-Upgrade your driving safety and give your car a bold, modern look with our flagship Quad-Copper Pipe LED Headlight Kit presented in an exclusive Luxury Wooden Gift Box. Engineered for automotive enthusiasts who refuse to compromise on visibility, these bulbs deliver a razor-sharp, pure white beam that cuts through pitch-black roads, rain, and fog without blinding oncoming traffic.
+Two copper-coloured LED headlight bulbs and their drivers lie in cut foam inside a red wooden box with a metal latch. The box makes it a good gift, but the reason to buy this kit is the cooling.
 
-Key Features & Engineering:
-- 4x Vacuum Copper Heat Pipes: Built with advanced quad-copper heat-conducting tubes that instantly pull heat away from the high-power LED chips, ensuring consistent maximum brightness without dimming.
-- Heavy-Duty Zinc Alloy Body: Precision-crafted zinc alloy housing offers superior durability, shock resistance, and sleek metallic aesthetics.
-- High-Speed Aluminum Turbo Fan: Integrated silent aluminum cooling fan works alongside the copper pipes to maintain optimal operating temperatures even on long highway drives.
-- Intelligent External CANBUS Driver: Comes with a dedicated metallic control box to ensure stable current, zero flickering, and error-free installation on modern vehicles.
-- Focused Beam Pattern (H4 Dual-Beam Design): Features precision-aligned high-intensity LED chips that replicate halogen filament positioning for a clean cut-off line and wide road coverage.
-- 1-Year Hassle-Free Replacement Warranty: Buy with complete peace of mind — backed by Hasnain Auto Decoration Accessories with a full 1-year replacement guarantee.`,
+LED chips lose light when they get hot. In this bulb four copper pipes carry the heat from the chips down to the metal body, and a fan blows it out at the back. Copper moves heat faster than aluminium.
+
+Good to know:
+- Socket: H4 only (low and high beam in one bulb)
+- Cooling: 4 copper heat pipes and an aluminium fan
+- Body: zinc alloy
+- Drivers: 2 external Canbus driver boxes on braided cable
+- Fitting: plug and play
+- Box: 2 bulbs, 2 drivers and the wooden box
+
+Does my car take H4?
+H4 is used in cars such as the Suzuki Alto, Cultus, Wagon R and Swift, the Toyota Yaris and the Honda City. See the [list of bulb sizes by car](/shop-by-car/#bulb-sizes), or look for "H4" on your old bulb. This kit is not made for H11, 9005 or 9006 headlights.
+
+Other copper kits?
+The [Mother 6 Copper kit](/product/mother-6-copper-led-headlights/) and the [B Pro 8 Copper kit](/product/b-pro-8-copper-led-headlights/) also use copper for cooling. All our kits are on the [LED headlights page](/collections/led-headlights/).`,
     category: "led-lights",
     subcategory: "Headlight LEDs",
     basePrice: 15500,
@@ -708,30 +716,31 @@ Fitting is available at our shop in Saddar, Rawalpindi, which is open every day.
     name: "4x4 LED High Power Off-Road Light Bar (4-Lens)",
     slug: "4x4-led-off-road-light-bar-4-lens",
     shortDescription: "Pair of 4-lens LED off-road light bars for pickups and 4x4s.",
-    description: `Product Overview:
-Upgrade your vehicle's visibility, safety, and aggressive off-road look with the 4-Lens LED Projector Light Bar from Hasnain Auto. Engineered for extreme performance, this auxiliary light bar features advanced quad-projector lenses that concentrate light into a powerful, razor-sharp beam — ensuring maximum road coverage without blinding oncoming traffic. Whether you are driving through dense fog, heavy rain, or dark off-road trails, this multi-mode light guarantees crystal-clear vision.
+    description: `4-Lens LED Light Bars for Pickups, 4x4s and Cars
 
-Key Features & 4-in-1 Lighting Modes:
-Adapt instantly to any weather or driving condition with four versatile built-in light modes:
-- Pure White Light (6000K): Delivers a crisp, ultra-bright beam for standard night driving and clear highways.
-- Golden Yellow Light (3000K): Cuts effortlessly through heavy fog, dust storms, and downpours, offering superior penetration and reducing glare.
-- Yellow & White Mix (Dual Beam): Combines both colors to give you maximum brightness and wide peripheral road coverage.
-- Strobe / Flicker Mode: Perfect for emergency situations, foggy conditions, or off-road group convoys to make your vehicle instantly visible.
+This is the shorter of our two light bars: a pair, with four projector lenses in each bar. In the first photo one is above and one is below the bull bar of a pickup. The short body also suits a car bumper or grille with little space.
 
-Product Specifications & Build Quality:
-- Quad-Projector Lens Technology: Features 4 high-intensity magnifying lenses that maximize light output and prevent scattering.
-- Universal Fitment: Designed with a flexible mounting system to fit effortlessly on the front bumper, grille, or bull bar of almost any car, SUV, 4x4 (Hilux, Revo, Prado, Land Cruiser), or pickup truck.
-- Rugged All-Weather Build: Built with a heavy-duty, die-cast aluminum housing that provides exceptional heat dissipation, waterproofing, and durability against rough terrains.
-- Energy Efficient: High illumination output with low power consumption, ensuring zero strain on your vehicle's battery.
+Four light modes:
+- White (6000K) for a clear road at night
+- Yellow (3000K) for fog, rain and dust
+- White and yellow together for the most light
+- Flashing mode for emergencies and off-road groups
 
-What's in the Box?
-- 2x 4-Lens LED Projector Light Bars (Left & Right Pair)
-- Complete Heavy-Duty Mounting Brackets & Fitting Hardware (Nuts/Bolts)
+Good to know:
+- Sold as: a pair of bars
+- Lenses: 4 in each bar
+- Body: die-cast aluminium, sealed against water
+- Mounting: front bumper, grille or bull bar
+- In the box: 2 light bars, mounting brackets, nuts and bolts
 
-Why Shop From Hasnain Auto?
-- 100% Quality Assurance: Rigorously tested for durability and performance.
-- Professional Installation Available: Physical fitting services available at our Saddar, Rawalpindi showroom.
-- Hassle-Free Shopping: Enjoy Cash on Delivery (COD) right at your doorstep across Pakistan.`,
+Will they fit my Hilux, Revo or Prado?
+Yes, if there is a bull bar, bumper or grille bar to bolt the brackets to. They are not made for one model: the brackets are universal. Measure the free space first, or bring the vehicle to our Saddar shop. Fitting is available there.
+
+4 lenses or 5 lenses?
+Take this one for the smaller size and the extra modes. Take the [5-lens bar](/product/led-off-road-light-bar-5-lens/) for a longer row of light. If you want lights hidden behind the grille of a car, look at the [LIU HJG projector fog lights](/collections/liu-hjg-fog-lights/) instead.
+
+Using them on the road?
+Aim them low, use yellow in fog, and switch them off when a car comes towards you. The flashing mode is for emergencies and off-road use only.`,
     category: "led-lights",
     subcategory: "Fog Lights",
     basePrice: 4000,
@@ -752,16 +761,28 @@ Why Shop From Hasnain Auto?
     name: "LED Off-Road Light Bar (5-Lens)",
     slug: "led-off-road-light-bar-5-lens",
     shortDescription: "Pair of 5-lens LED off-road light bars — same line as the 4-lens.",
-    description: `Conquer Darkness, Fog & Off-Road Trails! 5-Lens Dual-Color White & Amber Projector Pods with Red Accent Housing.
+    description: `5-Lens LED Light Bars for Bull Bar, Bumper or Roof
 
-Command the toughest trails, pitch-black highways, and heavy winter fog with the LED Off-Road Light Bar (5-Lens). Engineered with five high-precision optical projector lenses housed inside a rugged matte-black die-cast aluminum body with aggressive red side accents, these compact light bars deliver extreme forward reach and wide peripheral coverage. Featuring dual-color white and amber/yellow illumination, you can switch effortlessly between crisp 6000K white light for clear night driving and penetrating 3000K yellow light for fog, rain, and dusty off-road conditions.
+A pair of short light bars with five round projector lenses in a row. Each lens gathers the light of its LED and throws it forward, so the bar lights the road ahead in one wide beam and not in a loose glow.
 
-Key Features & Engineering:
-- 5-Lens Optical Projector Array: Five individual convex projector lenses focus high-intensity LED output into a wide, sharp, long-throw beam with zero dark spots.
-- Dual-Color White & Yellow Modes: Switch seamlessly between 6000K crystal-white light for dark roads and 3000K golden-yellow light for cutting through thick fog, smog, and heavy rain.
-- Rugged Black & Red Die-Cast Aluminum Housing: Heavy-duty finned metal body with red anodized accents dissipates heat rapidly and resists water, mud, dust, and extreme vibrations.
-- Universal 12V–24V Compatibility: Ideal for 4x4 SUVs, pickup trucks, jeeps, car bumpers/grilles, and heavy motorcycles.
-- Complete Mounting Hardware Included: Comes with sturdy black metal mounting brackets and stainless bolts for flexible installation on bumpers, roof racks, bull bars, or crash guards.`,
+You get two colours. White (6000K) is for a clear, dark road. Yellow (3000K) is for fog, rain and dust, because it throws back less glare than white.
+
+Good to know:
+- Sold as: a pair of bars
+- Lenses: 5 in each bar
+- Colours: white 6000K and yellow 3000K
+- Body: black die-cast aluminium with red ends and cooling fins
+- Voltage: 12V
+- In the box: 2 bars, metal brackets, nuts and bolts
+
+Where can I mount them?
+On a bull bar, on the bumper or on a roof rack. Hold the bracket in place first and check that the bar does not cover the number plate or block the air to the radiator.
+
+5 lenses or 4 lenses?
+The 5-lens bar is the longer one, with a wider row of light. The [4-lens bar](/product/4x4-led-off-road-light-bar-4-lens/) is shorter, so it fits a narrow gap, and it has two extra modes: white and yellow together, and a flashing mode. Both have the same style of body and brackets.
+
+Using them on the road?
+Aim them low and switch them off when a car comes towards you. Fitting is available at our Saddar workshop.`,
     category: "led-lights",
     subcategory: "Fog Lights",
     basePrice: 4500,
@@ -782,17 +803,24 @@ Key Features & Engineering:
     name: "REGO Motorcycle LED Headlight",
     slug: "rego-motorcycle-led-headlight",
     shortDescription: "REGO super-bright motorcycle LED headlight — small dual-pod projector.",
-    description: `Compact Size, Massive Output! Dual-Color White & Yellow Projector Beam for Bikes, Cars & Off-Road Rides.
+    description: `REGO Dual-Pod LED Lights for Motorcycles
 
-Ride safely through pitch-black roads, heavy fog, and rain with the REGO Super Bright Motorcycle LED Mini Driving Lights. Engineered with high-precision optical projector lenses inside a rugged red-and-black aluminum casing, these compact auxiliary pods deliver an intense, focused beam pattern without blinding oncoming traffic. Featuring dual-color technology, you can switch seamlessly between crisp 6000K White for clear night cruising and 3000K Golden Yellow for cutting through thick winter fog, smog, and rain.
+Two small round lights with a projector lens in each, made to sit beside or below the headlight of a bike. They add light to your headlight; they do not replace it.
 
-Key Features & Specifications:
-- Dual-Color Beam Mode (White & Yellow): Instant switching between pure white light (high visibility on dark roads) and warm yellow light (all-weather fog and rain penetration).
-- High-Brightness Projector Lens: Optical convex lens focuses 2000LM–3000LM of light into a sharp, wide beam with zero dark spots.
-- Wide Voltage Compatibility (12V–80V DC): Works reliably on almost all motorcycles (70cc, 125cc, 150cc, heavy bikes), cars, rickshaws, and e-bikes without burning out.
-- 20W–25W Efficient Power Output: Delivers maximum illumination while drawing low current, keeping your bike's battery and wiring completely safe.
-- Rugged Waterproof Aluminum Housing: Heavy-duty die-cast aluminum body with red anodized accents resists water, dust, mud, and road vibrations.
-- Adjustable Mounting Brackets Included: Comes with sturdy metal brackets and bolts for easy installation on handlebars, crash guards, front forks, or car bumpers.`,
+Each light gives white for a clear night and yellow for fog and rain, and you change the colour with the switch. The box shows both colours, 20W for each light and 12V to 80V.
+
+Good to know:
+- In the box: 2 lights, wiring and a switch, with brackets and bolts
+- Colours: white 6000K and yellow 3000K
+- Voltage: 12V to 80V DC
+- Body: red and black aluminium, sealed against water
+- Mounting: handlebar, crash guard, front fork or bumper
+
+Will it work on my bike?
+The wide voltage range covers 70cc, 125cc and 150cc bikes, heavy bikes, e-bikes and rickshaws. You need a DC supply. On some small bikes the headlight runs straight from the engine (AC), so take the power from the battery and not from the headlight wire. A bike electrician can check this for you.
+
+REGO or LIU HJG J-C20?
+The REGO is a pair of lights in two colours, with a warranty. The [LIU HJG J-C20](/product/liu-hjg-j-c20-bike-light/) is one light with more modes, including parking and flasher, and has no warranty. See both on the [motorcycle LED lights](/collections/motorcycle-led-headlights/) page.`,
     category: "led-lights",
     subcategory: "Headlight LEDs",
     basePrice: 2500,
@@ -802,8 +830,8 @@ Key Features & Specifications:
     rating: 0,
     reviewCount: 0,
     images: ["/images/products/rego-motorcycle-led-headlight-1.jpg", "/images/products/rego-motorcycle-led-headlight-2.jpg", "/images/products/rego-motorcycle-led-headlight-3.jpg"],
-    features: ["Dual-pod projector", "12V–85V wide voltage", "Super bright"],
-    specifications: {"Voltage": "12V–85V", "Type": "Motorcycle headlight"},
+    features: ["Dual-pod projector", "12V–80V wide voltage", "Super bright"],
+    specifications: {"Voltage": "12V–80V", "Type": "Motorcycle headlight"},
     vehicleCompatibility: { universal: true },
     relatedSlugs: [],
     warranty: "1-Year Replacement Warranty",
@@ -814,16 +842,24 @@ Key Features & Specifications:
     name: "Super Bright T10 LED Bulbs (High Power)",
     slug: "super-bright-t10-led-bulbs",
     shortDescription: "Super bright high-power T10 LED wedge bulbs.",
-    description: `Small Bulb, Massive Upgrade! Crisp 6000K White Glow for Parking Lights, Cabin, Trunk & License Plates.
+    description: `Slim High Power T10 LED Bulbs
 
-Replace dull, yellowish factory bulbs with the Super Bright T10 High-Power LED Bulbs. Encased in a clear, heat-resistant silicone gel body for shock and moisture protection, these compact wedge bulbs feature multiple high-intensity SMD LED chips arranged for 360-degree uniform lighting. Whether used as front parking/pilot lights, interior map/dome lights, trunk lights, or rear license plate lights, they instantly give your vehicle a clean, modern luxury look.
+This is the slim one in our T10 range. The LED chips sit on a flat board sealed in clear silicone gel, with no round sleeve around it, so it goes into narrow lamps where a thicker bulb touches the sides.
 
-Key Features & Specifications:
-- High-Power Multi-SMD LED Chips: Delivers intense, crisp 6000K Crystal White brightness that is up to 3x brighter than standard halogen T10 bulbs.
-- Protective Silicone Gel Coating: Transparent waterproof and shockproof encapsulation protects the LED chips from moisture, dust, and engine heat.
-- Universal T10 Wedge Fitment (W5W / 194 / 168): Fits almost all cars and motorcycles in parking lights, speedometers, door courtesy lights, cabin/map lights, trunk lights, and number plate housings.
-- Energy Saving & Low Heat: Draws minimal 12V DC power, preventing battery drain and avoiding melting of plastic light covers.
-- Easy Plug-and-Play Installation: Simply pull out the old glass bulb and push in the T10 LED—zero wiring or modification needed.`,
+The silicone keeps damp and dust off the chips and takes the small knocks of fitting.
+
+Good to know:
+- Shape: flat and slim, sealed in clear silicone
+- Colour: 6000K white
+- Fit: T10 / W5W / 194 / 168 wedge holders, 12V cars and motorcycles
+- Use: parking (pilot) lights, number plate, cabin, map, door and trunk lights
+- Fitting: pull out the old glass bulb, push this one in, no wiring
+
+Which way should the bulb face?
+In a number plate or cabin lamp, turn the holder so that one flat face points at the cover. That gives more light than having the thin edge face it.
+
+Slim or multi-chip?
+For the strongest light in a parking lamp with a reflector, look at the [Super Bright T10 with more chips](/product/t10-led-bulbs-super-bright/). For a car that shows a bulb warning, take the [Canbus 8000K T10](/product/premium-t10-led-canbus-bulbs-8000k/).`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 1000,
@@ -874,16 +910,26 @@ Key Features & Specifications:
     name: "Premium Auto LED Interior Light Kit",
     slug: "premium-auto-led-interior-light-kit",
     shortDescription: "Rectangular LED panels for car dome and roof lights.",
-    description: `Daylight-Bright Cabin Upgrade! High-Density 48-SMD Total Output with T10 & Spring-Loaded Festoon Adapters for Overhead Consoles, Map & Trunk Lights.
+    description: `LED Panel Kit for the Roof Light
 
-Transform dim, factory-yellow overhead lights into brilliant, daylight-clear cabin illumination with the Premium Auto LED Interior Light Kit. Designed specifically for dual-compartment roof consoles, dome lights, map/reading lights, and trunk housings, this complete kit includes two compact 24-SMD rectangular LED panels (48 bright white LEDs in total). Equipped with both T10 wedge connectors and an adjustable spring-loaded Festoon adapter, these ultra-thin boards install cleanly inside your car's overhead light cover in seconds—flooding your entire interior with crisp 6000K Crystal White light.
+A car roof light is a wide lamp with one small bulb in the middle, so the corners stay dark. This kit fills the lamp with two flat LED panels instead. Each panel has 24 white LEDs, 48 in all, and the photos above show the pair fitted in a real roof console.
 
-Key Features & Specifications:
-- Dual High-Density 24-SMD Panels (48 LEDs Total): Each rectangular board packs 24 high-intensity white SMD chips (4x6 array) for wide, shadow-free cabin illumination.
-- Universal Vehicle Compatibility (T10 & Festoon Adapters): Includes both T10 (W5W) wedge plugs and a spring-loaded adjustable Festoon adapter to fit virtually all car roof, map, door, and trunk light sockets.
-- Sleek Overhead Console Fitment: Slim, low-profile square/rectangular boards sit neatly behind clear or frosted dome light lenses without blocking cover latches.
-- Easy Peel-and-Stick Mounting: Features self-adhesive backing for secure, rattle-free attachment on bumpy roads.
-- Energy Efficient & Low Heat: Runs cool on standard 12V DC automotive power with minimal battery draw and long-lasting durability.`,
+The panels take their power from your old bulb holder. The box has the plugs for the two common types: a T10 wedge plug, and a festoon plug with a spring, so it adjusts to the length of the holder.
+
+What is in the kit:
+- 2 rectangular LED panels, 24 LEDs each
+- T10 (W5W) plug
+- Festoon plug with an adjustable spring
+- Self-adhesive backing on the panels
+
+How do I fit it?
+- Unclip the lamp cover and take out the old bulb
+- Push the plug that matches into the bulb holder
+- Switch the light on once to test. If it stays dark, turn the plug around, because LEDs work one way round only
+- Peel the backing, stick the panels in the lamp and close the cover
+
+Will it fit my lamp?
+Measure the space behind the lamp cover before you order, because the panels need a flat place to stick. For a small lamp a [31mm LED festoon bulb](/product/led-festoon-bulbs-31mm-21-led/) is the simpler choice. For a large round lamp see the [4-panel LED dome light](/product/super-bright-led-interior-dome-lights/).`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 650,
@@ -917,7 +963,7 @@ Good to know:
 - Bulb does not light? Turn it around in the holder: LEDs work one way round only
 
 Which T10 should I pick?
-Choose this one for outside lights on a car without bulb warnings. If your dashboard shows a bulb-out warning with LEDs, take the Canbus 8000K bulb instead.`,
+Choose this one for outside lights on a car without bulb warnings. If your dashboard shows a bulb-out warning with LEDs, take the [Canbus 8000K bulb](/product/premium-t10-led-canbus-bulbs-8000k/) instead.`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 1000,
@@ -951,7 +997,7 @@ Good to know:
 - Before you order: count the lamps you want to change and check each old bulb is the push-in wedge type
 
 Not a wedge bulb?
-Many roof lights use a long festoon bulb with a metal cap at each end. For those, see our 31mm festoon LED bulbs.`,
+Many roof lights use a long festoon bulb with a metal cap at each end. For those, see our [31mm festoon LED bulbs](/product/led-festoon-bulbs-31mm-21-led/). To light a wide roof lamp to its corners, see the [LED panel kit](/product/premium-auto-led-interior-light-kit/).`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 1000,
@@ -972,17 +1018,24 @@ Many roof lights use a long festoon bulb with a metal cap at each end. For those
     name: "LED Festoon Bulbs 31mm 21-LED",
     slug: "led-festoon-bulbs-31mm-21-led",
     shortDescription: "31mm festoon LED bulbs, 21 LEDs per bulb.",
-    description: `Upgrade Dull Yellow Cabin Lights to Crisp, Luxury White Brilliance!
+    description: `31mm LED Festoon Bulbs for Roof, Door and Number Plate Lights
 
-Give your car's interior a clean, modern, and luxury feel with the 31MM-21LED Premium Series Festoon Bulb. Designed to replace dim, factory-installed yellowish halogen bulbs, this compact powerhouse packs 21 high-intensity SMD LED chips into a standard 31mm frame. Whether you are looking for something in your cabin at night, lighting up your trunk, or illuminating your license plate, it delivers bright, uniform, crystal-white illumination without draining your car's battery.
+A festoon bulb is the small tube with a metal cap at each end. It sits between two spring clips behind the lamp cover, usually in the roof light. This one is 31mm long and carries 21 small LED chips in rows on a flat plate, so the light is white and even in place of the yellow glow of the factory bulb.
 
-Key Features & Specifications:
-- 21x High-Brightness SMD LED Chips: Engineered with a dense 3x7 LED array that provides 300% brighter, wider, and shadow-free illumination compared to stock bulbs.
-- Standard 31mm Festoon Fitment (DE3175 / DE3022): Universal 31mm length fits directly into most car dome lights, map/reading lights, door courtesy lights, trunk/boot lights, and license plate housings.
-- Gold-Plated Conductive Terminals: Precision-crafted metallic end caps ensure a tight, rust-free connection with zero flickering over bumpy roads.
-- Built-In Aluminum Heat Dissipation: Features an integrated metallic heatsink backing to prevent overheating and ensure a long, reliable lifespan.
-- Energy Efficient & Low Power Draw: Operates on standard 12V DC automotive power while consuming minimal energy and generating very low heat.
-- Instant Plug-and-Play Installation: No wiring or modification required — simply remove your old bulb and snap this LED into place in seconds.`,
+All 21 chips are on one side of the bulb. When you fit it, turn it so that the chips face the lamp cover, not the roof.
+
+Good to know:
+- Length: 31mm (also sold as DE3175 or DE3022)
+- LEDs: 21 per bulb, on one side
+- Voltage: 12V
+- Fits: roof, map, door, trunk and number plate lamps that take a 31mm festoon bulb
+- Fitting: unclip the lamp cover, take out the old bulb, press this one between the clips
+
+How do I check the size?
+Measure your old bulb from tip to tip, metal caps included. Festoon bulbs come in several lengths, and a wrong length does not sit tight in the clips. Not sure? Send us a photo of the old bulb next to a ruler on WhatsApp.
+
+21 LEDs or one COB chip?
+We sell two festoon bulbs. This one spreads 21 separate chips over the plate. The [COB festoon bulb](/product/premium-led-festoon-bulbs-cob/) has one large chip instead. If your lamp takes a push-in wedge bulb and not a festoon, see the [T10 bulbs](/collections/t10-parking-lights/).`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 850,
@@ -1044,7 +1097,7 @@ Good to know:
 - Fitting: push-in, no wiring
 
 Do I need Canbus?
-If your car has never shown a bulb warning, a standard T10 bulb will do. If it has, or you are not sure, send us your car model and year on WhatsApp before you order.`,
+If your car has never shown a bulb warning, a standard bulb such as the [T10 W5W bulb](/product/premium-t10-led-bulbs-ultra-bright/) will do. If it has, or you are not sure, send us your car model and year on WhatsApp before you order.`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 1250,
@@ -1078,7 +1131,7 @@ Good to know:
 - Fitting: push-in, no wiring
 
 Is there enough space?
-The ceramic body is thicker and stiffer than a silicone bulb. If the lamp opening is narrow, compare it with your old bulb, or bring the car to our Saddar shop and we will check the size with you.`,
+The ceramic body is thicker and stiffer than a silicone bulb. If the lamp opening is narrow, compare it with your old bulb, take the [slim T10](/product/super-bright-t10-led-bulbs/) instead, or bring the car to our Saddar shop and we will check the size with you.`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 650,
@@ -1112,7 +1165,7 @@ Good to know:
 - Change both sides together so the left and right parking lights match
 
 Dashboard warning after fitting?
-Your car is checking its bulbs. Ask us about the Canbus 8000K version, which is made for those cars.`,
+Your car is checking its bulbs. The [Canbus 8000K T10](/product/premium-t10-led-canbus-bulbs-8000k/) is made for those cars.`,
     category: "led-lights",
     subcategory: "Interior Lighting",
     basePrice: 1250,
@@ -1133,17 +1186,25 @@ Your car is checking its bulbs. Ask us about the Canbus 8000K version, which is 
     name: "LED Headlight Auto Intelligent System (V-150)",
     slug: "led-headlight-auto-intelligent-system-v150",
     shortDescription: "V-150 high-power LED headlight kit with external drivers.",
-    description: `Intelligent Night-Vision Engineering! Crisp 6500K Pure White Beam, Heavy-Duty Cooling & Smart Voltage Control.
+    description: `V-150 LED Headlight Kit with External Drivers, in a Hard Case
 
-Command dark roads with confidence using the LED Headlight Auto Intelligent System (V-150). Engineered for maximum brightness and electrical stability, this high-power kit features elongated dual-sided LED chips that deliver a wide, focused 6500K pure white beam without dark spots. Built with a black-and-gold finned aluminum heatsink, an external V-150 intelligent driver module, and rugged braided wiring, it comes neatly packed in a durable protective hard case—making it a reliable, long-lasting upgrade for daily city driving and motorway travel.
+The V-150 is a two-bulb LED headlight kit with its electronics outside the bulb. Each bulb has its own metal driver box on a braided cable. The driver keeps the current steady, and because it is not packed into the bulb, the heat of the electronics stays away from the LEDs.
 
-Key Features & Specifications:
-- High-Power 6500K LED Chips: Produces intense, crystal-white illumination for clear road visibility, sharp sign reflection, and superior night-driving safety.
-- Auto Intelligent V-150 External Driver: Dedicated metallic control box regulates voltage fluctuations, prevents flickering, and ensures error-free compatibility on modern vehicle electrical systems.
-- Black & Gold Finned Aluminum Heatsink: Precision-milled cooling fins paired with a built-in silent turbo fan rapidly dissipate heat for consistent peak output.
-- Heavy-Duty Braided Wiring Harness: Wrapped in a tough woven protective sleeve to resist engine bay heat, abrasion, and moisture.
-- True Plug-and-Play Installation: Standard OEM connector design allows quick, hassle-free installation in minutes with zero wire cutting or modifications.
-- Protective Hard Carrying Case: Presented in a sturdy black-and-red hard storage case with foam cushioning to keep the kit protected and authentic.`,
+The bulb itself has long LED chips on two sides, a black and gold finned heatsink and a fan at the back.
+
+Good to know:
+- Sockets: H4, H11, 9005 and 9006. Choose yours when you order
+- Colour: 6500K white
+- Drivers: 2 external metal boxes, marked V-150 High Power
+- Cooling: finned aluminium heatsink with a fan
+- Fitting: plug and play, no wire cutting
+- Box: hard carrying case with foam inside
+
+Which socket does my car use?
+H4 is one bulb for both low and high beam. Many cars with separate low and high beam lamps use H11, 9005 or 9006. The [list of bulb sizes by car](/shop-by-car/#bulb-sizes) has the common models in Pakistan, or read the marking on your old bulb.
+
+Is there space for the drivers?
+Each driver box needs a place behind the headlight, fixed so that it does not shake. We do this for you in the free fitting at our Saddar workshop, and set the beam height at the same time.`,
     category: "led-lights",
     subcategory: "Headlight LEDs",
     basePrice: 9500,
@@ -1783,15 +1844,24 @@ Key Features & Specifications:
     name: "Aura Luxury Retractable Roller Window Sunshades (2-Piece Set)",
     slug: "aura-retractable-roller-curtains",
     shortDescription: "Smooth retractable roller mechanism sunshades for side windows.",
-    description: `Executive Luxury at the Touch of a Hand! Automatic Retracting Roller Sunshades.
+    description: `Aura Roller Shades for the Side Windows
 
-Upgrade your vehicle's rear cabin to first-class executive luxury with Aura Retractable Roller Window Sunshades. Encased in a slim, matte-black aluminum roller housing that clips discreetly along your door panel, these roller blinds pull up smoothly and latch securely to the top window frame hook. When released, the precision spring-loaded damping mechanism retracts the screen effortlessly back into its cartridge.
+These work like a small roller blind at home. The shade lives rolled up in a slim black tube. Pull it out over the window and hook it, and when you let it go, the spring rolls it back into the tube. Nothing hangs in front of the glass when you do not need it.
 
-Key Features & Luxury Engineering:
-- Smooth Automatic Retraction: High-tensile internal spring mechanism rolls the shade up smoothly with zero jamming or sagging.
-- Executive Heat & Glare Rejection: Perforated solar-reflective dark screen blocks searing afternoon heat and direct sun glare while maintaining a clear view out.
-- Clean OEM-Style Installation: Mounts unobtrusively to interior window sills using non-invasive mounting brackets or high-strength adhesive pads.
-- Universal Window Compatibility: Adapts elegantly to rear passenger windows across sedans, crossovers, and full-size luxury SUVs.`,
+The screen is a dark perforated mesh. It cuts the sun and glare on the people in the back seat, and you can still see out through it.
+
+Good to know:
+- Sets: 2 pieces (left and right window) or 4 pieces (full cabin). Choose when you order
+- Tube: black anodised aluminium
+- Screen: dark perforated mesh that reflects the sun
+- Fixing: hooks, clips and suction cups, as in the photos
+- Fits: side windows of cars, crossovers and SUVs
+
+How do I measure my window?
+Measure the glass from side to side at its widest point and send us the size with your car model on WhatsApp. One shade does not cover every corner of a curved window, so a thin strip of light at the edge is normal.
+
+Roller shade or mesh curtain?
+A roller shade disappears into its tube when you do not need it. The [mesh window curtains](/product/flexible-magnetic-window-curtains/) cover the shape of the whole window, and come as a set of four, but you take them off by hand. Both are on the [car curtains and sunshades](/collections/sunshades-curtains/) page.`,
     category: "exterior-accessories",
     subcategory: "Sunshades & Curtains",
     basePrice: 5950,

@@ -89,7 +89,7 @@ const SEO_COPY: Record<string, { name: string; lead: string }> = {
   },
   "rego-motorcycle-led-headlight": {
     name: "REGO Motorcycle LED Light",
-    lead: "REGO super-bright motorcycle LED headlight, dual-pod projector, 12V-85V.",
+    lead: "REGO super-bright motorcycle LED headlight, dual-pod projector, 12V-80V.",
   },
   "super-bright-t10-led-bulbs": {
     name: "T10 LED Bulbs (High Power)",

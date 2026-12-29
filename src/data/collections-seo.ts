@@ -43,7 +43,7 @@ import {
  */
 
 /** Date the collection copy last changed (sitemap lastmod). Update it when you edit the copy. */
-export const COLLECTIONS_COPY_UPDATED = "2026-12-28";
+export const COLLECTIONS_COPY_UPDATED = "2026-12-29";
 
 export interface CollectionFaq {
   q: string;
@@ -197,6 +197,16 @@ const pageLink = (slug: CollectionSlug, text: string) =>
   collectionPageProducts(slug).length > 0 ? link(text, collectionPath(slug)) : text;
 
 const SHOP_BY_CAR = link("Shop by car", "/shop-by-car/");
+
+/** The T10 bulbs and when each one is the right pick: [slug, link text, reason]. The reasons repeat the product pages. */
+const T10_CHOICE: readonly (readonly [string, string, string])[] = [
+  ["super-bright-t10-led-bulbs", "The slim T10", "goes into narrow lamps"],
+  ["t10-led-bulbs-super-bright", "The multi-chip T10", "gives the strongest light in parking lamps"],
+  ["premium-t10-led-bulbs-ultra-bright", "The T10 W5W", "suits number plate and parking lights"],
+  ["t10-led-bulbs-premium", "The premium T10", "is for cabin, door and trunk lights"],
+  ["premium-t10-led-bulbs-ultra-bright-ceramic", "The ceramic T10", "stands heat well in lamps that stay on for long"],
+  ["premium-t10-led-canbus-bulbs-8000k", "The Canbus 8000K T10", "is for cars that show a bulb warning"],
+];
 
 /** What the copy may use about a page's products. */
 interface Ctx {
@@ -515,9 +525,9 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       lead: `Car curtains and window sunshades for heat, glare and privacy: ${c.count === 1 ? "one set" : `${num(c.count)} sets`} at ${c.range}, from ${SHOP}.`,
       body: [
         mesh &&
-          `The Flexible Dark-Mesh Window Sunshade Curtains are a 4-piece set (2 front, 2 rear) in breathable dark mesh, often called burqa fabric, on a flexible spring-steel frame.${meshSizes.length ? ` They come in ${num(meshSizes.length)} sizes: ${listText(meshSizes)}.` : ""} They keep direct sun off children, rear passengers and the upholstery.`,
+          `The ${link("dark-mesh window curtains", `/product/${mesh.slug}/`)} are a 4-piece set (2 front, 2 rear) in breathable dark mesh, often called burqa fabric, on a flexible spring-steel frame.${meshSizes.length ? ` They come in ${num(meshSizes.length)} sizes: ${listText(meshSizes)}.` : ""} They keep direct sun off children, rear passengers and the upholstery.`,
         aura &&
-          `The Aura Retractable Roller Window Sunshades have a slim anodized aluminium housing and a solar-reflective perforated screen that rolls back into the housing when you release it.${auraSets.length ? ` Sets: ${listText(auraSets)}.` : ""}`,
+          `The ${link("Aura roller sunshades", `/product/${aura.slug}/`)} have a slim anodized aluminium housing and a solar-reflective perforated screen that rolls back into the housing when you release it.${auraSets.length ? ` Sets: ${listText(auraSets)}.` : ""}`,
         para(
           mesh && aura ? "Both shade the cabin while you can still see out through them." : "You can still see out through the shade.",
           "Buy at the shop or order with cash on delivery anywhere in Pakistan."
@@ -570,6 +580,8 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       c.products.filter((p) => /copper/i.test(p.name) && p.brand).map((p) => p.brand as string)
     );
     const m8 = c.has("m8-pro-led-headlight");
+    const v150 = c.has("led-headlight-auto-intelligent-system-v150");
+    const wooden = c.has("copper-led-headlights-h4-wooden-box");
     return {
       name: "LED Headlights",
       h1: "Car LED Headlights",
@@ -587,7 +599,9 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
             `Mini projector lens bulbs (${listText(projectors)}) put a small lens in front of the LED for a sharp cut-off line.`,
           copperBrands.length > 0 && `Copper kits from ${listText(copperBrands)} have copper tubes or a copper body.`,
           c.has("sh-pro-two-colour-led-headlight") && "The SH Pro gives white and warm yellow light from one light.",
-          c.has("ktm-ai-led-headlight") && "The KTM Ai kit has 2 bulbs (one pair) with external drivers and is controlled from a mobile app."
+          c.has("ktm-ai-led-headlight") && "The KTM Ai kit has 2 bulbs (one pair) with external drivers and is controlled from a mobile app.",
+          v150 && `The ${link("V-150 kit", `/product/${v150.slug}/`)} comes in a hard case with two external drivers (${priceText(v150)}).`,
+          wooden && `The ${link("H4 copper kit in a wooden box", `/product/${wooden.slug}/`)} has four copper heat pipes (${priceText(wooden)}).`
         ),
         para(
           m8 &&
@@ -825,8 +839,8 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
         (four || five) &&
           `${four && five ? "The two light bars use" : "The light bar uses"} projector lenses and ${four && five ? "give" : "gives"} white (6000K) light for dark roads and yellow (3000K) light for fog, rain and dust. Yellow is the colour to switch to in fog: it cuts through fog, dust and heavy rain and reduces glare.`,
         para(
-          four && "The 4-lens bar has four modes: white, yellow, a white and yellow mix, and a strobe mode for emergencies and off-road convoys.",
-          five && "The 5-lens bar has five lenses in a die-cast aluminium housing with red accents and switches between white and yellow."
+          four && `The ${link("4-lens light bar", `/product/${four.slug}/`)} is the shorter pair and has four modes: white, yellow, a white and yellow mix, and a flashing mode for emergencies and off-road groups.`,
+          five && `The ${link("5-lens light bar", `/product/${five.slug}/`)} is the longer pair, in a die-cast aluminium housing with red accents, and switches between white and yellow.`
         ),
         `${four || five ? "The light bars run on 12V and mount on a bull bar, the bumper or the roof, so they suit pickups, 4x4s and SUVs as well as cars. " : ""}Fitting is available at the shop, and you can order with cash on delivery anywhere in Pakistan.`,
       ],
@@ -862,7 +876,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       body: [
         "T10 is the small push-in wedge bulb, also sold as W5W or 194. Cars and motorcycles use it in parking lights, speedometers, door courtesy lights, cabin and map lights, trunk lights and number plate lights.",
         "Every bulb here is 12V and plug and play: pull out the old glass bulb and push the LED in, with no wiring. The LEDs replace the yellowish factory bulbs with white light and draw little power.",
-        `The range covers super bright and ultra-bright bulbs, a bulb with a white ceramic body${canbus.length ? `, and the ${listText(canbus)}, which are Canbus error-free` : ""}.`,
+        para("Which one to choose?", ...T10_CHOICE.map(([slug, text, why]) => c.has(slug) && `${link(text, `/product/${slug}/`)} ${why}.`)),
         `For bigger roof and dome lights, see the ${pageLink("interior-led-lights", "interior LED lights")}: festoon bulbs and LED panels. Fitting is available at the shop, and you can order with cash on delivery anywhere in Pakistan.`,
       ],
       faqs: [
@@ -881,7 +895,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
   "interior-led-lights": (c) => {
     const dome = c.has("super-bright-led-interior-dome-lights");
     const kit = c.has("premium-auto-led-interior-light-kit");
-    const festoons = c.products.filter((p) => /festoon/i.test(p.name)).map((p) => p.name);
+    const festoons = c.products.filter((p) => /festoon/i.test(p.name)).map((p) => link(p.name, `/product/${p.slug}/`));
     return {
       name: "Interior LED Lights",
       h1: "Car Interior LED Lights",
@@ -891,8 +905,8 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       lead: `LED panels and festoon bulbs that replace dim yellow cabin bulbs: ${num(c.count)} items at ${c.range}, from ${SHOP}.`,
       body: [
         para(
-          dome && "The Super Bright LED Interior Dome Lights are 4 round LED panels in bright white.",
-          kit && "The Premium Auto LED Interior Light Kit has 2 rectangular LED panels with T10 and festoon adapters.",
+          dome && `The ${link("LED dome lights", `/product/${dome.slug}/`)} are 4 round LED panels in bright white.`,
+          kit && `The ${link("LED interior light kit", `/product/${kit.slug}/`)} has 2 rectangular LED panels with T10 and festoon adapters.`,
           (dome || kit) &&
             "The panels fit inside roof (dome), map and trunk light covers, have a peel-and-stick backing and plug in with the connectors supplied, so no soldering is needed. They light the whole cabin in white (6000K), which helps when you are reading, looking for something at night or loading the boot."
         ),
@@ -919,13 +933,13 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       h1: "Motorcycle LED Headlights",
       aboutTitle: "Light, voltage and fitting",
       titleStem: "Motorcycle LED Headlight Price in Pakistan",
-      description: `Motorcycle LED lights: REGO dual-pod projector${jc20 ? " and LIU HJG J-C20" : ""}, white and yellow light, ${c.range}. Wide voltage, 70cc to heavy bikes. Cash on delivery across Pakistan.`,
+      description: `Motorcycle LED lights: REGO pair${jc20 ? " and LIU HJG J-C20" : ""}, white and yellow, ${c.range}. 12V to 80V, for 70cc to heavy bikes. COD in Pakistan.`,
       lead: `LED headlights for motorcycles: ${c.count === 1 ? `the ${c.products[0].name}, a small dual-pod projector light,` : `${num(c.count)} lights`} at ${c.range}, from ${SHOP}.`,
       body: [
         rego &&
-          "The REGO gives white (6000K) light for night riding and yellow (3000K) light for fog and rain, through projector lenses in a red and black aluminium housing. The lenses focus the light into a sharp beam that does not blind oncoming traffic.",
+          `The ${link("REGO motorcycle light", `/product/${rego.slug}/`)} is a pair of small round lights with a switch. It gives white (6000K) light for night riding and yellow (3000K) light for fog and rain, through projector lenses in a red and black aluminium housing. Aim them low so that they do not dazzle oncoming traffic.`,
         rego &&
-          "It is a wide-voltage light made for motorcycles from 70cc, 125cc and 150cc to heavy bikes, and it also works on cars, rickshaws and e-bikes.",
+          "It runs on 12V to 80V and is made for motorcycles from 70cc, 125cc and 150cc to heavy bikes, and it also works on cars, rickshaws and e-bikes.",
         jc20 &&
           `The ${link("LIU HJG J-C20", `/product/${jc20.slug}/`)} is a small 3 LED light with parking, yellow, white, high and flasher modes, 12V to 80V. It is ${priceText(jc20)} for one light and has no warranty.`,
         `For car headlights, see the ${pageLink("led-headlights", "car LED headlights")} and the ${pageLink("fog-lights-light-bars", "fog lights and light bars")}.`,
@@ -935,7 +949,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
         { q: "What is the price of a motorcycle LED headlight?", a: c.priceAnswer("lights") },
         rego && {
           q: "Will it work on my 70cc or 125cc bike?",
-          a: `The REGO is a wide-voltage light made for motorcycles from 70cc, 125cc and 150cc to heavy bikes.${jc20 ? " The LIU HJG J-C20 runs on 12V to 80V." : ""}`,
+          a: `The REGO is made for motorcycles from 70cc, 125cc and 150cc to heavy bikes.${jc20 ? " It runs on 12V to 80V, and so does the LIU HJG J-C20." : " It runs on 12V to 80V."}`,
         },
         rego && { q: "Which light colours do they have?", a: "White for night riding and yellow for fog and rain." },
         shopFaq("a motorcycle LED headlight"),
