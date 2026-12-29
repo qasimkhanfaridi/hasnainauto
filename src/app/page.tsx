@@ -7,9 +7,11 @@ import { HomeProductsShowcase } from "@/components/HomeProductsShowcase";
 import { PoshishBand } from "@/components/PoshishBand";
 import { BrandsStrip } from "@/components/BrandsStrip";
 import { ContactSection } from "@/components/ContactSection";
+import { OpeningOnce } from "@/components/OpeningOnce";
 import { pageMeta } from "@/config/seo";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { DELIVERY_RULE } from "@/utils/delivery";
+import { OPENING_INLINE_SCRIPT } from "@/utils/opening";
 import { POSHISH_MADE_TO_ORDER_PHRASE } from "@/utils/poshish";
 import { ACTIVE_PRODUCTS_DATA, SEAT_COVER_QUALITIES } from "@/data/products";
 
@@ -103,25 +105,25 @@ export default function HomePage() {
     <div className="ns-page w-full">
       {/* Opening animation: once per browser session, 1.5 seconds (owner, 25 Dec 2026).
           The inline script runs before the overlay below exists, so on a later full load in
-          the same session the overlay is never painted.  covers coming back
+          the same session the overlay is never painted. <OpeningOnce /> covers coming back
           by a link inside the site, where React draws the overlay again without the script.
-          Timings: src/app/showroom.css (.ns-opening) and the letter delays below. */}
-      
-      
+          Timings: src/app/showroom.css (.ns-opening) and the letter and particle delays below. */}
+      <script dangerouslySetInnerHTML={{ __html: OPENING_INLINE_SCRIPT }} />
+      <OpeningOnce />
       <div className="ns-opening" aria-hidden="true">
         <span className="ns-opening__shape ns-opening__shape--a" />
         <span className="ns-opening__shape ns-opening__shape--b" />
         <span className="ns-opening__shape ns-opening__shape--c" />
-        <span className="ns-opening__shape ns-opening__shape--d" /><span className="ns-opening__ring" /><span className="ns-opening__ring ns-opening__ring--2" /><span className="ns-opening__spark ns-opening__spark--a" /><span className="ns-opening__spark ns-opening__spark--b" /><span className="ns-opening__spark ns-opening__spark--c" /><span className="ns-opening__particle" style={{ "--x": "-260px", "--y": "-180px", animationDelay: "1.5s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "280px", "--y": "-160px", animationDelay: "1.55s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "-300px", "--y": "40px", animationDelay: "1.6s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "310px", "--y": "70px", animationDelay: "1.65s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "-180px", "--y": "210px", animationDelay: "1.7s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "210px", "--y": "220px", animationDelay: "1.75s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "0px", "--y": "-280px", animationDelay: "1.8s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "-90px", "--y": "-240px", animationDelay: "1.85s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "120px", "--y": "-250px", animationDelay: "1.9s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "-340px", "--y": "-60px", animationDelay: "1.95s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "350px", "--y": "-30px", animationDelay: "2.0s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "60px", "--y": "280px", animationDelay: "2.05s" } as React.CSSProperties} />
+        <span className="ns-opening__shape ns-opening__shape--d" /><span className="ns-opening__ring" /><span className="ns-opening__ring ns-opening__ring--2" /><span className="ns-opening__spark ns-opening__spark--a" /><span className="ns-opening__spark ns-opening__spark--b" /><span className="ns-opening__spark ns-opening__spark--c" /><span className="ns-opening__particle" style={{ "--x": "-260px", "--y": "-180px", animationDelay: "0.38s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "280px", "--y": "-160px", animationDelay: "0.39s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "-300px", "--y": "40px", animationDelay: "0.4s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "310px", "--y": "70px", animationDelay: "0.41s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "-180px", "--y": "210px", animationDelay: "0.42s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "210px", "--y": "220px", animationDelay: "0.43s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "0px", "--y": "-280px", animationDelay: "0.44s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "-90px", "--y": "-240px", animationDelay: "0.45s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "120px", "--y": "-250px", animationDelay: "0.46s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "-340px", "--y": "-60px", animationDelay: "0.47s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "350px", "--y": "-30px", animationDelay: "0.48s" } as React.CSSProperties} /><span className="ns-opening__particle" style={{ "--x": "60px", "--y": "280px", animationDelay: "0.49s" } as React.CSSProperties} />
         <span className="ns-opening__ghost">HA</span>
         <span className="ns-opening__panel ns-opening__panel--a" /><span className="ns-opening__panel ns-opening__panel--b" /><span className="ns-opening__panel ns-opening__panel--c" /><span className="ns-opening__panel ns-opening__panel--d" /><span className="ns-opening__panel ns-opening__panel--e" /><span className="ns-opening__panel ns-opening__panel--f" /><div className="ns-opening__logo"><img src="/icon-512x512.png" alt="" /></div>
         <div className="ns-opening__name">
           {"HASNAIN".split("").map((letter, index) => (
-            <span key={`h-${index}`} style={{ animationDelay: `${(2.3 + index * 0.1).toFixed(2)}s` }}>{letter}</span>
+            <span key={`h-${index}`} style={{ animationDelay: `${(0.46 + index * 0.03).toFixed(2)}s` }}>{letter}</span>
           ))}
           <i />
           {"AUTO".split("").map((letter, index) => (
-            <b key={`a-${index}`} style={{ animationDelay: `${(3.15 + index * 0.1).toFixed(2)}s` }}>{letter}</b>
+            <b key={`a-${index}`} style={{ animationDelay: `${(0.7 + index * 0.03).toFixed(2)}s` }}>{letter}</b>
           ))}
         </div>
         <div className="ns-opening__tag">Decoration &amp; Accessories</div>
