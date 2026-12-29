@@ -119,11 +119,11 @@ export default function HomePage() {
         <span className="ns-opening__panel ns-opening__panel--a" /><span className="ns-opening__panel ns-opening__panel--b" /><span className="ns-opening__panel ns-opening__panel--c" /><span className="ns-opening__panel ns-opening__panel--d" /><span className="ns-opening__panel ns-opening__panel--e" /><span className="ns-opening__panel ns-opening__panel--f" /><div className="ns-opening__logo"><img src="/icon-512x512.png" alt="" /></div>
         <div className="ns-opening__name">
           {"HASNAIN".split("").map((letter, index) => (
-            <span key={`h-${index}`} style={{ animationDelay: `${(0.46 + index * 0.03).toFixed(2)}s` }}>{letter}</span>
+            <span key={`h-${index}`} style={{ animationDelay: `${(0.85 + index * 0.05).toFixed(2)}s` }}>{letter}</span>
           ))}
           <i />
           {"AUTO".split("").map((letter, index) => (
-            <b key={`a-${index}`} style={{ animationDelay: `${(0.7 + index * 0.03).toFixed(2)}s` }}>{letter}</b>
+            <b key={`a-${index}`} style={{ animationDelay: `${(1.25 + index * 0.05).toFixed(2)}s` }}>{letter}</b>
           ))}
         </div>
         <div className="ns-opening__tag">Decoration &amp; Accessories</div>
