@@ -36,7 +36,7 @@ const PHONE_LOCAL = `0${BUSINESS_CONFIG.phoneRaw.slice(3, 6)}-${BUSINESS_CONFIG.
 const HOURS_SHORT = `Open ${BUSINESS_CONFIG.openingHours.days.toLowerCase()} ${BUSINESS_CONFIG.openingHours.hours}`;
 const ANN_FACTS = [
   "Cash on Delivery all over Pakistan",
-  "1-Year Warranty on LED lights (except M8 Pro, Blaze 2000)",
+  "1-Year Warranty on most LED lights",
   `Free fitting at the ${BUSINESS_CONFIG.address.area} workshop`,
 ];
 

@@ -51,6 +51,18 @@ const SEO_COPY: Record<string, { name: string; lead: string }> = {
     name: "LIU HJG Grill Fog Light",
     lead: "LIU HJG 4-lens projector fog lights (pair), white and yellow light.",
   },
+  "liu-hjg-h-p115-3-lens-fog-light": {
+    name: "LIU HJG H-P115 3 Lens Fog Light",
+    lead: "LIU HJG H-P115 3 lens fog lights (pair), white, yellow, red parking light. No warranty.",
+  },
+  "liu-hjg-s124-3-lens-fog-light": {
+    name: "LIU HJG S124 3 Lens Fog Light",
+    lead: "LIU HJG S124 slim 3 lens fog lights (pair) with fan, white and yellow. No warranty.",
+  },
+  "liu-hjg-j-c20-bike-light": {
+    name: "LIU HJG J-C20 Bike Light",
+    lead: "LIU HJG J-C20 3 LED bike light (1 piece), yellow, white, flasher. No warranty.",
+  },
   // Searched in Pakistan: "m8 pro led headlight price in pakistan", "m8 pro h4 led headlight (price in
   // pakistan)", "m8 pro led h11", "m8 pro led 9005" (Google suggestions, 28 Dec 2026). The socket people
   // type most (H4) is in the title, all three are in the description. No watt or lumen figure: the

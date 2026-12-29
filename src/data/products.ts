@@ -418,7 +418,7 @@ Grill Light or Fog Light?
 It is both. People call it a grill light because it sits behind the front grille, so it suits almost any car with enough room there. The brackets and the plug-in wiring come in the box, and we fit the pair without cutting the car or its wires.
 
 Is This the Small HJG Light for Bikes?
-No. This is the big 4-lens light for cars, and the price is for two lights. For a motorcycle, look at our REGO motorcycle LED headlight.
+No. This is the big 4-lens light for cars, and the price is for two lights. For a motorcycle, look at our small LIU HJG J-C20 bike light.
 
 Is It Waterproof?
 The maker's box says IP68 waterproof.
@@ -446,7 +446,7 @@ What's in the Box?
     features: ["Pair: 2 lights, 4 projector lenses in each", "White, yellow or both together", "High beam and dipper (low beam)", "4 cooling fans built into each light", "Brackets and plug-in wiring in the box"],
     specifications: {"Model": "LIU HJG H-P116", "Sold As": "Pair (2 lights)", "Lenses": "4 projector lenses in each light", "Light Colours": "White, yellow, or both", "Beam": "High beam and dipper (low beam)", "Cooling": "4 built-in fans in each light", "Maker's Box Rating": "240W, IP68 waterproof", "Voltage": "DC 12V to 80V", "Fitting Place": "Behind the front grille"},
     vehicleCompatibility: { universal: true },
-    relatedSlugs: ["led-off-road-light-bar-5-lens", "4x4-led-off-road-light-bar-4-lens", "sh-pro-two-colour-led-headlight", "h11-mini-projector-lens-led"],
+    relatedSlugs: ["liu-hjg-h-p115-3-lens-fog-light", "liu-hjg-s124-3-lens-fog-light", "led-off-road-light-bar-5-lens", "4x4-led-off-road-light-bar-4-lens"],
     warranty: "1-Year Replacement Warranty",
   },
   {
@@ -577,6 +577,130 @@ What's in the Box?
     vehicleCompatibility: { universal: true },
     relatedSlugs: ["blaze-18000w-led-headlight", "m8-pro-led-headlight", "ktm-ai-led-headlight", "sh-pro-two-colour-led-headlight"],
     warranty: "6-Month Warranty",
+  },
+  {
+    id: "liu-hjg-h-p115-3-lens-fog-light",
+    productNumber: 45,
+    name: "LIU HJG H-P115 Fog Lights, 3-Lens (Pair)",
+    slug: "liu-hjg-h-p115-3-lens-fog-light",
+    shortDescription: "Pair of LIU HJG fog lights with 3 projector lenses in each: white and yellow light, a red parking light and 3 cooling fans. No warranty.",
+    // Facts: read off the light and its box, and shown by the shop on camera (28 Dec 2026). Price and no warranty: the owner, 29 Dec 2026. Watts, IP rating and voltage are what the maker prints on the box.
+    description: `The LIU HJG H-P115 is the 3-lens version of our big 4-lens fog light. You get two lights for the car, each with three projector lenses, and they cost less than the 4-lens pair.
+
+White, Yellow and Red Parking:
+- White or off-white for clear nights.
+- Yellow for fog, smog and rain.
+- A red parking light behind the lenses.
+
+3 Lens or 4 Lens?
+The maker's box marks the 3-lens light 200W and the 4-lens light 240W. The 4-lens pair also has one more fan in each light and a 1-year replacement warranty. The H-P115 has no warranty.
+
+Is It Waterproof?
+The maker's box says IP68 waterproof.
+
+Fitting at Our Saddar Shop:
+Fitting is available at our shop in Saddar, Rawalpindi, which is open every day. For other cities we send the pair with cash on delivery. Measure the space on your car first, or send us your car's model on WhatsApp.
+
+What's in the Box?
+- 2 LIU HJG fog lights, 3 lenses in each
+- Plug-in wiring units
+- Two types of mounting brackets`,
+    category: "led-lights",
+    subcategory: "Fog Lights",
+    basePrice: 15900,
+    price: 15900,
+    inStock: true,
+    brand: "LIU HJG",
+    rating: 0,
+    reviewCount: 0,
+    images: ["/images/products/liu-hjg-h-p115-3-lens-fog-light-pair.jpg", "/images/products/liu-hjg-h-p115-red-parking-light.jpg", "/images/products/liu-hjg-h-p115-yellow-light-on.jpg", "/images/products/liu-hjg-h-p115-three-cooling-fans.jpg", "/images/products/liu-hjg-h-p115-box-200w.jpg"],
+    features: ["Pair: 2 lights, 3 projector lenses in each", "White, yellow and off-white light", "Red parking light", "3 cooling fans built into each light", "No warranty on this pair"],
+    specifications: {"Model": "LIU HJG H-P115", "Sold As": "Pair (2 lights)", "Lenses": "3 projector lenses in each light", "Light Colours": "White, yellow and off-white", "Parking Light": "Red", "Cooling": "3 built-in fans in each light", "Maker's Box Rating": "200W, IP68 waterproof", "Voltage": "DC 12V to 80V", "Warranty": "No warranty"},
+    vehicleCompatibility: { universal: true },
+    relatedSlugs: ["liu-hjg-projector-fog-lights-4-lens", "liu-hjg-s124-3-lens-fog-light", "4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
+  },
+  {
+    id: "liu-hjg-s124-3-lens-fog-light",
+    productNumber: 46,
+    name: "LIU HJG S124 Slim Fog Lights, 3-Lens (Pair)",
+    slug: "liu-hjg-s124-3-lens-fog-light",
+    shortDescription: "Slim LIU HJG 3-lens fog light pair with fan cooling: white and yellow light in a flat body. Our lowest-priced HJG pair. No warranty.",
+    // Facts: read off the light and its box, and shown by the shop on camera (26 Dec 2026). Price and no warranty: the owner, 29 Dec 2026. Watts, IP rating and voltage are what the maker prints on the box.
+    description: `The LIU HJG S124 is a flat, slim 3-lens fog light, sold as a pair. It is the lowest-priced HJG pair with a page on our site, and it needs less height than the H-P115.
+
+White and Yellow:
+Use white on a clear night and yellow in fog, smog and rain. The two night photos show the pair on a Honda City: first white, then yellow.
+
+S124 or H-P115?
+Both have three lenses. The S124 is slimmer and its box says 100W. The H-P115 is taller, has three fans and a red parking light, and its box says 200W.
+
+Is It Waterproof?
+The maker's box says IP68 waterproof.
+
+Does It Have a Warranty?
+No. This pair has no warranty.
+
+Fitting at Our Saddar Shop:
+Fitting is available at our shop in Saddar, Rawalpindi, which is open every day. For other cities we send the pair with cash on delivery. Measure the space on your car first, or send us your car's model on WhatsApp.
+
+What's in the Box?
+- 2 LIU HJG fog lights, 3 lenses in each
+- Plug-in wiring units
+- Mounting brackets with bolts`,
+    category: "led-lights",
+    subcategory: "Fog Lights",
+    basePrice: 12900,
+    price: 12900,
+    inStock: true,
+    brand: "LIU HJG",
+    rating: 0,
+    reviewCount: 0,
+    images: ["/images/products/liu-hjg-s124-3-lens-fog-light-pair.jpg", "/images/products/liu-hjg-s124-white-light-on-car.jpg", "/images/products/liu-hjg-s124-yellow-light-on-car.jpg", "/images/products/liu-hjg-s124-3-lens-real-photo.jpg", "/images/products/liu-hjg-s124-box.jpg"],
+    features: ["Pair: 2 lights, 3 projector lenses in each", "White and yellow light", "Slim, flat body with fan cooling", "Brackets and plug-in wiring in the box", "No warranty on this pair"],
+    specifications: {"Model": "LIU HJG S124 (H-S124)", "Sold As": "Pair (2 lights)", "Lenses": "3 projector lenses in each light", "Light Colours": "White and yellow", "Cooling": "Built-in fan", "Maker's Box Rating": "100W, IP68 waterproof", "Voltage": "DC 9V to 36V", "Warranty": "No warranty"},
+    vehicleCompatibility: { universal: true },
+    relatedSlugs: ["liu-hjg-h-p115-3-lens-fog-light", "liu-hjg-projector-fog-lights-4-lens", "4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
+  },
+  {
+    id: "liu-hjg-j-c20-bike-light",
+    productNumber: 47,
+    name: "LIU HJG J-C20 Bike Light, 3 LED (1 Piece)",
+    slug: "liu-hjg-j-c20-bike-light",
+    shortDescription: "Small LIU HJG 3 LED light for motorcycles: parking, yellow, white, high and flasher. Price for one light. No warranty.",
+    // Facts: read off the light and its box, and shown by the shop on camera (28 Dec 2026). Price and no warranty: the owner, 29 Dec 2026. Watts, IP rating and voltage are what the maker prints on the box.
+    description: `The LIU HJG J-C20 is the small HJG light for motorcycles, with three lenses in a black metal body. The price is for one light. For one on each side of the bike, order two.
+
+Five Modes in One Light:
+- Parking light in red and blue
+- Yellow for fog, smog and rain
+- White for clear nights
+- High beam
+- Flasher
+
+Which Bikes Does It Suit?
+It runs on DC 12V to 80V, so it is universal for motorcycles.
+
+What Does the Box Say?
+30 to 40W and 4000 lumens. Those are the maker's figures.
+
+Does It Have a Warranty?
+No. This light has no warranty.
+
+Fitting at Our Saddar Shop:
+Fitting is available at our shop in Saddar, Rawalpindi, which is open every day. For other cities we send the light with cash on delivery.`,
+    category: "led-lights",
+    subcategory: "Headlight LEDs",
+    basePrice: 1800,
+    price: 1800,
+    inStock: true,
+    brand: "LIU HJG",
+    rating: 0,
+    reviewCount: 0,
+    images: ["/images/products/liu-hjg-j-c20-bike-light.jpg", "/images/products/liu-hjg-j-c20-real-photo.jpg", "/images/products/liu-hjg-j-c20-yellow-light-on.jpg", "/images/products/liu-hjg-j-c20-red-blue-parking-light.jpg", "/images/products/liu-hjg-j-c20-box.jpg"],
+    features: ["One light with 3 lenses", "Parking, yellow, white, high and flasher", "Red and blue parking light", "DC 12V to 80V", "No warranty on this light"],
+    specifications: {"Type": "Motorcycle headlight", "Model": "LIU HJG J-C20", "Sold As": "1 piece", "Lenses": "3", "Modes": "Parking, yellow, white, high, flasher", "Voltage": "DC 12V to 80V", "Maker's Box Rating": "30 to 40W, 4000 lumens", "Warranty": "No warranty"},
+    vehicleCompatibility: { universal: true },
+    relatedSlugs: ["rego-motorcycle-led-headlight", "liu-hjg-s124-3-lens-fog-light"],
   },
   {
     id: "4x4-led-off-road-light-bar-4-lens",
@@ -2059,11 +2183,11 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
   "dashboard-mats": ["custom-dashboard-velvet-mat"],
   "car-perfumes": ["volcano-lava-car-aroma-diffuser"],
   "ambient-lights": ["super-bright-led-interior-dome-lights", "premium-auto-led-interior-light-kit"],
-  "auxpods": ["liu-hjg-projector-fog-lights-4-lens", "4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
+  "auxpods": ["liu-hjg-projector-fog-lights-4-lens", "liu-hjg-h-p115-3-lens-fog-light", "liu-hjg-s124-3-lens-fog-light", "4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
   // 2026-12-28: the LIU HJG brand page, /collections/liu-hjg-fog-lights/. Not in COLLECTIONS_LIST
   // or the menu: it is a second way into products that already sit in Fog Lights. Add every
   // LIU HJG product that gets a product page (and set its productSlug in LIU_HJG_MODELS below).
-  "liu-hjg": ["liu-hjg-projector-fog-lights-4-lens"],
+  "liu-hjg": ["liu-hjg-projector-fog-lights-4-lens", "liu-hjg-h-p115-3-lens-fog-light", "liu-hjg-s124-3-lens-fog-light", "liu-hjg-j-c20-bike-light"],
   "low-beam": [
     "h11-mini-projector-lens-led",
     "sh-pro-two-colour-led-headlight",
@@ -2097,7 +2221,7 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
     "blaze-2000-led-headlight",
     "m8-pro-led-headlight",
   ],
-  "fog-lights": ["liu-hjg-projector-fog-lights-4-lens", "4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
+  "fog-lights": ["liu-hjg-projector-fog-lights-4-lens", "liu-hjg-h-p115-3-lens-fog-light", "liu-hjg-s124-3-lens-fog-light", "4x4-led-off-road-light-bar-4-lens", "led-off-road-light-bar-5-lens"],
   "parking-lights": [
     "super-bright-t10-led-bulbs",
     "premium-t10-led-bulbs-ultra-bright",
@@ -2118,7 +2242,7 @@ export const COLLECTION_PRODUCT_SLUGS: Record<string, string[]> = {
   "brake-lights": [],
   "fender-lights": [],
   "reverse-lights": [],
-  "motorcycle-leds": ["rego-motorcycle-led-headlight"],
+  "motorcycle-leds": ["rego-motorcycle-led-headlight", "liu-hjg-j-c20-bike-light"],
 };
 
 /* LIU HJG range (2026-12-28): the LIU HJG models the shop sells, by the maker's model code,
@@ -2139,14 +2263,14 @@ export interface LiuHjgModel {
 export const LIU_HJG_MODELS: readonly LiuHjgModel[] = [
   { model: "H-P116", type: "Fog light, 4 lens", soldAs: "Pair", productSlug: "liu-hjg-projector-fog-lights-4-lens" },
   { model: "JG-P107", type: "Fog light, dual projector", soldAs: "Pair" },
-  { model: "H-P115", type: "Fog light, 3 lens", soldAs: "Pair" },
+  { model: "H-P115", type: "Fog light, 3 lens", soldAs: "Pair", productSlug: "liu-hjg-h-p115-3-lens-fog-light" },
   { model: "H-S48", type: "Fog light, 3 lens", soldAs: "Pair" },
-  { model: "S124", type: "Fog light, 3 lens with fan", soldAs: "Pair" },
+  { model: "S124", type: "Fog light, 3 lens with fan", soldAs: "Pair", productSlug: "liu-hjg-s124-3-lens-fog-light" },
   { model: "H-S99", type: "Slim mini projector light", soldAs: "Pair" },
   { model: "J-JC34", type: "LED fog light, 10 LED", soldAs: "Single piece" },
   { model: "J-C22", type: "LED fog light, 5 LED", soldAs: "Single piece" },
   { model: "J-C21", type: "LED fog light, 4 LED", soldAs: "Single piece" },
-  { model: "J-C20", type: "LED fog light, 3 LED", soldAs: "Single piece" },
+  { model: "J-C20", type: "LED fog light, 3 LED", soldAs: "Single piece", productSlug: "liu-hjg-j-c20-bike-light" },
   { model: "J-C10", type: "LED fog light", soldAs: "Single piece" },
   { model: "J-C11", type: "LED fog light", soldAs: "Single piece" },
 ];

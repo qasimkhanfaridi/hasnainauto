@@ -37,7 +37,7 @@
 - **Delivery:** Cash on Delivery across Pakistan via courier. Our dispatch team calls your number to verify the order before dispatch. Delivery is free on orders of Rs. 3,000 or more and Rs. 250 on smaller orders; product pages, the cart and the checkout show the charge. Store pickup from the Saddar shop is also available.
 - **Returns:** You can return an unused item within 7 days of receiving it. Items must be returned in their original packaging with the warranty seal intact. Returns are at the expense of the customer; Hasnain Auto is not liable for any shipping charges. Refunds take up to 5 working days from the date they have been accepted. Installation charges are not refundable or transferable. A faulty item is replaced or repaired after inspection.
 - **Returns, custom poshish:** Seat covers are made to order for your car, so they cannot be returned for a change of mind. If the fit is wrong or there is a fault, we fix it or remake it free of charge.
-- **Warranty, LED lights:** 1-Year Replacement Warranty, except two LED headlights: the Blaze 2000 has a 6-month warranty and the M8 Pro has no warranty. LED warranty claims are processed upon inspection; water damage, accident and theft are not covered.
+- **Warranty, LED lights:** 1-Year Replacement Warranty, except these: the Blaze 2000 has a 6-month warranty, and the M8 Pro and the LIU HJG H-P115, S124 and J-C20 have no warranty. LED warranty claims are processed upon inspection; water damage, accident and theft are not covered.
 - **Warranty, custom poshish:** 5-year warranty on stitching and fitting.
 
 ## Major Product Categories & Specifications
@@ -48,7 +48,7 @@
 - **Sockets:** H4 (dual beam High/Low), H11 (fog and low beam), 9005/HB3, 9006/HB4, T10 pilot bulbs, Festoon cabin LEDs.
 - **Smart Features:** App-controlled dual-color temperature dimming (6000K pure white to 3000K warm yellow for fog/rain).
 - **Fog lights:** LIU HJG 4-lens projector fog lights (model H-P116, also called HJG grill lights), sold as a pair at Rs. 22,500. White light, yellow light or both, with a high beam and a dipper. Fitted behind the front grille, with fitting at the Saddar shop. Maker's box rating: 240W, IP68, DC 12V to 80V.
-- **LIU HJG (HJG) range:** 12 models, listed at https://hasnainauto.com/collections/liu-hjg-fog-lights/. Sold in pairs: H-P116 (4 lens), JG-P107 (dual projector), H-P115 (3 lens), H-S48 (3 lens), S124 (3 lens with fan), H-S99 (slim mini projector). Sold as single pieces: J-JC34 (10 LED), J-C22 (5 LED), J-C21 (4 LED), J-C20 (3 LED), J-C10, J-C11. Only the H-P116 has a price on the site; the price of any other model is given on WhatsApp (+92 312 5127096).
+- **LIU HJG (HJG) range:** 12 models, listed at https://hasnainauto.com/collections/liu-hjg-fog-lights/. Sold in pairs: H-P116 (4 lens), JG-P107 (dual projector), H-P115 (3 lens), H-S48 (3 lens), S124 (3 lens with fan), H-S99 (slim mini projector). Sold as single pieces: J-JC34 (10 LED), J-C22 (5 LED), J-C21 (4 LED), J-C20 (3 LED), J-C10, J-C11. The H-P116, H-P115 (Rs. 15,900 a pair), S124 (Rs. 12,900 a pair) and J-C20 (Rs. 1,800 for one bike light) have a price on the site; the price of any other model is given on WhatsApp (+92 312 5127096).
 - **Lowest-priced headlight kits:** the car LED headlight kits under Rs. 10,000 are listed lowest price first at https://hasnainauto.com/collections/budget-led-headlights/. The lowest-priced one is the M8 Pro LED headlight (pair, H4 / H11 / 9005), which has no warranty.
 - **Warranty:** 1-Year replacement warranty on flagship LED kits.
 
@@ -117,6 +117,9 @@
 - [#39 Diamond Stitch 27-Panel Poshish – Custom Fit Seat Covers (St27)](https://hasnainauto.com/product/poshish-diamond-stitch-27-st27/): Rs. 14,500 hatchback, Rs. 21,500 sedan
 - [#40 Nappa Style 3 Premium Poshish – Custom Fit Seat Covers (NS3)](https://hasnainauto.com/product/poshish-nappa-style-3-ns3/): Rs. 16,500 hatchback, Rs. 25,000 sedan
 - [#41 LIU HJG Projector Fog Lights, 4-Lens (Pair)](https://hasnainauto.com/product/liu-hjg-projector-fog-lights-4-lens/): Rs. 22,500
+- [#45 LIU HJG H-P115 Fog Lights, 3-Lens (Pair)](https://hasnainauto.com/product/liu-hjg-h-p115-3-lens-fog-light/): Rs. 15,900
+- [#46 LIU HJG S124 Slim Fog Lights, 3-Lens (Pair)](https://hasnainauto.com/product/liu-hjg-s124-3-lens-fog-light/): Rs. 12,900
+- [#47 LIU HJG J-C20 Bike Light, 3 LED (1 Piece)](https://hasnainauto.com/product/liu-hjg-j-c20-bike-light/): Rs. 1,800
 - [#42 M8 Pro LED Headlight (Pair)](https://hasnainauto.com/product/m8-pro-led-headlight/): Rs. 2,700
 - [#43 Blaze 18000W LED Headlight (Pair)](https://hasnainauto.com/product/blaze-18000w-led-headlight/): Rs. 13,500
 - [#44 Blaze 2000 LED Headlight (Pair)](https://hasnainauto.com/product/blaze-2000-led-headlight/): Rs. 5,500

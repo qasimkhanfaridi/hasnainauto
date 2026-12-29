@@ -27,7 +27,10 @@ const SITE_UPDATED = "2026-12-26";
 const PRODUCTS_UPDATED = "2026-12-26";
 /** A later date for a single product when only that product changes: slug -> "YYYY-MM-DD". */
 const PRODUCT_UPDATED: Readonly<Record<string, string>> = {
-  "liu-hjg-projector-fog-lights-4-lens": "2026-12-28",
+  "liu-hjg-projector-fog-lights-4-lens": "2026-12-29",
+  "liu-hjg-h-p115-3-lens-fog-light": "2026-12-29",
+  "liu-hjg-s124-3-lens-fog-light": "2026-12-29",
+  "liu-hjg-j-c20-bike-light": "2026-12-29",
   "m8-pro-led-headlight": "2026-12-28",
   "blaze-18000w-led-headlight": "2026-12-28",
   "blaze-2000-led-headlight": "2026-12-28",

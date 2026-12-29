@@ -82,7 +82,7 @@ const HOME_FAQ: { q: string; a: string }[] = [
     ? [
         {
           q: "What warranty do LED lights have?",
-          a: `LED lights carry a ${LED_WARRANTY}, except two headlight kits: the Blaze 2000 has a 6-month warranty and the M8 Pro has no warranty. Claims are checked on inspection; water damage, accidents and theft are not covered.`,
+          a: `LED lights carry a ${LED_WARRANTY}, except these: the Blaze 2000 has a 6-month warranty, and the M8 Pro and three LIU HJG lights (H-P115, S124 and J-C20) have no warranty. Claims are checked on inspection; water damage, accidents and theft are not covered.`,
         },
       ]
     : []),

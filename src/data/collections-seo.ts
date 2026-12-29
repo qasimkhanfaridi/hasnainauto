@@ -714,6 +714,10 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
     const four = c.has("liu-hjg-projector-fog-lights-4-lens");
     const fourCode = four ? LIU_HJG_MODELS.find((m) => m.productSlug === four.slug)?.model : undefined;
     const fourBox = four?.specifications?.["Maker's Box Rating"];
+    const p115 = c.has("liu-hjg-h-p115-3-lens-fog-light");
+    const s124 = c.has("liu-hjg-s124-3-lens-fog-light");
+    const bike = c.has("liu-hjg-j-c20-bike-light");
+    const bare = LIU_HJG_MODELS.filter((m) => pageOf(m) && !pageOf(m)?.warranty).map((m) => m.model);
     const priced = c.products.map((p) => `${p.name} ${priceText(p)}`);
     const askPrice = (m: (typeof LIU_HJG_MODELS)[number]) =>
       WA_ASK(`Assalam-o-Alaikum Hasnain Auto, please tell me the price of the LIU HJG ${m.model} (${lowerFirst(m.type)}).`);
@@ -728,6 +732,15 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       body: [
         four &&
           `The ${link("LIU HJG 4 lens projector fog lights", `/product/${four.slug}/`)}${fourCode ? ` (model ${fourCode})` : ""} are a pair of lights with four projector lenses in each. They give white light, yellow light or both together, with a high beam and a dipper. They sit behind the front grille, which is why people also call them HJG grill lights. Price: ${priceText(four)} a pair${four.warranty ? `, with a ${four.warranty.toLowerCase()}` : ""}.`,
+        (p115 || s124) &&
+          para(
+            p115 &&
+              `The ${link("LIU HJG H-P115", `/product/${p115.slug}/`)} is the 3 lens pair in the same style, with white and yellow light, a red parking light and three fans in each light: ${priceText(p115)} a pair.`,
+            s124 &&
+              `The ${link("LIU HJG S124", `/product/${s124.slug}/`)} is a slim, flat 3 lens pair with fan cooling: ${priceText(s124)} a pair.`
+          ),
+        bike &&
+          `For a motorcycle there is the small ${link("LIU HJG J-C20 bike light", `/product/${bike.slug}/`)} with parking, yellow, white, high and flasher modes: ${priceText(bike)} for one light.`,
         others.length > 0 &&
           para(
             `The other ${num(others.length)} models have no page of their own yet, so the table below lists them by model code.`,
@@ -757,11 +770,11 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
         },
         {
           q: "Do you send HJG lights to other cities?",
-          a: `Yes. ${four ? "The 4 lens pair can be ordered on this site, and any other model on WhatsApp" : "Order on WhatsApp"} (${whatsapp}). ${COD_LINE}`,
+          a: `Yes. ${four ? "Models with a price in the table can be ordered on this site, and any other model on WhatsApp" : "Order on WhatsApp"} (${whatsapp}). ${COD_LINE}`,
         },
         four && {
           q: "Is the HJG 4 lens fog light for a car or a bike?",
-          a: `It is the big 4 lens light for cars, and the price is for two lights. For a motorcycle, see our ${pageLink("motorcycle-led-headlights", "motorcycle LED headlights")}.`,
+          a: `It is the big 4 lens light for cars, and the price is for two lights. ${bike ? `The small HJG light for a motorcycle is the ${link("J-C20", `/product/${bike.slug}/`)}.` : `For a motorcycle, see our ${pageLink("motorcycle-led-headlights", "motorcycle LED headlights")}.`}`,
         },
         !!(four && fourBox) && {
           q: "How many watts is the HJG 4 lens fog light, and is it waterproof?",
@@ -769,7 +782,7 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
         },
         !!(four && four.warranty) && {
           q: "What warranty do HJG lights have?",
-          a: `The 4 lens pair has a ${(four.warranty as string).toLowerCase()}.${others.length > 0 ? " For another model, ask about its warranty when you ask the price." : ""}`,
+          a: `The 4 lens pair has a ${(four.warranty as string).toLowerCase()}.${bare.length > 0 ? ` The ${listText(bare)} ${bare.length > 1 ? "have" : "has"} no warranty.` : ""}${others.length > 0 ? " For another model, ask about its warranty when you ask the price." : ""}`,
         },
       ],
       table: {
@@ -793,6 +806,8 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
 
   "fog-lights-light-bars": (c) => {
     const hjg = c.has("liu-hjg-projector-fog-lights-4-lens");
+    const p115 = c.has("liu-hjg-h-p115-3-lens-fog-light");
+    const s124 = c.has("liu-hjg-s124-3-lens-fog-light");
     const four = c.has("4x4-led-off-road-light-bar-4-lens");
     const five = c.has("led-off-road-light-bar-5-lens");
     return {
@@ -805,6 +820,8 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
       body: [
         hjg &&
           `The ${link("LIU HJG projector fog lights", `/product/${hjg.slug}/`)} are our signature pair, also called grill lights because they sit behind the front grille. Each light has four projector lenses and gives white light, yellow light or both together, with a high beam and a dipper. The wiring is plug-in. Every LIU HJG model we sell is on the ${pageLink("liu-hjg-fog-lights", "LIU HJG fog lights")} page.`,
+        !!(p115 && s124) &&
+          `There are two 3 lens HJG pairs too: the ${link("H-P115", `/product/${p115.slug}/`)} (${priceText(p115)}) with a red parking light, and the slim ${link("S124", `/product/${s124.slug}/`)} (${priceText(s124)}). These two have no warranty.`,
         (four || five) &&
           `${four && five ? "The two light bars use" : "The light bar uses"} projector lenses and ${four && five ? "give" : "gives"} white (6000K) light for dark roads and yellow (3000K) light for fog, rain and dust. Yellow is the colour to switch to in fog: it cuts through fog, dust and heavy rain and reduces glare.`,
         para(
@@ -896,18 +913,21 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
 
   "motorcycle-led-headlights": (c) => {
     const rego = c.has("rego-motorcycle-led-headlight");
+    const jc20 = c.has("liu-hjg-j-c20-bike-light");
     return {
       name: "Motorcycle LED Headlights",
       h1: "Motorcycle LED Headlights",
       aboutTitle: "Light, voltage and fitting",
       titleStem: "Motorcycle LED Headlight Price in Pakistan",
-      description: `REGO motorcycle LED headlight: dual-pod projector, white and yellow light, ${c.range}. Wide voltage, 70cc to heavy bikes. Cash on delivery across Pakistan.`,
+      description: `Motorcycle LED lights: REGO dual-pod projector${jc20 ? " and LIU HJG J-C20" : ""}, white and yellow light, ${c.range}. Wide voltage, 70cc to heavy bikes. Cash on delivery across Pakistan.`,
       lead: `LED headlights for motorcycles: ${c.count === 1 ? `the ${c.products[0].name}, a small dual-pod projector light,` : `${num(c.count)} lights`} at ${c.range}, from ${SHOP}.`,
       body: [
         rego &&
-          "It gives white (6000K) light for night riding and yellow (3000K) light for fog and rain, through projector lenses in a red and black aluminium housing. The lenses focus the light into a sharp beam that does not blind oncoming traffic.",
+          "The REGO gives white (6000K) light for night riding and yellow (3000K) light for fog and rain, through projector lenses in a red and black aluminium housing. The lenses focus the light into a sharp beam that does not blind oncoming traffic.",
         rego &&
           "It is a wide-voltage light made for motorcycles from 70cc, 125cc and 150cc to heavy bikes, and it also works on cars, rickshaws and e-bikes.",
+        jc20 &&
+          `The ${link("LIU HJG J-C20", `/product/${jc20.slug}/`)} is a small 3 LED light with parking, yellow, white, high and flasher modes, 12V to 80V. It is ${priceText(jc20)} for one light and has no warranty.`,
         `For car headlights, see the ${pageLink("led-headlights", "car LED headlights")} and the ${pageLink("fog-lights-light-bars", "fog lights and light bars")}.`,
         `Fitting is available at ${SHOP_ADDRESS} (${HOURS}). You can also order on this site or WhatsApp (${whatsapp}). ${COD_LINE}`,
       ],
@@ -915,9 +935,9 @@ const COPY: Record<CollectionSlug, (c: Ctx) => Copy> = {
         { q: "What is the price of a motorcycle LED headlight?", a: c.priceAnswer("lights") },
         rego && {
           q: "Will it work on my 70cc or 125cc bike?",
-          a: "It is a wide-voltage light made for motorcycles from 70cc, 125cc and 150cc to heavy bikes.",
+          a: `The REGO is a wide-voltage light made for motorcycles from 70cc, 125cc and 150cc to heavy bikes.${jc20 ? " The LIU HJG J-C20 runs on 12V to 80V." : ""}`,
         },
-        rego && { q: "Which light colours does it have?", a: "White (6000K) for night riding and yellow (3000K) for fog and rain." },
+        rego && { q: "Which light colours do they have?", a: "White for night riding and yellow for fog and rain." },
         shopFaq("a motorcycle LED headlight"),
       ],
     };
