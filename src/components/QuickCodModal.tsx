@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useVehicle } from "@/context/VehicleContext";
 import { formatRs, inertOutside, lockScroll, trapTab } from "@/utils/dialog";
-import { deliveryFeeFor, deliveryFeeLabel } from "@/utils/delivery";
+import { deliveryChargeText, totalLabel } from "@/utils/delivery";
 
 export interface CodOrderItem {
   id: string;
@@ -99,11 +99,6 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
   }, [isOpen]);
 
   if (!isOpen) return null;
-
-  // Delivery charge (Rs 250 per order; showroom pickup has none) and what the customer pays.
-  // totalPrice stays the items total: it is what the order sent to the shop carries.
-  const deliveryFee = deliveryFeeFor(deliveryMethod);
-  const totalPayable = totalPrice + deliveryFee;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -221,7 +216,7 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
               <dl className="ns-kv ns-card">
                 <div>
                   <dt>{deliveryMethod === "pickup" ? "Total payable at the showroom" : "Total payable on delivery"}</dt>
-                  <dd className="ns-num">Rs {formatRs(totalPayable)}</dd>
+                  <dd className="ns-num">Rs {formatRs(totalPrice)}</dd>
                 </div>
                 <div>
                   <dt>Contact number</dt>
@@ -267,11 +262,11 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
                 <dl className="ns-mini__sum">
                   <div>
                     <dt>{deliveryMethod === "pickup" ? "Store pickup" : "Delivery"}</dt>
-                    <dd>{deliveryFeeLabel(deliveryFee)}</dd>
+                    <dd>{deliveryChargeText(deliveryMethod)}</dd>
                   </div>
                   <div className="ns-mini__pay">
-                    <dt>Total payable</dt>
-                    <dd>Rs {formatRs(totalPayable)}</dd>
+                    <dt>{totalLabel(deliveryMethod)}</dt>
+                    <dd>Rs {formatRs(totalPrice)}</dd>
                   </div>
                 </dl>
               </div>

@@ -10,7 +10,7 @@ import { createCartWhatsAppUrl } from "@/utils/whatsapp";
 import { QuickCodModal } from "@/components/QuickCodModal";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { formatRs, inertOutside, lockScroll, trapTab } from "@/utils/dialog";
-import { cartDeliveryLine } from "@/utils/delivery";
+import { CART_DELIVERY_LINE } from "@/utils/delivery";
 
 /**
  * CART DRAWER (Night Showroom, 2026-12-07; spec section 6 "Cart drawer").
@@ -258,8 +258,8 @@ export const CartDrawer: React.FC = () => {
               <span>Subtotal</span>
               <span className="ns-total">Rs {formatRs(cartSubtotal)}</span>
             </div>
-            {/* Courier charge for this cart; showroom pickup is free (the Cash on Delivery box shows the total). */}
-            <p className="ns-cod">{cartDeliveryLine(deliveryMethod)}</p>
+            {/* No rate is stated: the shop decides the courier charge per order. */}
+            <p className="ns-cod">{CART_DELIVERY_LINE}</p>
 
             <div className="ns-sheet__acts">
               {/* Checkout opens the same Quick COD modal as before (it posts the order) */}

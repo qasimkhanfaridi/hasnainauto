@@ -1641,7 +1641,7 @@ html.ns-opened .ns-opening{display:none}
 .ns-mini__sum dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ns-ink)}
 .ns-mini__sum>.ns-mini__pay{padding-top:6px;font-weight:700;color:var(--ns-ink)}
 .ns-mini__sum>.ns-mini__pay dd{font:700 20px/1 var(--ns-fd)}
-/* Smallest phones (320px): "COD · Delivery Rs 250" is 7px too wide for the two-per-row card at 12px. */
+/* Smallest phones (320px): keep the line under the price small in the two-per-row card at 12px. */
 @media (max-width:349.98px){
   .ns-pcard--compact .ns-cod{font-size:11px;gap:5px}
 }

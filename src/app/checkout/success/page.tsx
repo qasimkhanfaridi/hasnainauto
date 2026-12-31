@@ -19,6 +19,7 @@ import { Order } from "@/types/order";
 import { getOrderById } from "@/utils/orderStorage";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { createOrderConfirmationWhatsAppUrl } from "@/utils/whatsapp";
+import { deliveryChargeText } from "@/utils/delivery";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { formatRs } from "@/utils/dialog";
 
@@ -207,7 +208,7 @@ function OrderSuccessContent() {
               </div>
               <div>
                 <dt>Delivery charges</dt>
-                <dd>{order.pricing.deliveryFee === 0 ? "No charge" : `Rs ${formatRs(order.pricing.deliveryFee)}`}</dd>
+                <dd>{deliveryChargeText(order.customer.deliveryType === "pickup" ? "pickup" : "delivery")}</dd>
               </div>
               <div className="ns-os__grand">
                 <dt>Total amount</dt>

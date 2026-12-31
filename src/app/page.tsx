@@ -18,8 +18,8 @@ import { ACTIVE_PRODUCTS_DATA, SEAT_COVER_QUALITIES } from "@/data/products";
 /*
  * Homepage copy (SEO audit 8 Dec 2026, HA-02 / HA-06 / HA-10). Every fact below is read
  * from src/config/business.ts and src/data/products.ts (address, hours, poshish grades and
- * prices, warranties), so nothing here is typed twice. The delivery charge comes from
- * src/utils/delivery.ts (owner's rule, 31 Dec 2026: Rs 250 per order).
+ * prices, warranties), so nothing here is typed twice. The delivery wording comes from
+ * src/utils/delivery.ts (owner, 31 Dec 2026: decided per order, no rate stated).
  */
 const { address, openingHours } = BUSINESS_CONFIG;
 /** "+923125127096" -> "0312-5127096" (same format as the footer). */

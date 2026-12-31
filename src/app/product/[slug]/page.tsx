@@ -35,7 +35,7 @@ import {
   poshishGradeFor,
 } from "@/data/products";
 import { BUSINESS_CONFIG } from "@/config/business";
-import { POSHISH_MADE_TO_ORDER, POSHISH_READY_DAYS } from "@/utils/poshish";
+import { POSHISH_MADE_TO_ORDER } from "@/utils/poshish";
 import { categoryHref } from "@/config/navigation";
 import { collectionSlugForId } from "@/app/collections/collection-urls";
 import { COLLECTION_PAGES, getCollectionPage, textParts } from "@/data/collections-seo";
@@ -43,7 +43,7 @@ import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
 import { productHeadlightSockets } from "@/utils/productSpecs";
-import { COD_LINE, deliveryFeeFor } from "@/utils/delivery";
+import { COD_LINE } from "@/utils/delivery";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductFitmentVerifier } from "@/components/ProductFitmentVerifier";
 import { GoogleRating } from "@/components/GoogleRating";
@@ -625,26 +625,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       "seller": {
         "@id": `${BUSINESS_CONFIG.meta.siteUrl}/#entity`,
       },
-      "shippingDetails": {
-        "@type": "OfferShippingDetails",
-        "shippingRate": {
-          "@type": "MonetaryAmount",
-          "value": deliveryFeeFor(),
-          "currency": "PKR",
-        },
-        "shippingDestination": {
-          "@type": "DefinedRegion",
-          "addressCountry": "PK",
-        },
-        "deliveryTime": {
-          "@type": "ShippingDeliveryTime",
-          // Poshish is made to order: 3 to 5 days before it can be sent (it stays "in stock").
-          "handlingTime": isPoshish
-            ? { "@type": "QuantitativeValue", "minValue": POSHISH_READY_DAYS.min, "maxValue": POSHISH_READY_DAYS.max, "unitCode": "DAY" }
-            : { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
-          "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 4, "unitCode": "DAY" },
-        },
-      },
+      // No shippingDetails: they need a rate, and the shop decides the courier charge per order.
       // The same rule as the visible "Return policy" list: no returns for made-to-order
       // poshish, a 7-day window for everything else.
       "hasMerchantReturnPolicy": isPoshish

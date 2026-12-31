@@ -1,7 +1,7 @@
 import { BUSINESS_CONFIG } from "@/config/business";
 import { Product, SEAT_COVER_QUALITIES } from "@/data/products";
 import { SelectedVehicle } from "@/data/vehicles";
-import { deliveryFeeFor } from "@/utils/delivery";
+import { deliveryChargeText } from "@/utils/delivery";
 
 export interface CustomBreakdown {
   quality?: string;
@@ -131,13 +131,8 @@ export function createCartWhatsAppUrl(details: CartOrderDetails): string {
     ? "🏬 Store Pickup (Saddar, Rawalpindi)"
     : city ? `🚚 Courier Delivery to ${city}` : "🚚 Cash on Delivery (COD)";
 
-  // Delivery charge (Rs 250 per order), stated only for a delivered order.
-  const deliveryFee = deliveryFeeFor(deliveryMethod === "pickup" ? "pickup" : "delivery");
-  const sym = BUSINESS_CONFIG.currency.symbol;
-  const deliveryLines =
-    deliveryMethod === "pickup"
-      ? ""
-      : `\n*Delivery Charge:* ${sym} ${deliveryFee.toLocaleString()}\n*Total Payable:* ${sym} ${(grandTotal + deliveryFee).toLocaleString()}`;
+  // The shop decides the delivery charge per order, so the message asks for it.
+  const deliveryLines = deliveryMethod === "pickup" ? "" : "\n*Delivery Charge:* please confirm";
 
   const text = `Assalam-o-Alaikum ${BUSINESS_CONFIG.name},
 
@@ -216,7 +211,7 @@ export function createOrderConfirmationWhatsAppUrl(order: import("@/types/order"
 ${itemsText}
 -------------------------------
 • *Subtotal:* ${BUSINESS_CONFIG.currency.symbol} ${order.pricing.subtotal.toLocaleString()}
-• *Delivery Charges:* ${order.pricing.deliveryFee > 0 ? `${BUSINESS_CONFIG.currency.symbol} ${order.pricing.deliveryFee.toLocaleString()}` : "No charge"}
+• *Delivery Charges:* ${deliveryChargeText(order.customer.deliveryType === "pickup" ? "pickup" : "delivery")}
 • *Total Payable:* ${BUSINESS_CONFIG.currency.symbol} ${order.pricing.grandTotal.toLocaleString()}
 
 Please confirm reception and dispatch schedule. Thank you!`;

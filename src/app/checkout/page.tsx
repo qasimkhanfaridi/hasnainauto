@@ -19,7 +19,7 @@ import { useVehicle } from "@/context/VehicleContext";
 import { createCartWhatsAppUrl } from "@/utils/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { formatRs } from "@/utils/dialog";
-import { deliveryFeeFor, deliveryFeeLabel } from "@/utils/delivery";
+import { deliveryChargeText, totalLabel } from "@/utils/delivery";
 
 const CITIES: { value: string; label: string }[] = [
   { value: "Rawalpindi", label: "Rawalpindi" },
@@ -176,10 +176,6 @@ export default function CheckoutPage() {
     deliveryMethod,
   });
 
-  // Delivery charge (Rs 250 per order; showroom pickup has none) and what the customer pays.
-  const deliveryFee = deliveryFeeFor(deliveryMethod);
-  const totalPayable = cartSubtotal + deliveryFee;
-
   // Display only: which field the current message belongs to.
   const phoneError = errorMsg === PHONE_ERROR;
   const addressError = errorMsg === ADDRESS_ERROR;
@@ -230,7 +226,7 @@ export default function CheckoutPage() {
               onClick={() => setSummaryOpen((o) => !o)}
             >
               <span className="ns-co__sumlabel">Order summary ({lineCount})</span>
-              <span className="ns-co__sumtotal">Rs {formatRs(totalPayable)}</span>
+              <span className="ns-co__sumtotal">Rs {formatRs(cartSubtotal)}</span>
               <ChevronDown className="ns-i" aria-hidden="true" />
             </button>
 
@@ -283,12 +279,12 @@ export default function CheckoutPage() {
                 {deliveryMethod === "delivery" && (
                   <div>
                     <dt>Delivery</dt>
-                    <dd>{deliveryFeeLabel(deliveryFee)}</dd>
+                    <dd>{deliveryChargeText(deliveryMethod)}</dd>
                   </div>
                 )}
                 <div className="ns-co__grand">
-                  <dt>Total payable</dt>
-                  <dd>Rs {formatRs(totalPayable)}</dd>
+                  <dt>{totalLabel(deliveryMethod)}</dt>
+                  <dd>Rs {formatRs(cartSubtotal)}</dd>
                 </div>
               </dl>
 
