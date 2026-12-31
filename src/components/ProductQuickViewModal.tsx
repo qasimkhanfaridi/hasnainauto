@@ -11,7 +11,7 @@ import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { inertOutside, lockScroll, trapTab } from "@/utils/dialog";
 import { needsSocketChoice } from "@/utils/productSpecs";
-import { codLine } from "@/utils/delivery";
+import { COD_LINE } from "@/utils/delivery";
 
 interface ProductQuickViewModalProps {
   product: Product | null;
@@ -193,7 +193,7 @@ const QuickView: React.FC<{ product: Product; onClose: () => void }> = ({ produc
                     {oldPrice > 0 && <s className="ns-price__was">Rs {fmt(oldPrice)}</s>}
                   </p>
                 )}
-                <p className="ns-cod">{codLine(poshish ? Math.min(poshish.hatchbackPrice, poshish.sedanPrice) : currentPrice)}</p>
+                <p className="ns-cod">{COD_LINE}</p>
               </div>
 
               {product.variants && product.variants.length > 0 && (

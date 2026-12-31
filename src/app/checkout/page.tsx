@@ -19,7 +19,7 @@ import { useVehicle } from "@/context/VehicleContext";
 import { createCartWhatsAppUrl } from "@/utils/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { formatRs } from "@/utils/dialog";
-import { deliveryFeeFor, deliveryFeeLabel, FREE_DELIVERY_NOTE } from "@/utils/delivery";
+import { deliveryFeeFor, deliveryFeeLabel } from "@/utils/delivery";
 
 const CITIES: { value: string; label: string }[] = [
   { value: "Rawalpindi", label: "Rawalpindi" },
@@ -176,8 +176,8 @@ export default function CheckoutPage() {
     deliveryMethod,
   });
 
-  // Delivery charge (free from Rs 3,000, otherwise Rs 250; pickup is free) and what the customer pays.
-  const deliveryFee = deliveryFeeFor(cartSubtotal, deliveryMethod);
+  // Delivery charge (Rs 250 per order; showroom pickup has none) and what the customer pays.
+  const deliveryFee = deliveryFeeFor(deliveryMethod);
   const totalPayable = cartSubtotal + deliveryFee;
 
   // Display only: which field the current message belongs to.
@@ -282,10 +282,7 @@ export default function CheckoutPage() {
                 )}
                 {deliveryMethod === "delivery" && (
                   <div>
-                    <dt>
-                      Delivery
-                      {deliveryFee > 0 && <small>{FREE_DELIVERY_NOTE}</small>}
-                    </dt>
+                    <dt>Delivery</dt>
                     <dd>{deliveryFeeLabel(deliveryFee)}</dd>
                   </div>
                 )}

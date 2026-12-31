@@ -9,7 +9,7 @@ import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
 import { getProductSpecChips, needsSocketChoice } from "@/utils/productSpecs";
-import { codLine } from "@/utils/delivery";
+import { COD_LINE } from "@/utils/delivery";
 import { WhatsAppIcon } from "@/components/ui/icons";
 
 interface ProductCardProps {
@@ -144,7 +144,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
             {oldPrice > 0 && <s className="ns-price__was">Rs {fmt(oldPrice)}</s>}
           </p>
         )}
-        <p className="ns-cod">{codLine(poshish ? Math.min(poshish.hatchbackPrice, poshish.sedanPrice) : currentPrice)}</p>
+        <p className="ns-cod">{COD_LINE}</p>
 
         <div className="ns-actions">
           {poshish ? (

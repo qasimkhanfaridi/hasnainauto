@@ -131,15 +131,13 @@ export function createCartWhatsAppUrl(details: CartOrderDetails): string {
     ? "🏬 Store Pickup (Saddar, Rawalpindi)"
     : city ? `🚚 Courier Delivery to ${city}` : "🚚 Cash on Delivery (COD)";
 
-  // Delivery charge (free from Rs 3,000, otherwise Rs 250), stated only for a delivered order.
-  const deliveryFee = deliveryFeeFor(grandTotal, deliveryMethod === "pickup" ? "pickup" : "delivery");
+  // Delivery charge (Rs 250 per order), stated only for a delivered order.
+  const deliveryFee = deliveryFeeFor(deliveryMethod === "pickup" ? "pickup" : "delivery");
   const sym = BUSINESS_CONFIG.currency.symbol;
   const deliveryLines =
     deliveryMethod === "pickup"
       ? ""
-      : deliveryFee > 0
-        ? `\n*Delivery Charge:* ${sym} ${deliveryFee.toLocaleString()}\n*Total Payable:* ${sym} ${(grandTotal + deliveryFee).toLocaleString()}`
-        : "\n*Delivery Charge:* FREE";
+      : `\n*Delivery Charge:* ${sym} ${deliveryFee.toLocaleString()}\n*Total Payable:* ${sym} ${(grandTotal + deliveryFee).toLocaleString()}`;
 
   const text = `Assalam-o-Alaikum ${BUSINESS_CONFIG.name},
 
@@ -218,7 +216,7 @@ export function createOrderConfirmationWhatsAppUrl(order: import("@/types/order"
 ${itemsText}
 -------------------------------
 • *Subtotal:* ${BUSINESS_CONFIG.currency.symbol} ${order.pricing.subtotal.toLocaleString()}
-• *Delivery Charges:* ${order.pricing.deliveryFee > 0 ? `${BUSINESS_CONFIG.currency.symbol} ${order.pricing.deliveryFee.toLocaleString()}` : "FREE"}
+• *Delivery Charges:* ${order.pricing.deliveryFee > 0 ? `${BUSINESS_CONFIG.currency.symbol} ${order.pricing.deliveryFee.toLocaleString()}` : "No charge"}
 • *Total Payable:* ${BUSINESS_CONFIG.currency.symbol} ${order.pricing.grandTotal.toLocaleString()}
 
 Please confirm reception and dispatch schedule. Thank you!`;

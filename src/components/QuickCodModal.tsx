@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useVehicle } from "@/context/VehicleContext";
 import { formatRs, inertOutside, lockScroll, trapTab } from "@/utils/dialog";
-import { deliveryFeeFor, deliveryFeeLabel, FREE_DELIVERY_NOTE } from "@/utils/delivery";
+import { deliveryFeeFor, deliveryFeeLabel } from "@/utils/delivery";
 
 export interface CodOrderItem {
   id: string;
@@ -100,9 +100,9 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
 
   if (!isOpen) return null;
 
-  // Delivery charge (free from Rs 3,000, otherwise Rs 250; pickup is free) and what the customer pays.
+  // Delivery charge (Rs 250 per order; showroom pickup has none) and what the customer pays.
   // totalPrice stays the items total: it is what the order sent to the shop carries.
-  const deliveryFee = deliveryFeeFor(totalPrice, deliveryMethod);
+  const deliveryFee = deliveryFeeFor(deliveryMethod);
   const totalPayable = totalPrice + deliveryFee;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -266,10 +266,7 @@ export const QuickCodModal: React.FC<QuickCodModalProps> = ({
                 {/* Delivery charge and the amount to pay; both follow the Delivery choice below. */}
                 <dl className="ns-mini__sum">
                   <div>
-                    <dt>
-                      {deliveryMethod === "pickup" ? "Store pickup" : "Delivery"}
-                      {deliveryFee > 0 && <small>{FREE_DELIVERY_NOTE}</small>}
-                    </dt>
+                    <dt>{deliveryMethod === "pickup" ? "Store pickup" : "Delivery"}</dt>
                     <dd>{deliveryFeeLabel(deliveryFee)}</dd>
                   </div>
                   <div className="ns-mini__pay">

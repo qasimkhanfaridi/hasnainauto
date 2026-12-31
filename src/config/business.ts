@@ -71,7 +71,6 @@ export interface BusinessConfig {
   };
   delivery: {
     standardFee: number;
-    freeDeliveryThreshold: number;
     storePickupAddress: string;
   };
   /**
@@ -185,11 +184,10 @@ export const BUSINESS_CONFIG: BusinessConfig = {
     readOn: "2026-12-25",
   },
   delivery: {
-    // Owner, 22 Dec 2026: delivery is free from Rs 3,000, otherwise Rs 250. The site reads
-    // both numbers through src/utils/delivery.ts. Two files repeat them by hand: change
+    // Owner, 31 Dec 2026: no free delivery any more, Rs 250 on every delivered order. The site
+    // reads the number through src/utils/delivery.ts. Two files repeat it by hand: change
     // public/llms.txt and docs/design-system.md too.
     standardFee: 250,
-    freeDeliveryThreshold: 3000,
     storePickupAddress: "1st Floor, Azhar Shaheed Auto Market, Kashmir Road, Saddar, Rawalpindi",
   },
   meta: {

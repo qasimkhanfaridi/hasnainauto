@@ -1,37 +1,31 @@
 import { BUSINESS_CONFIG } from "@/config/business";
 
 /*
- * The shop's delivery charge (owner, 22 Dec 2026): courier delivery is free on an order of
- * Rs 3,000 or more and Rs 250 on a smaller one. Collecting from the showroom costs nothing.
+ * The shop's delivery charge (owner, 31 Dec 2026): Rs 250 on every courier order, whatever its
+ * size. There is no free delivery any more (it was free from Rs 3,000 between 22 and 31 Dec
+ * 2026). Collecting from the showroom costs nothing.
  *
- * The two numbers live in src/config/business.ts (delivery.freeDeliveryThreshold and
- * delivery.standardFee). Every place that states a delivery charge reads it from this file:
- * the line under each price, the cart, the checkout, the Cash on Delivery box, the WhatsApp
- * cart message, the homepage FAQ and the shipping rate in the product structured data.
- * Before this the site printed "COD Free Delivery" under every price and the checkout
- * showed no delivery charge at all.
+ * The number lives in src/config/business.ts (delivery.standardFee). Every place that states a
+ * delivery charge reads it from this file: the line under each price, the cart, the checkout,
+ * the Cash on Delivery box, the WhatsApp cart message, the homepage FAQ and the shipping rate
+ * in the product structured data.
  */
 
-const { standardFee, freeDeliveryThreshold } = BUSINESS_CONFIG.delivery;
+const { standardFee } = BUSINESS_CONFIG.delivery;
 const rs = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;
 
 export type DeliveryMethod = "delivery" | "pickup";
 
-/** Delivery charge in rupees for an order whose items add up to `orderValue`. */
-export function deliveryFeeFor(orderValue: number, method: DeliveryMethod = "delivery"): number {
-  if (method === "pickup") return 0;
-  return orderValue >= freeDeliveryThreshold ? 0 : standardFee;
+/** Delivery charge in rupees for one order. */
+export function deliveryFeeFor(method: DeliveryMethod = "delivery"): number {
+  return method === "pickup" ? 0 : standardFee;
 }
 
-/** The charge as text for a totals row: "Free" or "Rs 250". */
-export const deliveryFeeLabel = (fee: number): string => (fee === 0 ? "Free" : rs(fee));
+/** The charge as text for a totals row: "Rs 250", or "No charge" for showroom pickup. */
+export const deliveryFeeLabel = (fee: number): string => (fee === 0 ? "No charge" : rs(fee));
 
-/** The short line under a price: "COD · Free Delivery" or "COD · Delivery Rs 250". */
-export const codLine = (price: number): string =>
-  deliveryFeeFor(price) === 0 ? "COD · Free Delivery" : `COD · Delivery ${rs(standardFee)}`;
-
-/** The note that goes beside a Rs 250 charge: "Free delivery on orders of Rs 3,000 or more". */
-export const FREE_DELIVERY_NOTE = `Free delivery on orders of ${rs(freeDeliveryThreshold)} or more`;
+/** The short line under a price: "COD · Delivery Rs 250". */
+export const COD_LINE = `COD · Delivery ${rs(standardFee)}`;
 
 /**
  * The one line under the cart subtotal. `method` is the cart's own pickup / delivery choice.
@@ -39,12 +33,10 @@ export const FREE_DELIVERY_NOTE = `Free delivery on orders of ${rs(freeDeliveryT
  * opens the Cash on Delivery box on home delivery, so "no charge" alone would be contradicted
  * one tap later.
  */
-export const cartDeliveryLine = (orderValue: number, method: DeliveryMethod = "delivery"): string => {
-  if (deliveryFeeFor(orderValue) === 0) return "Free COD delivery on this order";
-  return method === "pickup"
-    ? `Showroom pickup free · COD delivery ${rs(standardFee)}`
-    : `COD delivery ${rs(standardFee)} · free from ${rs(freeDeliveryThreshold)}`;
-};
+export const cartDeliveryLine = (method: DeliveryMethod = "delivery"): string =>
+  method === "pickup"
+    ? `Showroom pickup no charge · COD delivery ${rs(standardFee)}`
+    : `COD delivery ${rs(standardFee)}`;
 
 /** The whole rule as one sentence, for FAQ answers. */
-export const DELIVERY_RULE = `Delivery is free on orders of ${rs(freeDeliveryThreshold)} or more and ${rs(standardFee)} on smaller orders.`;
+export const DELIVERY_RULE = `Delivery is ${rs(standardFee)} per order.`;

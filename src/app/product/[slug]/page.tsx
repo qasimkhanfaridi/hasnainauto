@@ -43,7 +43,7 @@ import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
 import { productHeadlightSockets } from "@/utils/productSpecs";
-import { codLine, deliveryFeeFor, FREE_DELIVERY_NOTE } from "@/utils/delivery";
+import { COD_LINE, deliveryFeeFor } from "@/utils/delivery";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductFitmentVerifier } from "@/components/ProductFitmentVerifier";
 import { GoogleRating } from "@/components/GoogleRating";
@@ -596,8 +596,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         "offerCount": 2,
       }
     : { "@type": "Offer", "price": baseUnitPrice };
-  // Delivery rule (owner, 22 Dec 2026: free from Rs 3,000, otherwise Rs 250), applied to the lowest price on offer.
-  const shippingBasePrice = poshGrade ? Math.min(poshGrade.hatchbackPrice, poshGrade.sedanPrice) : baseUnitPrice;
 
   // "Share with a friend" line: the price as this page shows it. Poshish has two prices per
   // set, so "from" the lower one.
@@ -631,7 +629,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         "@type": "OfferShippingDetails",
         "shippingRate": {
           "@type": "MonetaryAmount",
-          "value": deliveryFeeFor(shippingBasePrice),
+          "value": deliveryFeeFor(),
           "currency": "PKR",
         },
         "shippingDestination": {
@@ -851,9 +849,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     {oldPrice > 0 && <s className="ns-price__was">Rs {fmt(oldPrice)}</s>}
                     {discountPercent > 0 && <span className="ns-off">-{discountPercent}%</span>}
                   </p>
-                  {/* The charge for this product at the chosen quantity (free from Rs 3,000). */}
-                  <p className="ns-cod">{codLine(baseUnitPrice * quantity)}</p>
-                  {deliveryFeeFor(baseUnitPrice * quantity) > 0 && <p className="ns-pdp__note">{FREE_DELIVERY_NOTE}.</p>}
+                  <p className="ns-cod">{COD_LINE}</p>
                   {product.isSeatCover &&
                     (suvQuote ? (
                       <p className="ns-pdp__note">

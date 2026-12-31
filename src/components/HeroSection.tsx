@@ -9,7 +9,7 @@ import { useCart } from "@/context/CartContext";
 import { useVehicle } from "@/context/VehicleContext";
 import { createConsultationWhatsAppUrl, createSingleProductWhatsAppUrl } from "@/utils/whatsapp";
 import { needsSocketChoice } from "@/utils/productSpecs";
-import { codLine } from "@/utils/delivery";
+import { COD_LINE } from "@/utils/delivery";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { categoryHref } from "@/config/navigation";
 
@@ -202,7 +202,7 @@ function HotDeals() {
                   <span className="ns-price__now">{formatNumber(now)}</span>
                   {was > 0 && <s className="ns-price__was">Rs {formatNumber(was)}</s>}
                 </p>
-                <p className="ns-cod">{codLine(now)}</p>
+                <p className="ns-cod">{COD_LINE}</p>
                 <div className="ns-actions">
                   {needsSocketChoice(deal) ? (
                     <Link

@@ -207,7 +207,7 @@ function OrderSuccessContent() {
               </div>
               <div>
                 <dt>Delivery charges</dt>
-                <dd>{order.pricing.deliveryFee === 0 ? "Free" : `Rs ${formatRs(order.pricing.deliveryFee)}`}</dd>
+                <dd>{order.pricing.deliveryFee === 0 ? "No charge" : `Rs ${formatRs(order.pricing.deliveryFee)}`}</dd>
               </div>
               <div className="ns-os__grand">
                 <dt>Total amount</dt>

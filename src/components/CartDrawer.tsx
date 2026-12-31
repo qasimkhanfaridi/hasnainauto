@@ -259,7 +259,7 @@ export const CartDrawer: React.FC = () => {
               <span className="ns-total">Rs {formatRs(cartSubtotal)}</span>
             </div>
             {/* Courier charge for this cart; showroom pickup is free (the Cash on Delivery box shows the total). */}
-            <p className="ns-cod">{cartDeliveryLine(cartSubtotal, deliveryMethod)}</p>
+            <p className="ns-cod">{cartDeliveryLine(deliveryMethod)}</p>
 
             <div className="ns-sheet__acts">
               {/* Checkout opens the same Quick COD modal as before (it posts the order) */}
